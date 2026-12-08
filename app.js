@@ -65,11 +65,11 @@ const P = [
    meta:[['Typ','Identita konference a sociální sítě'],['Kontext','Dům kultury Ostrov, 5.–6. 11. 2026'],['Role','Vizuál, plakát a sociální sítě']],
    tx:['Vizuální identita pro Beyond Borders, česko-saské setkání kulturních a kreativních center v Domě kultury Ostrov.','Konference je dvojjazyčná, a tak s tím pracuje i systém: čeština a němčina stojí vedle sebe v jasně oddělených blocích a barvách. Kromě plakátu vznikla sada příspěvků na sociální sítě s jednoduchým pravidlem: jeden blok, jedna barva, velký text nahoře a malý dole.','Každý příspěvek má svou funkci. Odpočítává dny, připomíná datum a místo, zve na program a po akci děkuje.'],
    rows:[['bb-1.jpg'],['m-bb-profil.jpg','m-bb-feed.jpg','m-bb-post.jpg']]},
-  {id:'strach', t:'Strach', type:'Book', pal:['#f0897a', '#111214', '#f3efe6'], cov:{bg:'#f3efe6',fg:'#111214',acc:'#f0897a'}, thumb:'strach-1.jpg',
+  {id:'strach', t:'Strach', type:'Book', pal:['#ff5c00', '#111214', '#f3efe6'], cov:{bg:'#f3efe6',fg:'#111214',acc:'#ff5c00'}, thumb:'strach-1.jpg',
    meta:[['Typ','Autorská kniha'],['Kontext','Maturitní práce, SUPŠ Žižkov, 2023'],['Kresby','Antonín Miřátský'],['Role','Koncept, design, sazba, fotografie a texty'],['Tisk','Kudla Press']],
    tx:['Kniha Strach vznikla na základě kreseb mého desetiletého bratrance Tondy. Představuje jeho svět plný fantazie, bubáků a strašidel.','Kresby doplňují mé fotografie a texty, které zaznamenávají rozhovory s Tondou právě o strachu a jeho představách.'],
    rows:[['strach-1.jpg'],['strach-2.jpg','strach-3.jpg'],['strach-4.jpg','strach-5.jpg'],['strach-6.jpg','strach-7.jpg']]},
-  {id:'krehkost', t:'Křehkost', type:'Identity', pal:['#36a2f6', '#2a2a2a', '#f2f2f2'], strip:['#36a2f6','#ff5c00','#111111','#f4f4f4'], size:'big', thumb:'krystal-hd-poster.jpg',
+  {id:'krehkost', t:'Křehkost', type:'Identity', pal:['#36a2f6', '#2a2a2a', '#f2f2f2'], strip:['#36a2f6','#ff6b3b','#111111','#f4f4f4'], size:'big', thumb:'krystal-hd-poster.jpg',
    meta:[['Typ','Návrh vizuální identity festivalu'],['Kontext','Umění ve městě 2026, FUD UJEP'],['Výsledek','Návrh se dostal do výběru']],
    tx:['Návrh vizuální identity pro sochařský festival Umění ve městě 2026 na téma Křehkost. Vznikl ve spolupráci se spolužačkou a dostal se do výběru, realizován ale nebyl.','Hlavním motivem je krystal jako symbol pevnosti i zranitelnosti. Pro festival jsme napsaly vlastní kreativní kód, který krystal generuje a odráží v jeho plochách fotografie.','Další inspirací byl obalový design křehkého zboží, jeho piktogramy, samolepky a výrazná typografie.'],
    rows:[['kr-billboard.jpg'],['kr-3.jpg','kr-2.jpg'],['m-kr-tool.jpg'],['kr-5.jpg','kr-6.jpg']]},
@@ -78,7 +78,7 @@ const P = [
    tx:['Spolupráce s Adamem Uchytilem na merchi pro outdoorovou značku Direct Alpine. Grafiku navrhl Adam, já jsem vytvořila nástroj na tvorbu ilustrací.','Nástroj převádí fotografie hor na liniové ilustrace. Horské hřebeny se v něm rozloží do stovek tenkých vrstevnic, se kterými se dá dál pracovat a exportovat je pro tisk na trička.'],
    rows:[['direct-alpine-ilustrace-siroka.jpg'],['m-da-tool.jpg']]},
 ];
-const SZ = {"m-gd1-landing.mp4":[1440,810],"m-gd1-archiv.mp4":[1440,810],"hk-dotek.png":[1393,1080],"krystal-hd.mp4":[924,924],"krystal-zaznam.mp4":[720,720],"bb-1.jpg":[990,1400],"beyond-borders_ig-feed_iphone-angled.jpg":[1600,1200],"direct-alpine-ilustrace-siroka.jpg":[1942,1086],"direct-alpine-ilustrace.jpg":[1600,1600],"gd1-web_landing_macbook-celni.jpg":[1600,1200],"hk-1.jpg":[1400,788],"hk-2.jpg":[1400,788],"hk-3.jpg":[1400,788],"hk-4.jpg":[1400,788],"hk-5.jpg":[1400,788],"hk-7.jpg":[1393,1080],"kr-2.jpg":[1318,879],"kr-3.jpg":[915,1371],"kr-5.jpg":[1151,832],"kr-6.jpg":[1253,835],"kr-billboard.jpg":[1600,848],"krystal-hd-poster.jpg":[924,924],"late_obloha_iphone.jpg":[1600,1200],"m-bb-feed.jpg":[771,1027],"m-bb-post.jpg":[1225,1614],"m-bb-profil.jpg":[771,1027],"m-da-tool.jpg":[1600,1067],"m-gd1-archiv.jpg":[1517,1087],"m-gd1-detail.jpg":[1213,869],"m-gd1-landing.jpg":[1600,1067],"m-gd1-mobil-archiv.jpg":[967,1282],"m-gd1-mobil-o.jpg":[967,1282],"m-gd1-mobil.jpg":[771,1027],"m-kr-tool.jpg":[1600,1067],"m-late-o-aplikaci.jpg":[814,1019],"m-late-obloha.jpg":[814,1019],"m-late-voyager.jpg":[814,1019],"m-po-ig.jpg":[569,1062],"m-x10-web.jpg":[1213,869],"po-3.jpg":[1400,836],"po-deti.jpg":[1200,1800],"po-diplom.jpg":[1800,1200],"po-fasada.jpg":[1440,1800],"po-foto-6.jpg":[1440,1800],"po-mapa-2.jpg":[1200,1800],"po-mapa.jpg":[1200,1800],"po-program.jpg":[1800,1200],"pokoje-plakat-ctverec.jpg":[1600,1600],"pokoje-plakat.jpg":[1280,1600],"strach-1.jpg":[1800,1800],"strach-2.jpg":[1800,1800],"strach-3.jpg":[1800,1800],"strach-4.jpg":[1800,1800],"strach-5.jpg":[1800,1800],"strach-6.jpg":[1800,1800],"strach-7.jpg":[1800,1800],"x10-foto-1.jpg":[1346,733],"x10-foto-2.jpg":[1346,733],"x10-oblicej-cervena.jpg":[1400,1544],"x10-plakat-1.jpg":[513,733],"x10-plakat-2.jpg":[512,733],"x10-plakat-3.jpg":[1127,1600],"x10-plakat-4.jpg":[1127,1600],"x10-program.jpg":[519,733],"x10-vstupenka.jpg":[1400,788],"x10-vyloha.jpg":[518,733]};
+const SZ = {"late-voyager-kruh.jpg":[1160,1160],"m-gd1-landing.mp4":[1440,810],"m-gd1-archiv.mp4":[1440,810],"hk-dotek.png":[1393,1080],"krystal-hd.mp4":[924,924],"krystal-zaznam.mp4":[720,720],"bb-1.jpg":[990,1400],"beyond-borders_ig-feed_iphone-angled.jpg":[1600,1200],"direct-alpine-ilustrace-siroka.jpg":[1942,1086],"direct-alpine-ilustrace.jpg":[1600,1600],"gd1-web_landing_macbook-celni.jpg":[1600,1200],"hk-1.jpg":[1400,788],"hk-2.jpg":[1400,788],"hk-3.jpg":[1400,788],"hk-4.jpg":[1400,788],"hk-5.jpg":[1400,788],"hk-7.jpg":[1393,1080],"kr-2.jpg":[1318,879],"kr-3.jpg":[915,1371],"kr-5.jpg":[1151,832],"kr-6.jpg":[1253,835],"kr-billboard.jpg":[1600,848],"krystal-hd-poster.jpg":[1400,1400],"late_obloha_iphone.jpg":[1600,1200],"m-bb-feed.jpg":[771,1027],"m-bb-post.jpg":[1225,1614],"m-bb-profil.jpg":[771,1027],"m-da-tool.jpg":[1600,1067],"m-gd1-archiv.jpg":[1517,1087],"m-gd1-detail.jpg":[1213,869],"m-gd1-landing.jpg":[1600,1067],"m-gd1-mobil-archiv.jpg":[967,1282],"m-gd1-mobil-o.jpg":[967,1282],"m-gd1-mobil.jpg":[771,1027],"m-kr-tool.jpg":[1600,1067],"m-late-o-aplikaci.jpg":[814,1019],"m-late-obloha.jpg":[814,1019],"m-late-voyager.jpg":[814,1019],"m-po-ig.jpg":[569,1062],"m-x10-web.jpg":[1213,869],"po-3.jpg":[1400,836],"po-deti.jpg":[1200,1800],"po-diplom.jpg":[1800,1200],"po-fasada.jpg":[1440,1800],"po-foto-6.jpg":[1440,1800],"po-mapa-2.jpg":[1200,1800],"po-mapa.jpg":[1200,1800],"po-program.jpg":[1800,1200],"pokoje-plakat-ctverec.jpg":[1600,1600],"pokoje-plakat.jpg":[1280,1600],"strach-1.jpg":[1800,1800],"strach-2.jpg":[1800,1800],"strach-3.jpg":[1800,1800],"strach-4.jpg":[1800,1800],"strach-5.jpg":[1800,1800],"strach-6.jpg":[1800,1800],"strach-7.jpg":[1800,1800],"x10-foto-1.jpg":[1346,733],"x10-foto-2.jpg":[1346,733],"x10-oblicej-cervena.jpg":[1400,1544],"x10-plakat-1.jpg":[513,733],"x10-plakat-2.jpg":[512,733],"x10-plakat-3.jpg":[1127,1600],"x10-plakat-4.jpg":[1127,1600],"x10-program.jpg":[519,733],"x10-vstupenka.jpg":[1400,788],"x10-vyloha.jpg":[518,733]};
 const TOOLS = [
   {f:'01-fleky.html', n:'t1', k:'WebGL'},
   {f:'02-krystal.html', n:'t2', k:'Three.js'},
@@ -291,10 +291,12 @@ const voyLt = (() => {
   const E0 = earth(jdOf(T0)), dt = VU[0] * E0[0] + VU[1] * E0[1] + VU[2] * E0[2], e2 = E0[0] ** 2 + E0[1] ** 2 + E0[2] ** 2;
   const R0 = dt + Math.sqrt(LDAU * LDAU - e2 + dt * dt);
   return ms => { const R = R0 + VAU * (ms - T0) / 86400000, E = earth(jdOf(ms));
-    return Math.hypot(R * VU[0] - E[0], R * VU[1] - E[1], R * VU[2] - E[2]) * AU / CK; };
+    const d = Math.hypot(R * VU[0] - E[0], R * VU[1] - E[1], R * VU[2] - E[2]);
+    return { lt: d * AU / CK, km: d * AU }; };
 })();
-const voyText = () => { const s = Math.floor(voyLt(Date.now()));
+const voyText = () => { const s = Math.floor(voyLt(Date.now()).lt);
   return Math.floor(s / 86400) + 'd ' + Math.floor(s % 86400 / 3600) + 'h ' + Math.floor(s % 3600 / 60) + 'm ' + (s % 60) + 's'; };
+const voyKm = () => Math.round(voyLt(Date.now()).km).toLocaleString('cs-CZ').replace(/\u00a0/g, ' ') + ' KM · VZDALUJE SE 16,6 KM/S';
 
 function renderDetail(p) {
   warm(p, 99);
@@ -340,17 +342,22 @@ function renderDetail(p) {
     strip.after(ph2);
     // Voyager 1: obrazovka přímo z aplikace a vedle ní běžící čas, text nezasahuje do ilustrace
     const vg = document.createElement('div'); vg.className = 'dv-blk dv-row late-vg';
-    vg.innerHTML = `<div class="dv-rowin"><figure class="late-ph vg-ph"><img src="${img('late-app-03.jpg')}" alt="" decoding="async"></figure>`
-      + `<div class="late-vgtext"><small>Voyager 1 · jak dlouho k nám letí jeho signál</small>`
+    vg.innerHTML = `<div class="dv-rowin"><div class="late-sq2">`
+      + `<figure class="vg-kruh"><img src="${img('late-voyager-kruh.jpg')}" alt="" decoding="async"></figure>`
+      + `<div class="late-vgtext"><small>Voyager 1</small>`
+      + `<i>Souhvězdí Hadonoše · počítá se živě</i>`
       + `<b id="vgNum">${voyText()}</b>`
-      + `<em>Nejvzdálenější lidský výrobek. Na cestě od roku 1977, v aplikaci se číslo počítá živě.</em></div></div>`;
+      + `<em id="vgKm">${voyKm()}</em>`
+      + `<p>Nejvzdálenější lidský výrobek, na cestě od roku 1977. Od 18. listopadu 2026 k nám jeho signál letí déle než celý den.</p>`
+      + `</div></div></div>`;
     ph2.after(vg);
   } else {
     strip.innerHTML = `${water ? '<div class="dv-anim hk-voda" title="Táhni myší nebo prstem po hladině"><canvas></canvas></div>' : kr ? `<div class="dv-anim kr-vid"><video src="${img('krystal-hd.mp4')}" poster="${img('krystal-hd-poster.jpg')}" muted loop autoplay playsinline preload="auto"></video></div>` : bb ? '<div class="dv-anim bb-grid"><canvas></canvas></div>' : anim ? '<div class="dv-anim"><canvas></canvas></div>' : ''}${sw}`;
     first ? first.after(strip) : $('#dImgs').append(strip);
   }
   if (animStop) { animStop(); animStop = null; }
-  if (late) { const el = $('#vgNum'); const iv = setInterval(() => { const e = $('#vgNum'); if (e) e.textContent = voyText(); }, 1000); animStop = () => clearInterval(iv); if (el) el.textContent = voyText(); }
+  if (late) { const tick = () => { const e = $('#vgNum'), k = $('#vgKm'); if (e) e.textContent = voyText(); if (k) k.textContent = voyKm(); };
+    tick(); const iv = setInterval(tick, 1000); animStop = () => clearInterval(iv); }
   if (water) { // hladina z bodů: přesně ten kód, co běží na webu Helen Keller
     const cv = strip.querySelector('.hk-voda canvas');
     try { animStop = initVoda(cv); } catch (e) { console.warn(e); }

@@ -1145,23 +1145,29 @@ a.dv-next i.nx-arr,a.dv-next:hover i.nx-arr{margin-left:10px!important}
 }
 
 /* ==========================================================================
-   v48: Voyager 1 — obrazovka přímo z aplikace, vedle ní živě běžící čas
+   v48: Voyager 1 — kruh přímo z aplikace a pod ním texty, všechno ve čtverci
    ========================================================================== */
-.late-vg{background:#0b0b0c!important}
-.late-vg .dv-rowin{align-items:center;gap:clamp(18px,3vw,52px);
-  padding:clamp(22px,4vw,56px) clamp(18px,4vw,56px)}
-.late-vg .vg-ph{width:min(28%,290px);flex:none;margin:0}
-.late-vgtext{flex:1 1 0;min-width:0;color:#eaeaea;font-family:"PP Fraktion Mono",ui-monospace,monospace}
-.late-vgtext small{display:block;font-size:11px;letter-spacing:.05em;opacity:.55;margin-bottom:12px;text-transform:uppercase}
-.late-vgtext b{display:block;font-weight:400;font-size:clamp(30px,4.6vw,70px);line-height:1;letter-spacing:-.02em;
-  font-variant-numeric:tabular-nums;color:#30d158}
-.late-vgtext em{display:block;font-style:normal;font-size:12px;line-height:1.55;opacity:.55;margin-top:16px;max-width:34em}
+.late-vg{background:#000!important}
+.late-vg .dv-rowin{justify-content:center;padding:clamp(14px,2.4vw,30px)}
+.late-sq2{position:relative;container-type:inline-size;width:min(100%,80vh);aspect-ratio:1;background:#000;
+  overflow:hidden;display:flex;flex-direction:column;border-radius:9px}
+.late-vg .late-sq2 figure.vg-kruh{position:relative;flex:0 0 55%!important;width:100%!important;height:auto!important;margin:0;background:#000!important;overflow:hidden}
+.late-sq2 .vg-kruh img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;display:block;border-radius:0}
+.late-vgtext{flex:1 1 auto;min-height:0;padding:1.5cqw 5cqw 4cqw;color:#fff;
+  font-family:"PP Fraktion Mono",ui-monospace,monospace;display:flex;flex-direction:column}
+.late-vgtext small{display:block;font-size:3.6cqw;line-height:1.1;letter-spacing:.02em;text-transform:uppercase}
+.late-vgtext i{display:block;font-style:normal;font-size:1.55cqw;letter-spacing:.08em;text-transform:uppercase;
+  color:#8a8a8a;margin-top:1.4cqw}
+.late-vgtext b{display:block;font-weight:400;font-size:8.2cqw;line-height:1;letter-spacing:-.01em;
+  font-variant-numeric:tabular-nums;color:#30d158;margin-top:3.2cqw}
+.late-vgtext em{display:block;font-style:normal;font-size:1.5cqw;letter-spacing:.06em;color:#8a8a8a;
+  text-transform:uppercase;font-variant-numeric:tabular-nums;margin-top:2.4cqw}
+.late-vgtext p{margin:auto 0 0;padding-top:3cqw;font-size:1.85cqw;line-height:1.65;color:#eaeaea;max-width:52cqw}
 @media (max-width:760px){
-  .late-vg .dv-rowin{flex-direction:column;align-items:center;gap:20px}
-  .late-vg .vg-ph{width:54%}
-  .late-vgtext{text-align:center}
-  .late-vgtext b{font-size:11vw}
-  .late-vgtext em{margin-left:auto;margin-right:auto}
+  .late-sq2{width:100%}
+  .late-vg .dv-rowin{padding:8px;flex-direction:column}
+  /* na mobilu nesmí obecné pravidlo pro fotky v řadě shodit výšku kruhu */
+  .late-vgtext{padding:2cqw 5cqw 5cqw}
 }
 /* Helen Keller: hladina z bodů, stejná jako na webu projektu */
 .hk-voda{position:relative;background:#151515;overflow:hidden;aspect-ratio:16/9;touch-action:none;cursor:crosshair}
