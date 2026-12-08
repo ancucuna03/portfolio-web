@@ -1,5 +1,6 @@
 import { initPaper } from './paper.js?v=2';
 import { initLiquid } from './liquid.js';
+import { initVoda } from './voda.js';
 import { initRoam } from './roam.js';
 import { initFx } from './fx.js';
 
@@ -59,8 +60,8 @@ const P = [
   {id:'x10', t:'Divadlo X10', type:'Identity', pal:['#e8000f', '#111111', '#f2f2f2'], cov:{bg:'#e8000f',fg:'#111111'}, size:'big', thumb:'x10-oblicej-cervena.jpg',
    meta:[['Typ','Soutěžní návrh vizuální identity'],['Kontext','Divadlo X10, 3. místo'],['Role','Jedna z hlavních designérek týmu']],
    tx:['Soutěžní návrh vizuální identity pro Divadlo X10, na kterém jsme pracovali v týmu. Získal 3. místo a vyšel o něm článek.','Identita stojí na výrazné červené a na znaku X. Na plakátech se objevuje jako světelný kříž přes tváře, v generativní části se z drobných písmen X skládají celé portréty. Plakáty jsou navržené jako diptychy.','Návrh zahrnuje plakáty, program, vstupenky, výlohu, web i Facebook.'],
-   rows:[{d:1,f:['x10-plakat-1.jpg','x10-plakat-2.jpg']},{d:1,f:['x10-plakat-3.jpg','x10-plakat-4.jpg']},['x10-foto-1.jpg'],['x10-program.jpg','x10-vyloha.jpg'],['m-x10-web.jpg'],['x10-vstupenka.jpg'],['x10-foto-2.jpg']]},
-  {id:'beyond-borders', t:'Beyond Borders', type:'Identity', pal:['#f0b7e6', '#a9d7f5', '#f3f1ea'], strip:['#f0b7e6','#a9d7f5','#f3f1ea','#111214'], thumb:'beyond-borders_ig-feed_iphone-angled.jpg',
+   rows:[{d:1,f:['x10-plakat-1.jpg','x10-plakat-2.jpg']},{d:1,f:['x10-plakat-3.jpg','x10-plakat-4.jpg']},['x10-foto-1.jpg'],['x10-program.jpg','x10-vyloha.jpg'],['m-x10-web.jpg'],['x10-vstupenka.jpg']]},
+  {id:'beyond-borders', t:'Beyond Borders', type:'Identity', pal:['#f0b7e6', '#a9d7f5', '#c9c9c9'], strip:['#f0b7e6','#a9d7f5','#f3f1ea','#c9c9c9','#111214'], thumb:'beyond-borders_ig-feed_iphone-angled.jpg',
    meta:[['Typ','Identita konference a sociální sítě'],['Kontext','Dům kultury Ostrov, 5.–6. 11. 2026'],['Role','Vizuál, plakát a sociální sítě']],
    tx:['Vizuální identita pro Beyond Borders, česko-saské setkání kulturních a kreativních center v Domě kultury Ostrov.','Konference je dvojjazyčná, a tak s tím pracuje i systém: čeština a němčina stojí vedle sebe v jasně oddělených blocích a barvách. Kromě plakátu vznikla sada příspěvků na sociální sítě s jednoduchým pravidlem: jeden blok, jedna barva, velký text nahoře a malý dole.','Každý příspěvek má svou funkci. Odpočítává dny, připomíná datum a místo, zve na program a po akci děkuje.'],
    rows:[['bb-1.jpg'],['m-bb-profil.jpg','m-bb-feed.jpg','m-bb-post.jpg']]},
@@ -68,7 +69,7 @@ const P = [
    meta:[['Typ','Autorská kniha'],['Kontext','Maturitní práce, SUPŠ Žižkov, 2023'],['Kresby','Antonín Miřátský'],['Role','Koncept, design, sazba, fotografie a texty'],['Tisk','Kudla Press']],
    tx:['Kniha Strach vznikla na základě kreseb mého desetiletého bratrance Tondy. Představuje jeho svět plný fantazie, bubáků a strašidel.','Kresby doplňují mé fotografie a texty, které zaznamenávají rozhovory s Tondou právě o strachu a jeho představách.'],
    rows:[['strach-1.jpg'],['strach-2.jpg','strach-3.jpg'],['strach-4.jpg','strach-5.jpg'],['strach-6.jpg','strach-7.jpg']]},
-  {id:'krehkost', t:'Křehkost', type:'Identity', pal:['#36a2f6', '#2a2a2a', '#f2f2f2'], strip:['#36a2f6','#ff6b3b','#111111','#f4f4f4'], size:'big', thumb:'krystal-hd-poster.jpg',
+  {id:'krehkost', t:'Křehkost', type:'Identity', pal:['#36a2f6', '#2a2a2a', '#f2f2f2'], strip:['#36a2f6','#ff5c00','#111111','#f4f4f4'], size:'big', thumb:'krystal-hd-poster.jpg',
    meta:[['Typ','Návrh vizuální identity festivalu'],['Kontext','Umění ve městě 2026, FUD UJEP'],['Výsledek','Návrh se dostal do výběru']],
    tx:['Návrh vizuální identity pro sochařský festival Umění ve městě 2026 na téma Křehkost. Vznikl ve spolupráci se spolužačkou a dostal se do výběru, realizován ale nebyl.','Hlavním motivem je krystal jako symbol pevnosti i zranitelnosti. Pro festival jsme napsaly vlastní kreativní kód, který krystal generuje a odráží v jeho plochách fotografie.','Další inspirací byl obalový design křehkého zboží, jeho piktogramy, samolepky a výrazná typografie.'],
    rows:[['kr-billboard.jpg'],['kr-3.jpg','kr-2.jpg'],['m-kr-tool.jpg'],['kr-5.jpg','kr-6.jpg']]},
@@ -77,7 +78,7 @@ const P = [
    tx:['Spolupráce s Adamem Uchytilem na merchi pro outdoorovou značku Direct Alpine. Grafiku navrhl Adam, já jsem vytvořila nástroj na tvorbu ilustrací.','Nástroj převádí fotografie hor na liniové ilustrace. Horské hřebeny se v něm rozloží do stovek tenkých vrstevnic, se kterými se dá dál pracovat a exportovat je pro tisk na trička.'],
    rows:[['direct-alpine-ilustrace-siroka.jpg'],['m-da-tool.jpg']]},
 ];
-const SZ = {"m-gd1-landing.mp4":[1440,810],"m-gd1-archiv.mp4":[1440,810],"hk-dotek.png":[1393,1080],"krystal-hd.mp4":[924,924],"krystal-zaznam.mp4":[720,720],"bb-1.jpg":[990,1400],"beyond-borders_ig-feed_iphone-angled.jpg":[1600,1200],"direct-alpine-ilustrace-siroka.jpg":[1942,1086],"direct-alpine-ilustrace.jpg":[1600,1600],"gd1-web_landing_macbook-celni.jpg":[1600,1200],"hk-1.jpg":[1400,788],"hk-2.jpg":[1400,788],"hk-3.jpg":[1400,788],"hk-4.jpg":[1400,788],"hk-5.jpg":[1400,788],"hk-7.jpg":[1393,1080],"kr-2.jpg":[1318,879],"kr-3.jpg":[915,1371],"kr-5.jpg":[1151,832],"kr-6.jpg":[1253,835],"kr-billboard.jpg":[1600,848],"krystal-hd-poster.jpg":[924,924],"late_obloha_iphone.jpg":[1600,1200],"m-bb-feed.jpg":[771,1027],"m-bb-post.jpg":[1225,1614],"m-bb-profil.jpg":[771,1027],"m-da-tool.jpg":[1600,1067],"m-gd1-archiv.jpg":[1517,1087],"m-gd1-detail.jpg":[1213,869],"m-gd1-landing.jpg":[1600,1067],"m-gd1-mobil-archiv.jpg":[967,1282],"m-gd1-mobil-o.jpg":[967,1282],"m-gd1-mobil.jpg":[771,1027],"m-kr-tool.jpg":[1600,1067],"m-late-o-aplikaci.jpg":[814,1019],"m-late-obloha.jpg":[814,1019],"m-late-voyager.jpg":[814,1019],"m-po-ig.jpg":[569,1062],"m-x10-web.jpg":[1213,869],"po-3.jpg":[1400,836],"po-deti.jpg":[1200,1800],"po-diplom.jpg":[1800,1200],"po-fasada.jpg":[1440,1800],"po-foto-6.jpg":[1440,1800],"po-mapa-2.jpg":[1200,1800],"po-mapa.jpg":[1200,1800],"po-program.jpg":[1800,1200],"pokoje-plakat-ctverec.jpg":[1600,1600],"pokoje-plakat.jpg":[1280,1600],"strach-1.jpg":[1800,1800],"strach-2.jpg":[1800,1800],"strach-3.jpg":[1800,1800],"strach-4.jpg":[1800,1800],"strach-5.jpg":[1800,1800],"strach-6.jpg":[1800,1800],"strach-7.jpg":[1800,1800],"x10-foto-1.jpg":[1346,733],"x10-foto-2.jpg":[1346,733],"x10-oblicej-cervena.jpg":[1088,1200],"x10-plakat-1.jpg":[513,733],"x10-plakat-2.jpg":[512,733],"x10-plakat-3.jpg":[1127,1600],"x10-plakat-4.jpg":[1127,1600],"x10-program.jpg":[519,733],"x10-vstupenka.jpg":[1400,788],"x10-vyloha.jpg":[518,733]};
+const SZ = {"m-gd1-landing.mp4":[1440,810],"m-gd1-archiv.mp4":[1440,810],"hk-dotek.png":[1393,1080],"krystal-hd.mp4":[924,924],"krystal-zaznam.mp4":[720,720],"bb-1.jpg":[990,1400],"beyond-borders_ig-feed_iphone-angled.jpg":[1600,1200],"direct-alpine-ilustrace-siroka.jpg":[1942,1086],"direct-alpine-ilustrace.jpg":[1600,1600],"gd1-web_landing_macbook-celni.jpg":[1600,1200],"hk-1.jpg":[1400,788],"hk-2.jpg":[1400,788],"hk-3.jpg":[1400,788],"hk-4.jpg":[1400,788],"hk-5.jpg":[1400,788],"hk-7.jpg":[1393,1080],"kr-2.jpg":[1318,879],"kr-3.jpg":[915,1371],"kr-5.jpg":[1151,832],"kr-6.jpg":[1253,835],"kr-billboard.jpg":[1600,848],"krystal-hd-poster.jpg":[924,924],"late_obloha_iphone.jpg":[1600,1200],"m-bb-feed.jpg":[771,1027],"m-bb-post.jpg":[1225,1614],"m-bb-profil.jpg":[771,1027],"m-da-tool.jpg":[1600,1067],"m-gd1-archiv.jpg":[1517,1087],"m-gd1-detail.jpg":[1213,869],"m-gd1-landing.jpg":[1600,1067],"m-gd1-mobil-archiv.jpg":[967,1282],"m-gd1-mobil-o.jpg":[967,1282],"m-gd1-mobil.jpg":[771,1027],"m-kr-tool.jpg":[1600,1067],"m-late-o-aplikaci.jpg":[814,1019],"m-late-obloha.jpg":[814,1019],"m-late-voyager.jpg":[814,1019],"m-po-ig.jpg":[569,1062],"m-x10-web.jpg":[1213,869],"po-3.jpg":[1400,836],"po-deti.jpg":[1200,1800],"po-diplom.jpg":[1800,1200],"po-fasada.jpg":[1440,1800],"po-foto-6.jpg":[1440,1800],"po-mapa-2.jpg":[1200,1800],"po-mapa.jpg":[1200,1800],"po-program.jpg":[1800,1200],"pokoje-plakat-ctverec.jpg":[1600,1600],"pokoje-plakat.jpg":[1280,1600],"strach-1.jpg":[1800,1800],"strach-2.jpg":[1800,1800],"strach-3.jpg":[1800,1800],"strach-4.jpg":[1800,1800],"strach-5.jpg":[1800,1800],"strach-6.jpg":[1800,1800],"strach-7.jpg":[1800,1800],"x10-foto-1.jpg":[1346,733],"x10-foto-2.jpg":[1346,733],"x10-oblicej-cervena.jpg":[1400,1544],"x10-plakat-1.jpg":[513,733],"x10-plakat-2.jpg":[512,733],"x10-plakat-3.jpg":[1127,1600],"x10-plakat-4.jpg":[1127,1600],"x10-program.jpg":[519,733],"x10-vstupenka.jpg":[1400,788],"x10-vyloha.jpg":[518,733]};
 const TOOLS = [
   {f:'01-fleky.html', n:'t1', k:'WebGL'},
   {f:'02-krystal.html', n:'t2', k:'Three.js'},
@@ -95,7 +96,7 @@ const SHEETS = [
 // x, y: střed (-1 až 1 v rámci okna), s: výška listu jako díl výšky okna, r: otočení, t: náklon
 const LAYOUT = {
   desk: [{x:-.5,y:.13,s:.52,r:-9,t:14},{x:-.17,y:-.04,s:.55,r:6,t:-11},{x:.16,y:.09,s:.53,r:-5,t:9},{x:.49,y:-.11,s:.55,r:4,t:-7}],
-  mob:  [{x:-.42,y:.5,s:.27,r:-7,t:8},{x:.38,y:.52,s:.28,r:5,t:-6},{x:-.32,y:.1,s:.28,r:4,t:6},{x:.32,y:.06,s:.28,r:-4,t:-4}],
+  mob:  [{x:-.38,y:.50,s:.30,r:-6,t:8},{x:.38,y:.44,s:.30,r:5,t:-6},{x:-.36,y:-.27,s:.285,r:5,t:6},{x:.37,y:-.30,s:.285,r:-5,t:-4}],
 };
 
 const $ = s => document.querySelector(s);
@@ -128,10 +129,7 @@ const flat = p => p.rows.flatMap(r => Array.isArray(r) ? r : r.f);
 const cover = p => p.thumb || p.poster;
 // při najetí vyjedou zpoza karty další dva listy projektu
 // listy jako na referenci: šest tenkých vrstev s přechody v barvách projektu, při najetí vyjedou zpoza fotky nahoru
-function deck(p) {
-  const [a, b, c] = p.pal || ['#999', '#666', '#ddd'];
-  return `<span class="deck" aria-hidden="true" data-pal="${(p.strip || p.pal || []).join(',')}" style="--c1:${a};--c2:${b};--c3:${c}">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(i => `<i class="d${i}"></i>`).join('')}</span>`;
-}
+function deck(p) { return ''; } // listy zrušené: karta se při najetí jen jemně zvýrazní
 // barvy vrstev: z palety projektu (vzorník), ne z jedné fotky. Listy se střídají: jednobarevný, přechod, jednobarevný…
 // doplní se bílá a černá, pořadí je takové, aby sousední listy nesplývaly a list u fotky se lišil od jejího horního okraje
 function sampleDeck(card) {
@@ -189,7 +187,20 @@ function sampleDeck(card) {
 function renderGrid() {
   $('#grid').innerHTML = P.map(p => `<a class="card ${p.size === 'big' ? 'wide' : ''} ${p.tall ? 'tall' : ''}" href="#p-${p.id}" draggable="false">${deck(p)}<div class="ph m">${media(p)}</div><div class="cf"><span class="cn">${esc(p.t)}</span><span class="ct">${esc(t(p.type))}</span><span class="cd">${esc(nbAll(p.meta && p.meta[0] ? p.meta[0][1] : t(p.type)))}</span></div></a>`).join('');
   document.querySelectorAll('#grid .card').forEach(sampleDeck);
+  document.querySelectorAll('#grid .card').forEach((c, i) => {
+    const pr = P[i];
+    const go = () => warm(pr);
+    c.addEventListener('pointerenter', go, { once: true });
+    c.addEventListener('touchstart', go, { once: true, passive: true });
+  });
   revealCards();
+}
+// fotky projektu se začnou stahovat už při najetí na kartu, ať je detail hned celý
+const warmed = new Map();
+function warm(p, n = 8) {
+  if (!p) return;
+  const had = warmed.get(p.id) || 0; if (had >= n) return; warmed.set(p.id, n);
+  flat(p).filter(f => !/\.mp4$/.test(f)).slice(had, n).forEach(f => { const i = new Image(); i.decoding = 'async'; i.src = img(f); });
 }
 // karty se při scrollu plynule objeví, místo aby naskočily
 let cardIO = null;
@@ -265,7 +276,28 @@ $('#nextP').addEventListener('click', e => {
 // typografie: jedno- a dvoupísmenná slova a čísla nenechávat na konci řádku
 const nb = x => x.replace(/([.!?]) (\S+) (?=\S)/g, '$1 $2\u00a0').replace(/(^|[\s(„])([^\W\d_]{1,2}) /gu, '$1$2\u00a0').replace(/(\d[.,]?) (?=[\w\d–])/gu, '$1\u00a0').replace(/ – /g, '\u00a0– ');
 const lum = c => { const n = parseInt(c.slice(1), 16); return (.2126 * (n >> 16) + .7152 * (n >> 8 & 255) + .0722 * (n & 255)) / 255; };
+/* ---------- Voyager 1: stejný výpočet jako v aplikaci LATE ----------
+   (kotva NASA: 1 světelný den 18. 11. 2026 10:16:07 UTC, rychlost ~16,9 km/s) */
+const voyLt = (() => {
+  const D2R = Math.PI / 180, AU = 149597870.7, CK = 299792.458, LDAU = 86400 * CK / AU;
+  const jdOf = ms => ms / 86400000 + 2440587.5;
+  const sunPos = J => { const d = J - 2451545, g = (357.529 + .98560028 * d) * D2R, q = 280.459 + .98564736 * d;
+    return { L: (q + 1.915 * Math.sin(g) + .020 * Math.sin(2 * g)) * D2R, R: 1.00014 - .01671 * Math.cos(g) - .00014 * Math.cos(2 * g) }; };
+  const earth = J => { const s = sunPos(J); return [-s.R * Math.cos(s.L), -s.R * Math.sin(s.L), 0]; };
+  const ra = 17.248057 * 15 * D2R, dec = 12.109378 * D2R, ob = 23.4393 * D2R;
+  const v = [Math.cos(dec) * Math.cos(ra), Math.cos(dec) * Math.sin(ra), Math.sin(dec)];
+  const VU = [v[0], Math.cos(ob) * v[1] + Math.sin(ob) * v[2], -Math.sin(ob) * v[1] + Math.cos(ob) * v[2]];
+  const T0 = Date.UTC(2026, 10, 18, 10, 16, 7), VAU = 16.9 * 86400 / AU;
+  const E0 = earth(jdOf(T0)), dt = VU[0] * E0[0] + VU[1] * E0[1] + VU[2] * E0[2], e2 = E0[0] ** 2 + E0[1] ** 2 + E0[2] ** 2;
+  const R0 = dt + Math.sqrt(LDAU * LDAU - e2 + dt * dt);
+  return ms => { const R = R0 + VAU * (ms - T0) / 86400000, E = earth(jdOf(ms));
+    return Math.hypot(R * VU[0] - E[0], R * VU[1] - E[1], R * VU[2] - E[2]) * AU / CK; };
+})();
+const voyText = () => { const s = Math.floor(voyLt(Date.now()));
+  return Math.floor(s / 86400) + 'd ' + Math.floor(s % 86400 / 3600) + 'h ' + Math.floor(s % 3600 / 60) + 'm ' + (s % 60) + 's'; };
+
 function renderDetail(p) {
+  warm(p, 99);
   const c0 = (p.pal || ['#111214'])[0];
   $('#dPill').textContent = p.t;
   $('#dTitle').textContent = p.t;
@@ -285,41 +317,50 @@ function renderDetail(p) {
     const sum = fs.reduce((a, f) => a + ar(f), 0);
     // řada fotek o stejné výšce; samostatná fotka na výšku nepřeroste výšku okna
     const w = fs.length === 1 ? `width:min(100%,calc(86vh * ${ar(fs[0]).toFixed(4)}))` : `max-width:calc(86vh * ${sum.toFixed(4)})`;
-    return `<div class="dv-blk dv-row${dip ? ' dip' : ''}"><div class="dv-rowin" style="${w}">${fs.map(f => `<figure style="flex:${ar(f).toFixed(4)} 1 0">${/\.mp4$/.test(f) ? `<video src="${img(f)}" muted loop autoplay playsinline preload="metadata" style="aspect-ratio:${SZ[f][0]}/${SZ[f][1]}"></video>` : `<img src="${img(f)}" alt="" ${n++ > 1 ? 'loading="lazy"' : ''} decoding="async" style="aspect-ratio:${SZ[f] ? SZ[f][0] + '/' + SZ[f][1] : 'auto'}">`}</figure>`).join('')}</div></div>`;
+    return `<div class="dv-blk dv-row${dip ? ' dip' : ''}" style="${w}"><div class="dv-rowin">${fs.map(f => `<figure style="flex:${(ar(f) / sum).toFixed(4)} 1 0">${/\.mp4$/.test(f) ? `<video src="${img(f)}" muted loop autoplay playsinline preload="metadata" style="aspect-ratio:${SZ[f][0]}/${SZ[f][1]}"></video>` : `<img src="${img(f)}" alt="" decoding="async" fetchpriority="${n++ > 1 ? 'low' : 'high'}" style="aspect-ratio:${SZ[f] ? SZ[f][0] + '/' + SZ[f][1] : 'auto'}">`}</figure>`).join('')}</div></div>`;
   }).join('');
   // blok s animací k tématu a barevnost projektu, hned za první fotkou
   const first = $('#dImgs').querySelector('.dv-row');
   const strip = document.createElement('div'); strip.className = 'dv-blk dv-row dv-band';
   // animace jen tam, kde k vizuálu sedí; jinde jen barevnost projektu
-  const anim = ['x10', 'late', 'helen-keller'].includes(p.id);
-  const water = false, late = p.id === 'late', kr = p.id === 'krehkost', bb = p.id === 'beyond-borders';
+  const anim = ['x10', 'helen-keller'].includes(p.id);
+  const water = p.id === 'helen-keller', late = p.id === 'late', kr = p.id === 'krehkost', bb = p.id === 'beyond-borders';
   const sw = `<div class="dv-strip">${(p.strip || p.pal || []).map(c => `<span style="background:${c};color:${lum(c) < .5 ? 'rgba(255,255,255,.82)' : 'rgba(0,0,0,.68)'}"><small>${c}</small></span>`).join('')}</div>`;
   if (late) {
-    // LATE: příběh z appky. 1) tři skutečné obrazovky appky na tmavém, 2) široký blok: nebe nad Českem teď,
-    // 3) čtverec: Voyager 1 a živý odpočet vedle čtverce s dvanácti snímky (Twelve frames) ve smyčce
+    // LATE: všechno jsou skutečné obrazovky a obrázky z aplikace, nic dokresleného
+    const screens = f => `<figure class="late-ph"><img src="${img(f)}" alt="" decoding="async"></figure>`;
     const ph = document.createElement('div'); ph.className = 'dv-blk dv-row late-phones';
-    ph.innerHTML = `<div class="late-phin">${['late-app-00.jpg', 'late-app-03.jpg', 'late-app-07.jpg'].map((f, k) => `<figure class="late-ph"><img src="${img(f)}" alt="" ${k ? 'loading="lazy"' : ''} decoding="async"></figure>`).join('')}</div>`;
+    ph.innerHTML = `<div class="late-phin">${['late-app-00.jpg', 'late-app-02.jpg', 'late-app-05.jpg'].map(screens).join('')}</div>`;
     $('#dImgs').append(ph);
-    strip.innerHTML = `<div class="dv-anim late-sky"><canvas></canvas><div class="late-ui"><span>NEBE NAD ČESKEM</span><span id="lateNow"></span><span>HVĚZDY DO 5. MAG</span></div><div class="late-hint">${esc(nb(matchMedia('(hover:none)').matches ? 'Dotkni se hvězdy: jak staré je její světlo' : 'Najeď na hvězdu: jak staré je její světlo'))}</div></div>${sw}`;
+    // široký blok: nebe nad Českem z aplikace, prolíná se do rozkladu na R, G, B jako při přejetí prstem
+    strip.innerHTML = `<div class="dv-anim late-sky"><img src="${img('late-nebe.jpg')}" alt="" decoding="async"><img class="rgb" src="${img('late-nebe-rgb.jpg')}" alt="" loading="lazy" decoding="async"></div>${sw}`;
     ph.after(strip);
+    const ph2 = document.createElement('div'); ph2.className = 'dv-blk dv-row late-phones';
+    ph2.innerHTML = `<div class="late-phin">${['late-app-07.jpg', 'late-app-09.jpg', 'late-app-11.jpg'].map(screens).join('')}</div>`;
+    strip.after(ph2);
+    // Voyager 1: obrazovka přímo z aplikace a vedle ní běžící čas, text nezasahuje do ilustrace
     const vg = document.createElement('div'); vg.className = 'dv-blk dv-row late-vg';
-    const TF = ['Nebe nad Ústím', 'Měsíc', 'Slunce', 'Voyager 1', 'Sírius', 'Velký vůz', 'Polárka', 'Mlhovina v Orionu', 'Deneb', 'Dvojitá hvězdokupa', 'Hvězdokupa v Herkulovi', 'Galaxie v Andromedě', 'Reliktní záření'];
-    vg.innerHTML = `<div class="dv-rowin"><figure class="late-sq"><canvas></canvas><div class="late-ui"><span>TWELVE FRAMES</span><span>VOYAGER 1</span><span id="lateDate"></span></div><div class="late-cd"><small>VOYAGER 1 · SVĚTLO LETÍ K ZEMI</small><b id="lateCd">—</b><em id="lateKm"></em></div></figure><figure class="late-sq late-tf"><div class="tf-stack">${TF.map((n, k) => `<img src="${img(`late-tf-${String(k).padStart(2, '0')}.jpg`)}" alt="${esc(n)}" ${k ? 'loading="lazy"' : ''} decoding="async">`).join('')}</div></figure></div>`;
-    strip.after(vg);
+    vg.innerHTML = `<div class="dv-rowin"><figure class="late-ph vg-ph"><img src="${img('late-app-03.jpg')}" alt="" decoding="async"></figure>`
+      + `<div class="late-vgtext"><small>Voyager 1 · jak dlouho k nám letí jeho signál</small>`
+      + `<b id="vgNum">${voyText()}</b>`
+      + `<em>Nejvzdálenější lidský výrobek. Na cestě od roku 1977, v aplikaci se číslo počítá živě.</em></div></div>`;
+    ph2.after(vg);
   } else {
-    strip.innerHTML = `${water ? '<div class="dv-anim dv-water" title="Kapky se dají chytit a odhodit"><img src="img/hk-2.jpg" alt="" decoding="async"></div>' : kr ? `<div class="dv-anim kr-vid"><video src="${img('krystal-hd.mp4')}" poster="${img('krystal-hd-poster.jpg')}" muted loop autoplay playsinline preload="auto"></video></div>` : bb ? '<div class="dv-anim bb-grid"><canvas></canvas></div>' : anim ? '<div class="dv-anim"><canvas></canvas></div>' : ''}${sw}`;
+    strip.innerHTML = `${water ? '<div class="dv-anim hk-voda" title="Táhni myší nebo prstem po hladině"><canvas></canvas></div>' : kr ? `<div class="dv-anim kr-vid"><video src="${img('krystal-hd.mp4')}" poster="${img('krystal-hd-poster.jpg')}" muted loop autoplay playsinline preload="auto"></video></div>` : bb ? '<div class="dv-anim bb-grid"><canvas></canvas></div>' : anim ? '<div class="dv-anim"><canvas></canvas></div>' : ''}${sw}`;
     first ? first.after(strip) : $('#dImgs').append(strip);
   }
   if (animStop) { animStop(); animStop = null; }
-  if (water) { // kapky vody přes fotku jako na úvodu: dají se chytit myší, odhodit a slijí se zpátky
-    const box = strip.querySelector('.dv-water'); try { initLiquid(box, { img: box.querySelector('img'), events: box, bg: [12, 12, 14] }); } catch (e) { console.warn(e); }
-  } else if (late) { const a = lateSky(strip.querySelector('canvas')), b = lateVoyager($('#dImgs').querySelector('.late-sq canvas')), c = lateTF($('#dImgs').querySelector('.tf-stack')); animStop = () => { a(); b(); c(); }; }
+  if (late) { const el = $('#vgNum'); const iv = setInterval(() => { const e = $('#vgNum'); if (e) e.textContent = voyText(); }, 1000); animStop = () => clearInterval(iv); if (el) el.textContent = voyText(); }
+  if (water) { // hladina z bodů: přesně ten kód, co běží na webu Helen Keller
+    const cv = strip.querySelector('.hk-voda canvas');
+    try { animStop = initVoda(cv); } catch (e) { console.warn(e); }
+  }
   else if (bb) animStop = bbBlocks(strip.querySelector('canvas'));
   else if (anim) startAnim(strip.querySelector('canvas'), p);
   const nx = P[(P.indexOf(p) + 1) % P.length];
   $('#nextP').href = '#p-' + nx.id; $('#nextName').textContent = nx.t; $('#nextType').textContent = t(nx.type); $('#nextP').dataset.c = (nx.pal || ['#111214'])[0];
   const det = $('#detail');
-  const io = new IntersectionObserver(en => en.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root: det, rootMargin: '0px 0px -6% 0px' });
+  const io = new IntersectionObserver(en => en.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root: det, rootMargin: '0px 0px 22% 0px' });
   det.querySelectorAll('.dv-blk').forEach(f => io.observe(f));
 }
 /* ---------- Křehkost: nálepky ze sociálních sítí se lepí na plochu (samy i po kliknutí) ---------- */
@@ -548,7 +589,7 @@ function route() {
         // FLIP: list z karty letí na místo barevného bloku, během letu se zbarví do barvy projektu
         cur = p; renderDetail(p); det.hidden = false; det.scrollTop = 0;
         document.body.classList.add('det-open');
-        const to = $('#dCover').getBoundingClientRect(), c0 = (p.pal || ['#111214'])[0];
+        const to = $('#dCover').getBoundingClientRect(), c0 = (p.cov && p.cov.bg) || (p.pal || ['#111214'])[0];
         const f = document.createElement('div'); f.className = 'open-fly';
         f.style.cssText = `left:${of.r.left}px;top:${of.r.top}px;width:${of.r.width}px;height:${of.r.height}px;background-image:url("${of.src}")`;
         f.innerHTML = `<i style="background:${c0}"></i>`;

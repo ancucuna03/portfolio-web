@@ -23,3 +23,6 @@ html.pv .stage canvas{max-height:100%!important}
 .stage{background:#d6d6d6!important}
 html.pv .stage{background:#dcdcdc!important}
 .stage canvas{border-radius:8px!important}
+/* v47: v náhledu je plocha nástroje vždy na střed, ať je okno jakkoli široké */
+html.pv .stage{display:grid!important;place-items:center!important;padding:0!important}
+html.pv .stage canvas{max-width:100%!important;max-height:100%!important;width:auto!important;height:auto!important;border-radius:0!important}
