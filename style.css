@@ -1173,3 +1173,10 @@ a.dv-next i.nx-arr,a.dv-next:hover i.nx-arr{margin-left:10px!important}
 .hk-voda{position:relative;background:#151515;overflow:hidden;aspect-ratio:16/9;touch-action:none;cursor:crosshair}
 .hk-voda canvas{display:block;width:100%;height:100%}
 @media (max-width:760px){.hk-voda{aspect-ratio:4/3}}
+/* mockupy telefonu: šedý rámeček má zaoblené rohy jako displej uvnitř */
+.dv-row figure.late-ph{border-radius:clamp(22px,2.8vw,38px)!important}
+@media (max-width:760px){.dv-row figure.late-ph{border-radius:26px!important}
+  .dv-row figure.late-ph img{border-radius:20px}}
+/* O mně: panel se vykresluje dopředu, aby první vyjetí neseklo */
+.top .about .about-sl{contain:paint;backface-visibility:hidden}
+.top .about .about-in>*{will-change:opacity,transform}
