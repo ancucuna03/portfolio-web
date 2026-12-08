@@ -1180,3 +1180,32 @@ a.dv-next i.nx-arr,a.dv-next:hover i.nx-arr{margin-left:10px!important}
 /* O mně: panel se vykresluje dopředu, aby první vyjetí neseklo */
 .top .about .about-sl{contain:paint;backface-visibility:hidden}
 .top .about .about-in>*{will-change:opacity,transform}
+/* na telefonu jen křížek, bez kolečka; bílý s jemným stínem, takže je vidět na světlém i tmavém */
+@media (max-width:760px){
+  .dv-pill{background:none!important;box-shadow:none!important;border:0!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;padding:0!important}
+  .dv-pill button{width:40px;height:40px;background:none!important;box-shadow:none!important;
+    color:#fff!important;font-size:28px;line-height:1;
+    filter:drop-shadow(0 1px 2px rgba(17,18,20,.55)) drop-shadow(0 0 6px rgba(17,18,20,.35))}
+  .dv-pill button:hover{background:none!important}
+}
+/* na telefonu zůstávají tři obrazovky LATE vedle sebe a každá je celý telefon */
+@media (max-width:760px){
+  .late-phones .late-phin{flex-direction:row!important;gap:8px;padding:16px 10px;overflow:visible;align-items:flex-start}
+  .late-phones .late-phin figure.late-ph{flex:none!important;width:31%!important;padding:3px;
+    border-radius:14px!important;box-shadow:inset 0 0 0 1px #2c2c2e,0 10px 26px rgba(0,0,0,.5)}
+  .late-phones .late-phin figure.late-ph img{border-radius:11px}
+}
+
+/* ---------- v49: O mně na telefonu — panel se dá rolovat a zavírá se svižně ---------- */
+@media (max-width:760px){
+  .top .about{overflow:visible}
+  .top .about .about-sl{max-height:100svh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    transition:transform .42s cubic-bezier(.22,.8,.24,1),opacity .24s ease;will-change:auto}
+  .top .about,.top .about[hidden]{transition:visibility 0s .42s}
+  .top .about .about-in>*{transition:opacity .22s ease,transform .22s ease}
+  .top.open .about .about-in>*{transition:opacity .45s ease .18s,transform .5s cubic-bezier(.22,.8,.24,1) .14s}
+  .top.open .about .about-in>:nth-child(2){transition-delay:.24s}
+  .top.open .about .about-in>:nth-child(3){transition-delay:.3s}
+  .about-in{padding-bottom:64px}
+}

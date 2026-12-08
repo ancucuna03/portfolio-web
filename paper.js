@@ -9,7 +9,8 @@ export function initPaper(host, sheets, opts = {}) {
   try {
     renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
   } catch (e) { return null; }
-  renderer.setPixelRatio(Math.min(1.5, devicePixelRatio || 1));
+  // na telefonu se kreslí ve vyšším rozlišení, aby plakáty nebyly rozmazané
+  renderer.setPixelRatio(Math.min(innerWidth < 760 ? 2.5 : 2, devicePixelRatio || 1));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.autoUpdate = false;

@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Portfolio grafické designérky, druhá verze webu. Úvod tvoří čtyři projekty jako listy papíru plovoucí na hladině, které lze chytit, táhnout, otáčet a zmačkat, a po chvíli se vrátí na místo. Pod ním mřížka prací, interaktivní nástroje, o mně a kontakt.">
 <meta name="color-scheme" content="light">
 <link rel="stylesheet" href="fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=58">
+<link rel="stylesheet" href="style.css?v=62">
 <link rel="modulepreload" href="lib/three.module.min.js">
 </head>
 <body>
@@ -27,7 +27,7 @@
 <header class="top" id="top">
   <a class="name" href="#" data-home>Anna Miřátská</a>
   <nav class="links">
-    <a href="#prace" data-i18n="works">Práce</a>
+    <a href="#prace" data-i18n="works">Projekty</a>
     <a href="#nastroje" data-i18n="tools">Nástroje</a>
     <button id="aboutBtn" aria-expanded="false" aria-controls="about"><span data-i18n="about">O mně</span> <span class="arr">↓</span></button>
     <a href="#kontakt" data-i18n="contact">Kontakt</a>
@@ -61,7 +61,7 @@
 
   <section class="works" id="prace" aria-labelledby="worksH">
     <div class="works-head">
-      <h2 id="worksH" class="sec-h works-title" data-i18n="worksH">Práce</h2>
+      <h2 id="worksH" class="sec-h works-title" data-i18n="worksH">Projekty</h2>
       <div class="dens" role="group">
         <button id="densMinus" data-i18n-aria="fewer" aria-label="Méně sloupců">−</button>
         <button id="densPlus" data-i18n-aria="more" aria-label="Více sloupců">+</button>
@@ -78,10 +78,10 @@
     </div>
     <div class="tools-r">
       <div class="tool-win">
-        <div class="tw-bar"><span id="twName"></span><button class="tw-open" id="twOpen"><span data-i18n="openTool">Otevřít</span> ↗</button></div>
-        <div class="tw-body" id="twBody" role="button" tabindex="0" aria-label="Otevřít nástroj">
+        <div class="tw-bar"><span id="twName"></span></div>
+        <div class="tw-body" id="twBody" role="button" tabindex="0" aria-label="Vyzkoušet nástroj">
           <iframe id="toolFrame" title="Nástroj" tabindex="-1" loading="lazy"></iframe>
-          <span class="tw-play"><span data-i18n="play">Hrát</span><i aria-hidden="true">→</i></span>
+          <span class="tw-play"><span data-i18n="play">Vyzkoušet</span><i aria-hidden="true">→</i></span>
         </div>
       </div>
     </div>
@@ -126,6 +126,6 @@
   <iframe id="toolOverFrame" title="Nástroj"></iframe>
 </div>
 
-<script type="module" src="app.js?v=53"></script>
+<script type="module" src="app.js?v=56"></script>
 </body>
 </html>

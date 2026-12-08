@@ -1,4 +1,4 @@
-import { initPaper } from './paper.js?v=2';
+import { initPaper } from './paper.js?v=3';
 import { initLiquid } from './liquid.js';
 import { initVoda } from './voda.js';
 import { initRoam } from './roam.js';
@@ -8,30 +8,30 @@ import { initFx } from './fx.js';
 // česká sazba: jednopísmenné předložky a spojky (a, i, k, o, s, u, v, z) i dvoupísmenné nenechat na konci řádku
 const nbAll = x => x.replace(/(^|[\s(„])([^\W\d_]{1,2}) /gu, '$1$2\u00a0').replace(/(\d[.,]?) (?=[\w\d–])/gu, '$1\u00a0').replace(/ – /g, '\u00a0– ');
 const T = {
-  cs: {photos2:'fotky',photos5:'fotek',photo:'Foto',type:'Typ',morePhotos:'Další fotky projektu',location:'Lokace',focus:'Zaměření',all:'Všechny projekty',fewer:'Méně sloupců',more:'Více sloupců',works:'Práce',tools:'Nástroje',about:'O mně',contact:'Kontakt',
+  cs: {photos2:'fotky',photos5:'fotek',photo:'Foto',type:'Typ',morePhotos:'Další fotky projektu',location:'Lokace',focus:'Zaměření',all:'Všechny projekty',fewer:'Méně sloupců',more:'Více sloupců',works:'Projekty',tools:'Nástroje',about:'O mně',contact:'Kontakt',
     lead:'Grafická designérka. Dělám vizuální identity, plakáty, knihy a weby a k tomu si píšu vlastní nástroje.',
     hint:'Listy se dají chytit a rozhrnout. Když list podržíš, zmačkáš ho.',
-    toolsH:'Nástroje\nna hraní',toolsP:'Nástroje, které jsem navrhla pro své projekty.\nVyzkoušej si\u00a0je.',play:'Hrát',openTool:'Otevřít',
+    toolsH:'Nástroje\nna hraní',toolsP:'Nástroje, které jsem navrhla pro své projekty.\nVyzkoušej si\u00a0je.',play:'Vyzkoušet',openTool:'Otevřít',
     open:'Otevřít na celou obrazovku',locationV:'Česká republika',
     write:'Napište mi',up:'Nahoru ↑',back:'Zpět',client:'Klient',role:'Role',roleV:'Art direction, grafika',close:'Zavřít',
     next:'Další projekt',view:'otevřít',
     Web:'Web',Identity:'Vizuální identita',Pmu:'Přehlídka mladého umění',App:'Aplikace',Book:'Kniha, ilustrace',Tool:'Nástroj',Code:'Kreativní kód',
     aboutLead:'Jsem grafická designérka a studuji poslední ročník bakaláře v ateliéru Grafický design 1 na FUD UJEP. Věnuji se vizuální komunikaci pro tisk i digitál.',
     aboutBody:'K projektům si ráda píšu vlastní nástroje v kódu a jejich prostřednictvím se snažím posouvat své limity o kus dál. Předtím jsem rok a půl pracovala jako seniorní grafička v marketingové agentuře Image Nation a dva roky v tiskárně, kde jsem připravovala data a tiskla.',
-    study:'Studium',studyV:'FUD UJEP, ateliér Grafický design 1. Dříve SUPŠ Žižkov, grafický design',focusV:'Vizuální identita, tisk a předtisková příprava, kniha a sazba, web, kreativní kód',toolsRow:'Software',pdf:'Portfolio ke stažení',pdfRow:'Stáhnout PDF',worksH:'Práce',foot:'Anna Miřátská, grafická designérka',dlFail:'Stažení se nepodařilo, PDF se otevře v nové záložce.',allBack:'← Všechny projekty',allBack2:'Všechny projekty',
+    study:'Studium',studyV:'FUD UJEP, ateliér Grafický design 1. Dříve SUPŠ Žižkov, grafický design',focusV:'Vizuální identita, tisk a předtisková příprava, kniha a sazba, web, kreativní kód',toolsRow:'Software',pdf:'Portfolio ke stažení',pdfRow:'Stáhnout PDF',worksH:'Projekty',foot:'Anna Miřátská, grafická designérka',dlFail:'Stažení se nepodařilo, PDF se otevře v nové záložce.',allBack:'← Všechny projekty',allBack2:'Všechny projekty',
     contactP:'Věnuji se vizuální identitě, plakátům, knihám a webu, často ve spojení s vlastním nástrojem napsaným v kódu. Pro spolupráci, zakázku nebo stáž mě můžete kontaktovat.',
     t1:'Křehkost vzpomínky',t2:'Krystal',t3:'Body',t4:'X10',t5:'Datová koroze'},
-  en: {photos2:'photos',photos5:'photos',photo:'Photo',type:'Type',morePhotos:'More project photos',location:'Location',focus:'Focus',all:'All projects',fewer:'Fewer columns',more:'More columns',works:'Work',tools:'Tools',about:'About',contact:'Contact',
+  en: {photos2:'photos',photos5:'photos',photo:'Photo',type:'Type',morePhotos:'More project photos',location:'Location',focus:'Focus',all:'All projects',fewer:'Fewer columns',more:'More columns',works:'Projects',tools:'Tools',about:'About',contact:'Contact',
     lead:'Graphic designer. I make visual identities, posters, books and websites, and write my own tools to make them with.',
     hint:'Grab the sheets and spread them out. Hold one to crumple it.',
-    toolsH:'Tools\nto play with',toolsP:'Tools I wrote for my own projects. Try them\u00a0out.',play:'Play',openTool:'Open',
+    toolsH:'Tools\nto play with',toolsP:'Tools I wrote for my own projects. Try them\u00a0out.',play:'Try it',openTool:'Open',
     open:'Open full screen',locationV:'Czech Republic',
     write:'Write to me',up:'Back to top ↑',back:'Back',client:'Client',role:'Role',roleV:'Art direction, graphic design',close:'Close',
     next:'Next project',view:'open',
     Web:'Web',Identity:'Visual identity',Pmu:'Exhibition of Young Art',App:'App',Book:'Book, illustration',Tool:'Tool',Code:'Creative code',
     aboutLead:'I am a graphic designer in the final year of my bachelor studies in the Graphic Design 1 studio at FUD UJEP. I work on visual communication for print and digital.',
     aboutBody:'I like to write my own tools in code for my projects and use them to push my limits a little further. Before that I spent a year and a half as a senior designer at the marketing agency Image Nation and two years in a print shop, preparing files and printing.',
-    study:'Studies',studyV:'FUD UJEP, Graphic Design 1 studio. Previously SUPŠ Žižkov, graphic design',focusV:'Visual identity, print and prepress, books and typesetting, web, creative code',toolsRow:'Software',pdf:'Download portfolio',pdfRow:'Download PDF',worksH:'Work',foot:'Anna Miřátská, graphic designer',dlFail:'Download failed, the PDF opens in a new tab.',allBack:'← All projects',allBack2:'All projects',
+    study:'Studies',studyV:'FUD UJEP, Graphic Design 1 studio. Previously SUPŠ Žižkov, graphic design',focusV:'Visual identity, print and prepress, books and typesetting, web, creative code',toolsRow:'Software',pdf:'Download portfolio',pdfRow:'Download PDF',worksH:'Projects',foot:'Anna Miřátská, graphic designer',dlFail:'Download failed, the PDF opens in a new tab.',allBack:'← All projects',allBack2:'All projects',
     contactP:'I work on visual identity, posters, books and the web, often combined with a custom tool written in code. For collaboration, commissions or an internship, please get in touch.',
     t1:'Fragility of Memory',t2:'Crystal',t3:'Points',t4:'X10',t5:'Data corrosion'}
 };
@@ -78,7 +78,7 @@ const P = [
    tx:['Spolupráce s Adamem Uchytilem na merchi pro outdoorovou značku Direct Alpine. Grafiku navrhl Adam, já jsem vytvořila nástroj na tvorbu ilustrací.','Nástroj převádí fotografie hor na liniové ilustrace. Horské hřebeny se v něm rozloží do stovek tenkých vrstevnic, se kterými se dá dál pracovat a exportovat je pro tisk na trička.'],
    rows:[['direct-alpine-ilustrace-siroka.jpg'],['m-da-tool.jpg']]},
 ];
-const SZ = {"late-voyager-kruh.jpg":[1160,1160],"m-gd1-landing.mp4":[1440,810],"m-gd1-archiv.mp4":[1440,810],"hk-dotek.png":[1393,1080],"krystal-hd.mp4":[924,924],"krystal-zaznam.mp4":[720,720],"bb-1.jpg":[990,1400],"beyond-borders_ig-feed_iphone-angled.jpg":[1600,1200],"direct-alpine-ilustrace-siroka.jpg":[1942,1086],"direct-alpine-ilustrace.jpg":[1600,1600],"gd1-web_landing_macbook-celni.jpg":[1600,1200],"hk-1.jpg":[1400,788],"hk-2.jpg":[1400,788],"hk-3.jpg":[1400,788],"hk-4.jpg":[1400,788],"hk-5.jpg":[1400,788],"hk-7.jpg":[1393,1080],"kr-2.jpg":[1318,879],"kr-3.jpg":[915,1371],"kr-5.jpg":[1151,832],"kr-6.jpg":[1253,835],"kr-billboard.jpg":[1600,848],"krystal-hd-poster.jpg":[1400,1400],"late_obloha_iphone.jpg":[1600,1200],"m-bb-feed.jpg":[771,1027],"m-bb-post.jpg":[1225,1614],"m-bb-profil.jpg":[771,1027],"m-da-tool.jpg":[1600,1067],"m-gd1-archiv.jpg":[1517,1087],"m-gd1-detail.jpg":[1213,869],"m-gd1-landing.jpg":[1600,1067],"m-gd1-mobil-archiv.jpg":[967,1282],"m-gd1-mobil-o.jpg":[967,1282],"m-gd1-mobil.jpg":[771,1027],"m-kr-tool.jpg":[1600,1067],"m-late-o-aplikaci.jpg":[814,1019],"m-late-obloha.jpg":[814,1019],"m-late-voyager.jpg":[814,1019],"m-po-ig.jpg":[569,1062],"m-x10-web.jpg":[1213,869],"po-3.jpg":[1400,836],"po-deti.jpg":[1200,1800],"po-diplom.jpg":[1800,1200],"po-fasada.jpg":[1440,1800],"po-foto-6.jpg":[1440,1800],"po-mapa-2.jpg":[1200,1800],"po-mapa.jpg":[1200,1800],"po-program.jpg":[1800,1200],"pokoje-plakat-ctverec.jpg":[1600,1600],"pokoje-plakat.jpg":[1280,1600],"strach-1.jpg":[1800,1800],"strach-2.jpg":[1800,1800],"strach-3.jpg":[1800,1800],"strach-4.jpg":[1800,1800],"strach-5.jpg":[1800,1800],"strach-6.jpg":[1800,1800],"strach-7.jpg":[1800,1800],"x10-foto-1.jpg":[1346,733],"x10-foto-2.jpg":[1346,733],"x10-oblicej-cervena.jpg":[1400,1544],"x10-plakat-1.jpg":[513,733],"x10-plakat-2.jpg":[512,733],"x10-plakat-3.jpg":[1127,1600],"x10-plakat-4.jpg":[1127,1600],"x10-program.jpg":[519,733],"x10-vstupenka.jpg":[1400,788],"x10-vyloha.jpg":[518,733]};
+const SZ = {"late-voyager-kruh.jpg":[1160,1160],"m-gd1-landing.mp4":[1440,810],"m-gd1-archiv.mp4":[1440,810],"hk-dotek.png":[1393,1080],"krystal-hd.mp4":[924,924],"krystal-zaznam.mp4":[720,720],"bb-1.jpg":[990,1400],"beyond-borders_ig-feed_iphone-angled.jpg":[1600,1200],"direct-alpine-ilustrace-siroka.jpg":[1942,1086],"direct-alpine-ilustrace.jpg":[1600,1600],"gd1-web_landing_macbook-celni.jpg":[1600,1200],"hk-1.jpg":[1400,788],"hk-2.jpg":[1400,788],"hk-3.jpg":[1400,788],"hk-4.jpg":[1400,788],"hk-5.jpg":[1400,788],"hk-7.jpg":[1393,1080],"kr-2.jpg":[1318,879],"kr-3.jpg":[915,1371],"kr-5.jpg":[1151,832],"kr-6.jpg":[1253,835],"kr-billboard.jpg":[1600,848],"krystal-hd-poster.jpg":[1400,1400],"late_obloha_iphone.jpg":[1600,1200],"m-bb-feed.jpg":[577,1027],"m-bb-post.jpg":[901,1614],"m-bb-profil.jpg":[577,1027],"m-da-tool.jpg":[1600,1067],"m-gd1-archiv.jpg":[1517,1087],"m-gd1-detail.jpg":[1213,869],"m-gd1-landing.jpg":[1600,1067],"m-gd1-mobil-archiv.jpg":[717,1282],"m-gd1-mobil-o.jpg":[717,1282],"m-gd1-mobil.jpg":[577,1027],"m-kr-tool.jpg":[1600,1067],"m-late-o-aplikaci.jpg":[621,1019],"m-late-obloha.jpg":[621,1019],"m-late-voyager.jpg":[621,1019],"m-po-ig.jpg":[569,1062],"m-x10-web.jpg":[1213,869],"po-3.jpg":[1400,836],"po-deti.jpg":[1200,1800],"po-diplom.jpg":[1800,1200],"po-fasada.jpg":[1440,1800],"po-foto-6.jpg":[1440,1800],"po-mapa-2.jpg":[1200,1800],"po-mapa.jpg":[1200,1800],"po-program.jpg":[1800,1200],"pokoje-plakat-ctverec.jpg":[1600,1600],"pokoje-plakat.jpg":[1280,1600],"strach-1.jpg":[1800,1800],"strach-2.jpg":[1800,1800],"strach-3.jpg":[1800,1800],"strach-4.jpg":[1800,1800],"strach-5.jpg":[1800,1800],"strach-6.jpg":[1800,1800],"strach-7.jpg":[1800,1800],"x10-foto-1.jpg":[1346,733],"x10-foto-2.jpg":[1346,733],"x10-oblicej-cervena.jpg":[1400,1544],"x10-plakat-1.jpg":[513,733],"x10-plakat-2.jpg":[512,733],"x10-plakat-3.jpg":[1127,1600],"x10-plakat-4.jpg":[1127,1600],"x10-program.jpg":[519,733],"x10-vstupenka.jpg":[1400,788],"x10-vyloha.jpg":[518,733],"late-nebe.jpg":[2200,1238],"late-nebe-rgb.jpg":[2200,1238]};
 const TOOLS = [
   {f:'01-fleky.html', n:'t1', k:'WebGL'},
   {f:'02-krystal.html', n:'t2', k:'Three.js'},
@@ -96,12 +96,20 @@ const SHEETS = [
 // x, y: střed (-1 až 1 v rámci okna), s: výška listu jako díl výšky okna, r: otočení, t: náklon
 const LAYOUT = {
   desk: [{x:-.5,y:.13,s:.52,r:-9,t:14},{x:-.17,y:-.04,s:.55,r:6,t:-11},{x:.16,y:.09,s:.53,r:-5,t:9},{x:.49,y:-.11,s:.55,r:4,t:-7}],
-  mob:  [{x:-.38,y:.50,s:.30,r:-6,t:8},{x:.38,y:.44,s:.30,r:5,t:-6},{x:-.36,y:-.27,s:.285,r:5,t:6},{x:.37,y:-.30,s:.285,r:-5,t:-4}],
+  mob:  [{x:-.41,y:.50,s:.34,r:-4,t:8},{x:.40,y:.44,s:.34,r:4,t:-6},{x:-.37,y:-.33,s:.33,r:4,t:6},{x:.38,y:-.38,s:.315,r:-4,t:-4}],
 };
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const img = f => 'img/' + f;
+// lehčí varianta pro telefon: dlouhá strana 1200 px, prohlížeč si ji vybere sám podle šířky a hustoty displeje
+const mvar = f => 'img/m/' + f.replace(/\.(jpg|jpeg|png)$/i, '.jpg');
+function sset(f, sizes) {
+  const s = SZ[f];
+  if (!s || /\.mp4$/i.test(f) || Math.max(s[0], s[1]) < 1300) return '';
+  const mw = Math.round(s[0] * 1200 / Math.max(s[0], s[1]));
+  return ` srcset="${mvar(f)} ${mw}w, ${img(f)} ${s[0]}w" sizes="${sizes}"`;
+}
 const byId = id => P.find(p => p.id === id);
 
 /* ---------- jazyk ---------- */
@@ -123,7 +131,7 @@ document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click
 /* ---------- mřížka prací ---------- */
 function media(p) {
   if (p.vid) return `<video src="${img(p.vid)}" poster="${img(p.poster)}" muted loop autoplay playsinline preload="metadata"></video>`;
-  return `<img src="${img(p.thumb)}" alt="" loading="lazy" decoding="async" draggable="false">`;
+  return `<img src="${img(p.thumb)}"${sset(p.thumb, '(max-width:760px) 100vw, 46vw')} alt="" loading="lazy" decoding="async" draggable="false">`;
 }
 const flat = p => p.rows.flatMap(r => Array.isArray(r) ? r : r.f);
 const cover = p => p.thumb || p.poster;
@@ -200,7 +208,8 @@ const warmed = new Map();
 function warm(p, n = 8) {
   if (!p) return;
   const had = warmed.get(p.id) || 0; if (had >= n) return; warmed.set(p.id, n);
-  flat(p).filter(f => !/\.mp4$/.test(f)).slice(had, n).forEach(f => { const i = new Image(); i.decoding = 'async'; i.src = img(f); });
+  const small = innerWidth < 900;
+  flat(p).filter(f => !/\.mp4$/.test(f)).slice(had, n).forEach(f => { const i = new Image(); i.decoding = 'async'; i.src = (small && SZ[f] && Math.max(SZ[f][0], SZ[f][1]) >= 1300) ? mvar(f) : img(f); });
 }
 // karty se při scrollu plynule objeví, místo aby naskočily
 let cardIO = null;
@@ -249,8 +258,13 @@ function setTool(i) {
   frame.classList.add('ld');
   setTimeout(() => { frame.src = 'nastroje/' + TOOLS[i].f; }, frame.getAttribute('src') ? 220 : 0);
 }
-$('#toolList').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (matchMedia('(max-width:760px)').matches) openOver(+b.dataset.i); else setTool(+b.dataset.i); });
-$('#twOpen').addEventListener('click', () => openOver(tool));
+// klik v seznamu jen přepne náhled v okně (i na telefonu); otevře se až tlačítkem Vyzkoušet
+$('#toolList').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  setTool(+b.dataset.i);
+  // na telefonu je okno pod seznamem: ať je po přepnutí vidět
+  if (matchMedia('(max-width:760px)').matches) $('.tool-win').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+});
 $('#twBody').addEventListener('click', () => openOver(tool));
 $('#twBody').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openOver(tool); } });
 new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { tool = -1; setTool(0); o.disconnect(); } }, { rootMargin: '300px' }).observe(frame);
@@ -319,7 +333,7 @@ function renderDetail(p) {
     const sum = fs.reduce((a, f) => a + ar(f), 0);
     // řada fotek o stejné výšce; samostatná fotka na výšku nepřeroste výšku okna
     const w = fs.length === 1 ? `width:min(100%,calc(86vh * ${ar(fs[0]).toFixed(4)}))` : `max-width:calc(86vh * ${sum.toFixed(4)})`;
-    return `<div class="dv-blk dv-row${dip ? ' dip' : ''}" style="${w}"><div class="dv-rowin">${fs.map(f => `<figure style="flex:${(ar(f) / sum).toFixed(4)} 1 0">${/\.mp4$/.test(f) ? `<video src="${img(f)}" muted loop autoplay playsinline preload="metadata" style="aspect-ratio:${SZ[f][0]}/${SZ[f][1]}"></video>` : `<img src="${img(f)}" alt="" decoding="async" fetchpriority="${n++ > 1 ? 'low' : 'high'}" style="aspect-ratio:${SZ[f] ? SZ[f][0] + '/' + SZ[f][1] : 'auto'}">`}</figure>`).join('')}</div></div>`;
+    return `<div class="dv-blk dv-row${dip ? ' dip' : ''}" style="${w}"><div class="dv-rowin">${fs.map(f => `<figure style="flex:${(ar(f) / sum).toFixed(4)} 1 0">${/\.mp4$/.test(f) ? `<video src="${img(f)}" muted loop autoplay playsinline preload="metadata" style="aspect-ratio:${SZ[f][0]}/${SZ[f][1]}"></video>` : `<img src="${img(f)}"${sset(f, '(max-width:760px) 100vw, 64vw')} alt="" decoding="async" fetchpriority="${n++ > 1 ? 'low' : 'high'}" style="aspect-ratio:${SZ[f] ? SZ[f][0] + '/' + SZ[f][1] : 'auto'}">`}</figure>`).join('')}</div></div>`;
   }).join('');
   // blok s animací k tématu a barevnost projektu, hned za první fotkou
   const first = $('#dImgs').querySelector('.dv-row');
@@ -335,7 +349,7 @@ function renderDetail(p) {
     ph.innerHTML = `<div class="late-phin">${['late-app-00.jpg', 'late-app-02.jpg', 'late-app-05.jpg'].map(screens).join('')}</div>`;
     $('#dImgs').append(ph);
     // široký blok: nebe nad Českem z aplikace, prolíná se do rozkladu na R, G, B jako při přejetí prstem
-    strip.innerHTML = `<div class="dv-anim late-sky"><img src="${img('late-nebe.jpg')}" alt="" decoding="async"><img class="rgb" src="${img('late-nebe-rgb.jpg')}" alt="" loading="lazy" decoding="async"></div>${sw}`;
+    strip.innerHTML = `<div class="dv-anim late-sky"><img src="${img('late-nebe.jpg')}"${sset('late-nebe.jpg', '100vw')} alt="" decoding="async"><img class="rgb" src="${img('late-nebe-rgb.jpg')}"${sset('late-nebe-rgb.jpg', '100vw')} alt="" loading="lazy" decoding="async"></div>${sw}`;
     ph.after(strip);
     const ph2 = document.createElement('div'); ph2.className = 'dv-blk dv-row late-phones';
     ph2.innerHTML = `<div class="late-phin">${['late-app-07.jpg', 'late-app-09.jpg', 'late-app-11.jpg'].map(screens).join('')}</div>`;
@@ -343,7 +357,7 @@ function renderDetail(p) {
     // Voyager 1: obrazovka přímo z aplikace a vedle ní běžící čas, text nezasahuje do ilustrace
     const vg = document.createElement('div'); vg.className = 'dv-blk dv-row late-vg';
     vg.innerHTML = `<div class="dv-rowin"><div class="late-sq2">`
-      + `<figure class="vg-kruh"><img src="${img('late-voyager-kruh.jpg')}" alt="" decoding="async"></figure>`
+      + `<figure class="vg-kruh"><img src="${img('late-voyager-kruh.jpg')}"${sset('late-voyager-kruh.jpg', '(max-width:760px) 100vw, 60vw')} alt="" decoding="async"></figure>`
       + `<div class="late-vgtext"><small>Voyager 1</small>`
       + `<i>Souhvězdí Hadonoše · počítá se živě</i>`
       + `<b id="vgNum">${voyText()}</b>`
