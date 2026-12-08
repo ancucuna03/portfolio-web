@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anna Miřátská — portfolio</title>
+<meta name="claude:search" content="Portfolio grafické designérky, druhá verze webu. Úvod tvoří čtyři projekty jako listy papíru plovoucí na hladině, které lze chytit, táhnout, otáčet a zmačkat, a po chvíli se vrátí na místo. Pod ním mřížka prací, interaktivní nástroje, o mně a kontakt.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css?v=46">
+<link rel="modulepreload" href="lib/three.module.min.js">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <filter id="rgbw" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/>
+    <feOffset id="rgbwR" in="r" dx="0" dy="0" result="ro"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g0"/>
+    <feOffset id="rgbwG" in="g0" dx="0" dy="0" result="g"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/>
+    <feOffset id="rgbwB" in="b" dx="0" dy="0" result="bo"/>
+    <feBlend in="ro" in2="g" mode="screen" result="rg"/>
+    <feBlend in="rg" in2="bo" mode="screen"/>
+  </filter>
+</svg>
+
+<header class="top" id="top">
+  <a class="name" href="#" data-home>Anna Miřátská</a>
+  <nav class="links">
+    <a href="#prace" data-i18n="works">Práce</a>
+    <a href="#nastroje" data-i18n="tools">Nástroje</a>
+    <button id="aboutBtn" aria-expanded="false" aria-controls="about"><span data-i18n="about">O mně</span> <span class="arr">↓</span></button>
+    <a href="#kontakt" data-i18n="contact">Kontakt</a>
+    <span class="lang"><button class="on" data-lang="cs">CZ</button>/<button data-lang="en">EN</button></span>
+  </nav>
+  <div class="about" id="about" aria-hidden="true"><div class="about-sl">
+    <div class="about-in">
+      <div class="about-text">
+        <p class="about-lead" data-i18n="aboutLead">Jsem grafická designérka a studuji poslední ročník bakaláře v ateliéru Grafický design 1 na FUD UJEP. Věnuji se vizuální komunikaci pro tisk i digitál.</p>
+        <p class="about-body" data-i18n="aboutBody">K projektům si ráda píšu vlastní nástroje v kódu a jejich prostřednictvím se snažím posouvat své limity o kus dál. Předtím jsem rok a půl pracovala jako seniorní grafička v marketingové agentuře Image Nation a dva roky v tiskárně, kde jsem připravovala data a tiskla.</p>
+      </div>
+      <figure class="about-photo"><img src="img/portret-2.jpg" alt="Anna Miřátská" width="1100" height="1585" decoding="async"></figure>
+      <div class="about-info">
+        <dl class="rows">
+          <div><dt data-i18n="study">Studium</dt><dd data-i18n="studyV">FUD UJEP, ateliér Grafický design 1. Dříve SUPŠ Žižkov, grafický design</dd></div>
+          <div><dt data-i18n="focus">Zaměření</dt><dd data-i18n="focusV">Vizuální identita, tisk a předtisková příprava, kniha a sazba, web, kreativní kód</dd></div>
+          <div><dt data-i18n="toolsRow">Software</dt><dd>Illustrator, Photoshop, InDesign, Figma, p5.js, HTML, CSS, JavaScript</dd></div>
+        </dl>
+        <div class="about-links"><a class="dl-pdf" href="files/Anna-Miratska-portfolio-2026.pdf" download="Anna-Miratska-portfolio-2026.pdf" target="_blank" rel="noopener"><span data-i18n="pdf">Portfolio ke stažení</span> <i>↓</i></a><a href="https://www.instagram.com/_an.m.na_/" target="_blank" rel="noopener">@_an.m.na_ <i>↗</i></a></div>
+      </div>
+    </div>
+  </div></div>
+</header>
+
+<main id="home">
+  <section class="intro" id="intro">
+    <div class="paper" id="paper"></div>
+    <div class="cursor-label" id="clabel" aria-hidden="true"></div>
+    <noscript><p class="hint">Projekty najdeš níže.</p></noscript>
+  </section>
+
+  <section class="works" id="prace" aria-labelledby="worksH">
+    <div class="works-head">
+      <h2 id="worksH" class="sec-h works-title" data-i18n="worksH">Práce</h2>
+      <div class="dens" role="group">
+        <button id="densMinus" data-i18n-aria="fewer" aria-label="Méně sloupců">−</button>
+        <button id="densPlus" data-i18n-aria="more" aria-label="Více sloupců">+</button>
+      </div>
+    </div>
+    <div class="mosaic" id="grid" data-d="2"></div>
+  </section>
+
+  <section class="tools" id="nastroje" aria-labelledby="toolsH">
+    <div class="tools-l">
+      <h2 class="sec-h" id="toolsH" data-i18n="toolsH">Nástroje na hraní</h2>
+      <p class="tools-p" data-i18n="toolsP">Malé programy, které jsem napsala pro vlastní projekty. Nahraj fotku a zkus, co s ní udělají.</p>
+      <ol class="tool-list" id="toolList"></ol>
+    </div>
+    <div class="tools-r">
+      <div class="tool-win">
+        <div class="tw-bar"><span id="twName"></span><button class="tw-open" id="twOpen"><span data-i18n="openTool">Otevřít</span> ↗</button></div>
+        <div class="tw-body" id="twBody" role="button" tabindex="0" aria-label="Otevřít nástroj">
+          <iframe id="toolFrame" title="Nástroj" tabindex="-1" loading="lazy"></iframe>
+          <span class="tw-play"><span data-i18n="play">Hrát</span><i aria-hidden="true">→</i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="kontakt" aria-labelledby="contactH">
+    <div class="contact-in">
+      <div class="contact-l">
+        <h2 class="big" id="contactH" data-i18n="contact">Kontakt</h2>
+        <a class="mail" href="mailto:miratska.anna@seznam.cz">miratska.anna@seznam.cz</a>
+      </div>
+      <div class="contact-r">
+        <p data-i18n="contactP">Baví mě vizuální identity, plakáty, knihy i weby, a nejvíc projekty, ke kterým se dá napsat vlastní nástroj. Pokud máte nápad na spolupráci, zakázku nebo stáž, napište mi.</p>
+        <ul class="c-rows">
+          <li><span>Instagram</span><a href="https://www.instagram.com/_an.m.na_/" target="_blank" rel="noopener">@_an.m.na_ <i>↗</i></a></li>
+          <li><span>Portfolio</span><a class="dl-pdf" href="files/Anna-Miratska-portfolio-2026.pdf" download="Anna-Miratska-portfolio-2026.pdf" target="_blank" rel="noopener"><span data-i18n="pdfRow">Stáhnout PDF</span> <i>↓</i></a></li>
+        </ul>
+      </div>
+    </div>
+    <footer class="foot"><span data-i18n="foot">Anna Miřátská, grafická designérka</span><a href="#" id="toTop" data-i18n="up">Nahoru ↑</a></footer>
+  </section>
+</main>
+
+<section class="detail" id="detail" hidden aria-label="Detail projektu">
+  <div class="dv-pill"><span id="dPill"></span><button id="dClose" aria-label="Zavřít" title="Zavřít">×</button></div>
+  <div class="dv-col">
+    <div class="dv-blk dv-cover" id="dCover"><h1 id="dTitle"></h1><p class="dv-type" id="dType"></p></div>
+    <div class="dv-blk dv-text">
+      <div class="d-p" id="dText"></div>
+      <dl class="facts" id="dFacts"></dl>
+    </div>
+    <div class="dv-imgs" id="dImgs"></div>
+    <nav class="dv-nav">
+      <a class="dv-home" href="#prace"><i aria-hidden="true">←</i><span data-i18n="allBack2">Všechny projekty</span></a>
+      <a class="dv-next" id="nextP" href="#"><small data-i18n="next">Další projekt</small><b id="nextName"></b><em id="nextType"></em><i class="nx-arr" aria-hidden="true">→</i></a>
+    </nav>
+  </div>
+</section>
+
+<div class="tool-over" id="toolOver" hidden>
+  <div class="tool-over-bar"><span id="toolOverName"></span><button id="toolOverClose" data-i18n="close">Zavřít</button></div>
+  <iframe id="toolOverFrame" title="Nástroj"></iframe>
+</div>
+
+<script type="module" src="app.js?v=44"></script>
+</body>
+</html>

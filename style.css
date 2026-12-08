@@ -1,0 +1,1085 @@
+:root{
+  --bg:#121315; --ink:#111214; --mute:rgba(17,18,20,.55); --light:#e6e6e4; --lmute:rgba(230,230,228,.6);
+  --sans:"PP Fraktion Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(18px,3vw,44px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--light);font:300 17px/1.45 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,figure,ol{margin:0;padding:0}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img,video,iframe{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* ---------- hlavička ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:baseline;padding:20px var(--pad);pointer-events:none}
+.top>*{pointer-events:auto}
+.name{font-weight:700;letter-spacing:-.01em}
+.links{display:flex;gap:clamp(14px,2vw,30px);align-items:baseline}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:0;right:100%;bottom:-2px;height:1px;background:currentColor;transition:right .35s cubic-bezier(.3,.7,.2,1)}
+.links a:hover::after{right:0}
+.lang{color:var(--mute)}
+.lang button{color:var(--mute);padding:0 2px}.lang button.on{color:var(--ink)}
+.top.scrolled{background:rgba(241,240,236,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* ---------- úvod ---------- */
+.intro{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden}
+.paper{position:absolute;inset:0;z-index:2}
+.paper canvas{display:block;touch-action:pan-y}
+.intro-text{position:absolute;z-index:1;left:46%;right:var(--pad);top:40%;transform:translateY(-50%)}
+.intro h1{font-weight:300;font-size:clamp(28px,3.1vw,54px);line-height:1.08;letter-spacing:-.025em;max-width:16em}
+.hint{position:absolute;z-index:3;left:var(--pad);bottom:22px;color:var(--mute);font-size:14px;max-width:34em;pointer-events:none;transition:opacity .8s}
+.hint.gone{opacity:0}
+.cursor-label{position:absolute;z-index:4;left:0;top:0;pointer-events:none;font-size:14px;white-space:nowrap;opacity:0;transition:opacity .2s;transform:translate(16px,14px)}
+.cursor-label.on{opacity:1}
+.cursor-label small{color:var(--mute);font-size:14px;margin-left:.5em}
+.no-gl .paper{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:center;padding:16vh var(--pad) 0 var(--pad);right:56%}
+.no-gl .paper img{width:100%;height:auto;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+
+/* ---------- sekce ---------- */
+.sec-h{font-weight:300;font-size:clamp(40px,6.4vw,112px);line-height:.95;letter-spacing:-.045em}
+.works{padding:clamp(80px,12vh,160px) var(--pad) 40px}
+.works .sec-h{margin-bottom:clamp(40px,7vh,90px)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px);row-gap:clamp(56px,9vh,120px);align-items:start}
+.card{display:block;cursor:pointer}
+.card .m{position:relative;overflow:hidden;background:#e3e1dc;border-radius:18px;transition:border-radius .9s cubic-bezier(.2,.7,.15,1)}
+.card:hover .m{border-radius:44px}
+.card .m.wet img{transform:none!important}
+.card .m .liquid{position:absolute;inset:0;pointer-events:none}
+.card .m img,.card .m video{width:100%;height:auto;transition:transform 1.1s cubic-bezier(.2,.7,.15,1)}
+.card:hover .m img,.card:hover .m video{transform:scale(1.025)}
+.card .c{display:flex;justify-content:space-between;gap:16px;padding-top:12px}
+.card .c b{font-weight:700}
+.card .c span{color:var(--mute)}
+/* rytmus mřížky: střídá šířky a odsazení, ať to není tabulka */
+.card:nth-child(6n+1){grid-column:1/8}
+.card:nth-child(6n+2){grid-column:9/13;margin-top:22vh}
+.card:nth-child(6n+3){grid-column:2/6}
+.card:nth-child(6n+4){grid-column:7/13;margin-top:10vh}
+.card:nth-child(6n+5){grid-column:1/6;margin-top:4vh}
+.card:nth-child(6n){grid-column:7/12;margin-top:16vh}
+
+/* ---------- nástroje ---------- */
+.tools{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);padding:clamp(100px,16vh,200px) var(--pad) clamp(80px,12vh,140px)}
+.tools-p{margin:28px 0 40px;max-width:26em;color:var(--mute)}
+.tool-list{list-style:none}
+.tool-list li button{display:flex;align-items:baseline;gap:14px;width:100%;text-align:left;padding:10px 0;font-size:clamp(22px,2.2vw,34px);letter-spacing:-.02em;color:var(--mute);transition:color .25s}
+.tool-list li button small{font-size:14px;letter-spacing:0}
+.tool-list li button:hover,.tool-list li button.on{color:var(--ink)}
+.tool-list li button i{font-style:normal;font-size:14px;letter-spacing:0;width:1.4em}
+.tools-r{position:relative;align-self:start;position:sticky;top:80px}
+.tools-r iframe{width:100%;aspect-ratio:4/3;border:0;background:#dededc}
+.tool-open{margin-top:12px;color:var(--mute)}.tool-open:hover{color:var(--ink)}
+
+/* ---------- o mně ---------- */
+.about{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px);padding:clamp(80px,12vh,160px) var(--pad)}
+.about-photo{grid-column:1/5}
+.about-photo img{width:100%;height:auto;filter:grayscale(1)}
+.about-text{grid-column:6/12;align-self:end}
+.about-text p{margin-top:20px;max-width:34em}
+.about-text .about-lead{font-size:clamp(22px,2vw,30px);line-height:1.2;letter-spacing:-.015em;margin-top:36px}
+.about-text .plain{color:var(--mute)}
+
+/* ---------- kontakt ---------- */
+.contact{position:relative;padding:clamp(100px,16vh,200px) var(--pad) 22px;min-height:80vh;display:flex;flex-direction:column}
+.mail{display:inline-block;margin-top:28px;font-size:clamp(28px,5vw,88px);letter-spacing:-.04em;line-height:1;align-self:flex-start;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .5s cubic-bezier(.3,.7,.2,1)}
+.mail:hover{background-size:100% 2px}
+.contact-links{display:flex;gap:24px;margin-top:28px}
+.contact-links a:hover{text-decoration:underline;text-underline-offset:3px}
+.foot{margin-top:auto;padding-top:80px;display:flex;justify-content:space-between;color:var(--mute);font-size:14px}
+
+/* ---------- detail projektu ---------- */
+.detail{padding:96px var(--pad) 60px}
+.back{color:var(--mute)}.back:hover{color:var(--ink)}
+.d-head{margin:clamp(40px,10vh,120px) 0 28px}
+.d-head h1{font-weight:300;font-size:clamp(48px,9vw,170px);line-height:.9;letter-spacing:-.05em}
+.d-type{margin-top:16px;color:var(--mute)}
+.d-info{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px);margin-bottom:clamp(48px,8vh,100px)}
+.d-p{grid-column:1/7;font-size:clamp(19px,1.6vw,24px);line-height:1.3;letter-spacing:-.01em}
+.d-credits{grid-column:9/13;color:var(--mute)}
+.d-imgs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px);row-gap:clamp(12px,2vw,28px)}
+.d-imgs figure{grid-column:1/13;background:#e3e1dc}
+.d-imgs figure img,.d-imgs figure video{width:100%;height:auto}
+.d-imgs figure.h{grid-column:span 6}
+.d-imgs figure.s{grid-column:4/10}
+.next{display:block;margin-top:clamp(80px,14vh,180px);font-size:clamp(36px,6vw,110px);letter-spacing:-.045em;line-height:.95}
+.next small{display:block;font-size:17px;letter-spacing:0;color:var(--mute);margin-bottom:10px}
+.next:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+
+/* ---------- nástroj přes celou obrazovku ---------- */
+.tool-over{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column}
+.tool-over[hidden]{display:none}
+.tool-over-bar{display:flex;justify-content:space-between;padding:16px var(--pad)}
+.tool-over-bar button{color:var(--mute)}.tool-over-bar button:hover{color:var(--ink)}
+.tool-over iframe{flex:1;border:0;width:100%}
+
+/* ---------- mobil ---------- */
+@media (max-width:760px){
+  body{font-size:16px}
+  .links a{display:none}
+  .intro-text{left:var(--pad);top:auto;bottom:70px;transform:none}
+  .intro h1{font-size:27px}
+  .hint{bottom:18px;font-size:13px}
+  .grid{display:block}
+  .card{margin:0 0 56px!important}
+  .card:nth-child(even){margin-left:18%!important}
+  .tools{grid-template-columns:1fr}
+  .tools-r{display:none}
+  .about{grid-template-columns:1fr}
+  .about-photo,.about-text{grid-column:1}
+  .about-photo{width:70%;margin-bottom:32px}
+  .d-info{grid-template-columns:1fr}.d-p,.d-credits{grid-column:1}.d-credits{margin-top:20px}
+  .d-imgs figure.h,.d-imgs figure.s{grid-column:1/13}
+}
+
+/* ---------- tekuté prvky ---------- */
+.contact .sec-h{font-size:clamp(64px,13vw,240px);white-space:nowrap;position:relative;z-index:0}
+.contact .mail{white-space:nowrap;position:relative}
+.contact>.liquid{position:absolute;left:0;top:0;z-index:2;pointer-events:none}
+.liquid-on .mail{background-image:linear-gradient(#161616,#161616)}
+.d-imgs figure{border-radius:18px;overflow:hidden}
+.tools-r iframe{border-radius:18px}
+.about-photo img{border-radius:18px}
+
+
+
+/* ---------- přechody pozadí jako ve V1 ---------- */
+.top{color:var(--light)}
+.lang,.lang button{color:var(--lmute)}.lang button.on{color:var(--light)}
+.top.scrolled{background:rgba(18,19,21,.55)}
+.intro{background:linear-gradient(180deg,#121315 0%,#2c2d30 30%,#6f7074 75%,#9fa0a3 100%);color:var(--light)}
+.hint{color:var(--lmute)}
+.cursor-label small{color:var(--lmute)}
+.works{background:linear-gradient(180deg,#9fa0a3 0%,#d5d6d8 18%,#e1e2e3 50%,#dedfe0 100%);color:var(--ink)}
+.card .m{background:rgba(0,0,0,.06)}
+.tools{background:linear-gradient(180deg,#dedfe0 0%,#d0d1d3 40%,#a2a3a6 85%,#7e7f83 100%);color:var(--ink)}
+.about{background:#7e7f83;color:var(--light)}
+.about-text .plain{color:var(--lmute)}
+.contact{background:linear-gradient(180deg,#7e7f83 0%,#3c3d40 22%,#1c1d20 60%,#121315 100%);color:var(--light)}
+.foot{color:var(--lmute)}
+.detail{background:linear-gradient(180deg,#121315 0%,#232427 45%,#4a4b4f 100%);color:var(--light);min-height:100vh}
+.back,.d-type,.d-credits,.next small{color:var(--lmute)}.back:hover{color:var(--light)}
+.d-imgs figure{background:rgba(255,255,255,.05)}
+.tool-over{background:#121315;color:var(--light)}
+.tool-over-bar button{color:var(--lmute)}.tool-over-bar button:hover{color:var(--light)}
+
+/* ---------- mozaika jako ve V1 (bez křížků a růžové), jen lehce zaoblená ---------- */
+.works{padding:110px var(--pad)}
+.works-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.mono-h{font:400 9px var(--mono,"PP Fraktion Mono",monospace);text-transform:uppercase;letter-spacing:.1em}
+.dens{display:flex;border:1px solid rgba(17,18,20,.45);border-radius:6px;overflow:hidden}
+.dens button{width:44px;height:32px;font-size:18px;font-weight:300}
+.dens button+button{border-left:1px solid rgba(17,18,20,.45)}
+.dens button:hover:not(:disabled){background:rgba(17,18,20,.08)}.dens button:disabled{opacity:.3;cursor:default}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;grid-auto-flow:dense}
+.mosaic .card{position:relative;border:1px solid rgba(17,18,20,.45);border-radius:8px;padding:9px;display:flex;flex-direction:column;background:rgba(230,231,232,.35);transition:border-color .25s,background .25s;margin:0!important;grid-column:auto!important}
+.mosaic .card:hover{border-color:var(--ink);background:rgba(230,231,232,.7)}
+.mosaic .card .ph{position:relative;height:380px;overflow:hidden;border-radius:4px;background:#b9babc}
+.mosaic .card .ph img,.mosaic .card .ph video{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.75,.2,1)}
+.mosaic .card:hover .ph img{transform:none}
+.mosaic .card:hover .m{border-radius:4px}
+.mosaic .card .cf{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-top:9px}
+.mosaic .card .cn{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mosaic .card .ct{font:9px "PP Fraktion Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:rgba(17,18,20,.6);white-space:nowrap}
+.mosaic[data-d="2"] .card.wide{grid-column:span 2!important}
+.mosaic[data-d="1"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mosaic[data-d="1"] .card .ph{height:440px}
+.mosaic[data-d="3"]{grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.mosaic[data-d="3"] .card .ph{height:200px}
+.mosaic[data-d="3"] .card.wide{grid-column:span 2!important}
+@media (max-width:1180px){.mosaic[data-d="2"]{grid-template-columns:repeat(3,minmax(0,1fr))}.mosaic[data-d="3"]{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){
+  .mosaic,.mosaic[data-d="1"],.mosaic[data-d="2"],.mosaic[data-d="3"]{gap:10px}
+  .mosaic[data-d="1"]{grid-template-columns:1fr}.mosaic[data-d="1"] .card .ph{height:240px}
+  .mosaic[data-d="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.mosaic[data-d="2"] .card .ph{height:200px}
+  .mosaic[data-d="2"] .card.wide{grid-column:1/-1!important}.mosaic[data-d="2"] .card.wide .ph{height:210px}
+  .mosaic[data-d="3"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mosaic[data-d="3"] .card{padding:0;border:0;background:none}.mosaic[data-d="3"] .card .ph{height:112px}
+  .mosaic[data-d="3"] .card.tall .ph{height:234px}.mosaic[data-d="3"] .card.tall{grid-row:span 2}
+  .mosaic[data-d="3"] .cf{display:none}
+}
+
+/* ---------- jemný grain přes celý web ---------- */
+body::after{content:"";position:fixed;inset:-50%;z-index:100;pointer-events:none;background:url(grain.png) 0 0/90px 90px;opacity:.045;animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-7%,4%)}40%{transform:translate(5%,-6%)}60%{transform:translate(-3%,8%)}80%{transform:translate(8%,2%)}100%{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){body::after{animation:none}}
+
+.works{position:relative}
+.liquid-zone{position:absolute;left:0;right:0;pointer-events:none;z-index:3}
+.liquid-zone .liquid{position:absolute;inset:0;pointer-events:none}
+
+/* ---------- O mně: vysouvací panel ---------- */
+.links button{color:inherit;font:inherit;position:relative}
+.links .arr{display:inline-block;transition:transform .35s}
+.top.open .arr{transform:rotate(180deg)}
+.top .about{position:absolute;left:var(--pad);right:var(--pad);top:100%;overflow:hidden;pointer-events:none;padding:0;display:block}
+.top .about[hidden]{display:none}
+.about-sl{pointer-events:auto;background:#dededc;color:var(--ink);border-radius:0 0 12px 12px;animation:drop .55s cubic-bezier(.22,.8,.24,1) both}
+.about.closing .about-sl{animation:lift .42s cubic-bezier(.5,0,.75,.2) both}
+@keyframes drop{from{transform:translate3d(0,-101%,0)}to{transform:none}}
+@keyframes lift{from{transform:none}to{transform:translate3d(0,-101%,0)}}
+.about-in{display:grid;grid-template-columns:1.6fr .62fr 1.1fr;gap:40px;padding:28px 24px}
+.about-in .about-lead{font-size:clamp(22px,2.3vw,32px);line-height:1.2;letter-spacing:-.01em;margin:0}
+.about-in .about-body{margin-top:24px;font-size:13px;color:rgba(17,18,20,.6);max-width:52ch}
+.about-in .about-photo{margin:0;align-self:start;grid-column:auto;width:auto}
+.about-in .about-photo img{display:block;width:100%;height:auto;border-radius:6px;filter:none}
+.rows{margin:0}
+.rows>div{display:grid;grid-template-columns:92px 1fr;align-items:baseline;padding:12px 0;border-bottom:1px dotted rgba(17,18,20,.5)}
+.rows dt{font:7px "PP Fraktion Mono",monospace;text-transform:uppercase;letter-spacing:.06em;color:rgba(17,18,20,.6)}
+.rows dd{margin:0;font-size:14px}
+.about-links{display:flex;gap:44px;margin-top:56px;font-size:14px}
+.about-links a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.about-in{grid-template-columns:1fr;gap:20px}.about-in .about-photo{width:50%}.links #aboutBtn{display:inline}}
+
+/* ---------- kontakt jako ve V1 ---------- */
+.contact{min-height:0;padding:clamp(100px,16vh,180px) var(--pad) 22px}
+.contact-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:end;padding-bottom:110px}
+.contact .big{font-weight:300;font-size:clamp(56px,9vw,150px);line-height:.95;letter-spacing:-.04em;white-space:nowrap;margin:0}
+.contact .mail{font-size:clamp(20px,2.4vw,36px);margin-top:22px;letter-spacing:-.01em}
+.contact-r p{max-width:40ch;color:var(--lmute);font-size:15px}
+.contact .links{list-style:none;padding:0;margin:28px 0 0;display:flex;gap:40px}
+.contact .links a:hover{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.contact-in{grid-template-columns:1fr}.contact .big{font-size:18vw}.contact .mail{font-size:5.6vw}}
+
+/* ---------- detail projektu jako ve V1 ---------- */
+.detail{padding:110px var(--pad) 80px;min-height:100vh}
+.backlink{display:inline-block;font-size:15px;color:var(--light);margin-bottom:28px;border-bottom:1px solid rgba(230,230,228,.4)}
+.backlink:hover{border-color:var(--light)}
+.sheet{color:var(--light)}
+.sheet-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:34px}
+.gal-main{position:relative;aspect-ratio:var(--ar,4/3);max-height:calc(100vh - 230px);margin:0 auto;max-width:100%;overflow:hidden;border-radius:8px}
+.gal-main img{width:100%;height:100%;object-fit:contain;transition:opacity .35s}
+.gal-main img.fade{opacity:0}
+.gal-bar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(230,230,228,.3);padding:6px 0}
+.gal-n{font:10px "PP Fraktion Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
+.gal-btn{width:44px;height:32px;font-size:15px}
+.d-text{display:flex;flex-direction:column;padding:10px 0}
+.d-text h1{font-weight:700;font-size:clamp(34px,3.6vw,52px);letter-spacing:-.03em;line-height:.92;margin-bottom:22px}
+.d-text .d-p{font-size:15px;color:rgba(230,230,228,.85);margin-bottom:30px;max-width:52ch}
+.d-text .rows{margin-bottom:40px}.d-text .rows>div{border-color:rgba(230,230,228,.4)}.dotted>div:first-child{border-top:1px dotted rgba(230,230,228,.4)}
+.d-text .rows dt{color:rgba(230,230,228,.7)}
+.d-text .lbl{font:7px "PP Fraktion Mono",monospace;text-transform:uppercase;letter-spacing:.06em;opacity:.7;margin-bottom:10px}
+.thumbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.thumbs button{aspect-ratio:1;border:1px solid rgba(230,230,228,.35);border-radius:4px;overflow:hidden;padding:0}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button.on{border:2px solid var(--light)}
+.next-p{align-self:flex-end;margin-top:auto;padding-top:30px;font-size:15px;border-bottom:1px solid rgba(230,230,228,.5)}
+@media (max-width:760px){.sheet-in{grid-template-columns:1fr;gap:22px}.thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.top .about{background:none;color:var(--ink)}
+.about-in .about-text,.about-in .about-photo,.about-in .about-info{grid-column:auto;align-self:start}
+.about-in .about-text p{margin-top:0}.about-in .about-text .about-body{margin-top:24px}
+
+.gal-main{border-radius:18px}
+
+/* ---------- O mně: mléčné sklo přes celou šířku, plynulé rozlití shora ---------- */
+.top .about{left:0;right:0;top:0;z-index:-1}
+.about-sl{border-radius:0;background:rgba(236,236,233,.62);-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3);
+  box-shadow:0 30px 80px rgba(0,0,0,.18);animation:milkIn .8s cubic-bezier(.2,.8,.2,1) both}
+.about.closing .about-sl{animation:milkOut .5s cubic-bezier(.5,0,.7,.3) both}
+@keyframes milkIn{from{clip-path:inset(0 0 100% 0 round 0 0 40% 40%);opacity:.4}to{clip-path:inset(0 0 0 0 round 0);opacity:1}}
+@keyframes milkOut{from{clip-path:inset(0 0 0 0 round 0);opacity:1}to{clip-path:inset(0 0 100% 0 round 0 0 40% 40%);opacity:0}}
+.about-in{padding:96px var(--pad) 40px}
+.about-in>*{animation:riseIn .8s cubic-bezier(.2,.8,.2,1) both}
+.about-in>:nth-child(1){animation-delay:.12s}.about-in>:nth-child(2){animation-delay:.2s}.about-in>:nth-child(3){animation-delay:.28s}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.top.open{color:var(--ink)}
+.top.open .lang,.top.open .lang button{color:rgba(17,18,20,.5)}.top.open .lang button.on{color:var(--ink)}
+.top.open.scrolled{background:none}
+@media (prefers-reduced-motion:reduce){.about-sl,.about-in>*{animation:none}}
+
+/* ---------- hlavička při scrollu: žádná ostrá lišta, tma a rozmazání se ztrácí do stránky ---------- */
+.top.scrolled{background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:170%;z-index:-2;pointer-events:none;opacity:0;transition:opacity .5s;
+  background:linear-gradient(180deg,rgba(18,19,21,.72) 0%,rgba(18,19,21,.4) 45%,rgba(18,19,21,0) 100%);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  -webkit-mask-image:linear-gradient(180deg,#000 35%,transparent 100%);mask-image:linear-gradient(180deg,#000 35%,transparent 100%)}
+.top.scrolled::before{opacity:1}
+.top.open::before{opacity:0}
+
+/* ---------- úvod navazuje na mřížku bez hrany: co dojede k dolnímu okraji, plynule zmizí ---------- */
+.paper canvas{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 100%);mask-image:linear-gradient(180deg,#000 82%,transparent 100%)}
+
+/* ---------- O mně: plynulé vysunutí přes transform (bez clip-path a časovačů) ---------- */
+.top .about,.top .about[hidden]{display:block;visibility:hidden;transition:visibility 0s .75s}
+.top.open .about{visibility:visible;transition:visibility 0s}
+.top .about .about-sl{animation:none!important;transform:translate3d(0,-102%,0);opacity:.6;
+  transition:transform .75s cubic-bezier(.22,.8,.24,1),opacity .6s ease;will-change:transform}
+.top.open .about .about-sl{transform:none;opacity:1}
+.top .about .about-in>*{animation:none!important;opacity:0;transform:translate3d(0,-10px,0);transition:opacity .35s ease,transform .35s ease}
+.top.open .about .about-in>*{opacity:1;transform:none;transition:opacity .6s ease .25s,transform .7s cubic-bezier(.22,.8,.24,1) .2s}
+.top.open .about .about-in>:nth-child(2){transition-delay:.32s}.top.open .about .about-in>:nth-child(3){transition-delay:.4s}
+.top{transition:color .4s ease}
+@media (prefers-reduced-motion:reduce){.top .about .about-sl,.top .about .about-in>*{transition:none}}
+
+/* ---------- bez linek a bez mono verzálek: popisky obyčejným písmem, tlumeně ---------- */
+.works-h{font-size:15px;font-weight:300;color:rgba(17,18,20,.6);margin:0}
+.dens{border:0;gap:6px;border-radius:0;overflow:visible}
+.dens button{border:0!important;border-radius:999px;background:rgba(17,18,20,.07);width:40px;height:40px}
+.dens button:hover:not(:disabled){background:rgba(17,18,20,.14)}
+.mosaic .card,.mosaic .card:hover{border:0;padding:0;background:none}
+.mosaic .card .ph{border-radius:8px}
+.mosaic .card .cf{padding-top:10px}
+.mosaic .card .cn{font-size:15px}
+.mosaic .card .ct{font:300 15px var(--sans);text-transform:none;letter-spacing:0;color:rgba(17,18,20,.5)}
+.rows>div{border:0!important;padding:7px 0;grid-template-columns:110px 1fr}
+.rows dt{font:300 14px var(--sans);text-transform:none;letter-spacing:0;color:rgba(17,18,20,.5)}
+
+/* ---------- detail projektu: text vlevo stojí, fotky vpravo plynou ---------- */
+.detail{padding:0 var(--pad) 0}
+.dv{display:grid;grid-template-columns:minmax(260px,4fr) minmax(0,8fr);gap:clamp(24px,4vw,64px);align-items:start}
+.dv-info{position:sticky;top:0;min-height:100vh;display:flex;flex-direction:column;padding:120px 0 40px}
+.backlink{border:0;color:rgba(230,230,228,.6);margin-bottom:auto;padding-bottom:40px}.backlink:hover{color:var(--light)}
+.dv-info h1{font-weight:300;font-size:clamp(44px,5.2vw,92px);line-height:.92;letter-spacing:-.045em;margin:0}
+.dv-type{color:rgba(230,230,228,.55);margin:14px 0 32px}
+.dv-info .d-p{font-size:17px;line-height:1.45;color:rgba(230,230,228,.88);max-width:34ch;margin:0 0 28px}
+.facts{margin:0}.facts>div{display:flex;gap:12px;padding:3px 0}
+.facts dt{color:rgba(230,230,228,.5);min-width:70px}.facts dd{margin:0}
+.dv-count{margin-top:28px;color:rgba(230,230,228,.45);font-size:14px}
+.dv-imgs{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,24px);padding:120px 0 40px}
+.dv-imgs figure{grid-column:1/-1;margin:0;border-radius:18px;overflow:hidden;background:rgba(255,255,255,.04);
+  opacity:0;transform:translateY(40px) scale(.985);transition:opacity 1s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.dv-imgs figure.in{opacity:1;transform:none}
+.dv-imgs figure.pair{grid-column:auto}
+.dv-imgs figure.pair.r{margin-top:12vh}
+.dv-imgs img{display:block;width:100%;height:auto}
+.dv-next{display:block;padding:18vh 0 14vh;font-weight:300;font-size:clamp(44px,8vw,150px);line-height:.9;letter-spacing:-.05em;color:var(--light);text-align:right}
+.dv-next small{display:block;font-size:17px;letter-spacing:0;color:rgba(230,230,228,.5);margin-bottom:14px}
+.dv-next span{display:inline-block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.dv-next:hover span{transform:translateX(-18px)}
+@media (max-width:760px){
+  .dv{grid-template-columns:1fr}
+  .dv-info{position:static;min-height:0;padding:96px 0 0}.backlink{margin-bottom:28px}
+  .dv-imgs{grid-template-columns:1fr;padding-top:32px}.dv-imgs figure.pair{grid-column:1/-1}.dv-imgs figure.pair.r{margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){.dv-imgs figure{opacity:1;transform:none;transition:none}}
+
+.dv-imgs figure{border-radius:6px}
+.tools-r iframe{border-radius:8px}
+
+/* ---- v16: nástroje bez přilepení, tučné nadpisy ---- */
+.tools-r{position:relative!important;top:auto!important;align-self:start}
+.tools-r iframe{display:block;overflow:hidden;transition:opacity .25s ease}
+.tools-r iframe.ld{opacity:0}
+.tools .sec-h{white-space:pre-line;font-weight:700;letter-spacing:-.04em;line-height:.92}
+.contact .big{font-weight:700!important;letter-spacing:-.045em}
+.dv-info h1{font-weight:700;letter-spacing:-.04em}
+.dv-next{font-weight:700}
+.tool-over iframe{transition:opacity .25s ease}.tool-over iframe.ld{opacity:0}
+.roam{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:20;pointer-events:none}
+.roam-grab,.roam-grab *{cursor:grab!important}
+
+/* ---- v17: hover s RGB rozkladem, detail projektu ---- */
+.card .m img,.card .m video{will-change:filter}
+.card:hover .m img,.card:hover .m video{transform:scale(1.03)}
+/* odkazy: při najetí se písmo jemně rozloží na barevné kanály */
+.top .links a,.top .links button,.contact a,.about-links a,.backlink,.dv-home,.dv-next,.tool-list button,.tool-open,.foot a,.dens button{transition:text-shadow .35s cubic-bezier(.2,.8,.2,1),color .25s}
+.top .links a:hover,.top .links button:hover,.contact a:hover,.about-links a:hover,.backlink:hover,.dv-home:hover,.tool-list button:hover,.tool-open:hover,.foot a:hover,.dens button:hover{text-shadow:-.05em 0 rgb(255,0,0),.05em 0 rgb(0,70,255)}
+.contact .mail:hover{text-shadow:-.045em 0 rgb(255,0,0),.045em 0 rgb(0,70,255)}
+
+.dv-info h1{font-size:clamp(34px,3.4vw,58px);line-height:.95;overflow-wrap:break-word}
+.dv-info .d-p p{margin:0 0 14px;font-size:16px;line-height:1.5;max-width:38ch;color:rgba(230,230,228,.85)}
+.dv-info .d-p{margin:0 0 24px}
+.facts{display:grid;gap:10px;margin:0}
+.facts div{display:grid;grid-template-columns:7.5em 1fr;gap:12px;font-size:14px}
+.facts dt{color:rgba(230,230,228,.5)}.facts dd{margin:0;color:rgba(230,230,228,.88)}
+.dv-imgs{display:flex!important;flex-direction:column;align-items:center;gap:clamp(12px,1.6vw,24px)}
+.dv-row{display:flex;gap:clamp(12px,1.6vw,24px);width:100%;align-items:flex-start;opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.75,.2,1)}
+.dv-row.in{opacity:1;transform:none}
+.dv-row.dip{gap:3px}
+.dv-row figure{margin:0;min-width:0;border-radius:6px;overflow:hidden;background:none!important;opacity:1!important;transform:none!important}
+.dv-row.dip figure:first-child{border-radius:6px 0 0 6px}.dv-row.dip figure:last-child{border-radius:0 6px 6px 0}
+.dv-row img{display:block;width:100%;height:auto}
+@media (max-width:760px){.dv-row:not(.dip){flex-direction:column}.dv-row:not(.dip) figure{flex:none!important;width:100%}}
+@media (prefers-reduced-motion:reduce){.dv-row{opacity:1;transform:none;transition:none}}
+/* další projekt jako tlačítko */
+.dv-nav{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:12vh var(--pad) 10vh;flex-wrap:wrap}
+.dv-home{color:rgba(230,230,228,.6)}.dv-home:hover{color:var(--light)}
+a.dv-next{display:inline-flex;align-items:center;gap:18px;padding:16px 18px 16px 26px;border-radius:999px;background:rgba(236,236,233,.1);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  font-size:clamp(20px,2vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1;text-align:left;color:var(--light);transition:background .35s,text-shadow .35s}
+a.dv-next small{font-size:14px;font-weight:300;letter-spacing:0;color:rgba(230,230,228,.6);margin:0}
+a.dv-next i{font-style:normal;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:#e6e6e4;color:#121315;font-size:20px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+a.dv-next:hover{background:rgba(236,236,233,.18);text-shadow:-.05em 0 rgb(255,0,0),.05em 0 rgb(0,70,255)}
+a.dv-next:hover i{transform:translateX(5px)}
+/* plynulá výměna projektu */
+.detail{transition:opacity .38s ease}
+.detail.swap{opacity:0}
+
+/* ---- v18: nástroje jako okno, akční růžová z V1 ---- */
+:root{--pink:#f98bee}
+.tools-p{margin:22px 0 36px!important}
+.tool-list li button{position:relative;padding:12px 0 12px 0!important;gap:18px!important}
+.tool-list li button i{font-size:14px;width:auto;min-width:1.4em}
+.tool-list li button::before{content:"";position:absolute;left:-22px;top:50%;width:10px;height:10px;border-radius:50%;background:var(--pink);transform:translateY(-50%) scale(0);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.tool-list li button.on::before{transform:translateY(-50%) scale(1)}
+.tool-list li button.on{color:var(--ink)!important;text-shadow:-.04em 0 rgb(255,0,0),.04em 0 rgb(0,70,255)}
+.tool-win{border-radius:12px;overflow:hidden;background:#d4d5d7;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 30px 60px -30px rgba(17,18,20,.45),0 0 0 1px rgba(17,18,20,.12);transition:transform .6s cubic-bezier(.2,.8,.2,1),box-shadow .6s}
+.tool-win:hover{transform:translateY(-4px);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 44px 80px -30px rgba(17,18,20,.55),0 0 0 1px rgba(17,18,20,.16)}
+.tw-bar{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 12px 18px;font-size:15px;color:var(--ink)}
+.tw-open{font-size:14px;color:var(--mute);padding:4px 8px;border-radius:999px}.tw-open:hover{color:var(--ink);text-shadow:-.05em 0 rgb(255,0,0),.05em 0 rgb(0,70,255)}
+.tw-body{position:relative;cursor:pointer;margin:0 8px 8px;border-radius:7px;overflow:hidden}
+.tools-r .tw-body iframe{display:block;width:100%;aspect-ratio:4/3;border:0;border-radius:0!important;pointer-events:none;background:#5f5e63}
+.tw-play{position:absolute;right:18px;bottom:18px;display:inline-flex;align-items:center;gap:14px;padding:12px 12px 12px 22px;border-radius:999px;background:var(--pink);color:#111214;font-size:clamp(17px,1.5vw,22px);font-weight:700;letter-spacing:-.01em;
+  box-shadow:0 12px 30px -10px rgba(249,139,238,.7);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,text-shadow .35s}
+.tw-play i{font-style:normal;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#111214;color:var(--pink);font-size:17px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tw-body:hover .tw-play,.tw-body:focus-visible .tw-play{transform:scale(1.06);box-shadow:0 18px 40px -10px rgba(249,139,238,.9);text-shadow:-.05em 0 rgb(255,0,0),.05em 0 rgb(0,70,255)}
+.tw-body:hover .tw-play i{transform:translateX(4px) rotate(-8deg)}
+.tw-body::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(17,18,20,.28));opacity:.6;transition:opacity .5s;pointer-events:none}
+.tw-body:hover::after{opacity:1}
+
+/* ---- v19: místo růžové RGB rozklad ---- */
+.tool-list li button::before{background:#111214;box-shadow:-2px 0 0 rgb(255,0,0),2px 0 0 rgb(0,70,255)}
+.tw-play{background:#111214;color:#e6e6e4;box-shadow:-3px 0 0 rgb(255,0,0),3px 0 0 rgb(0,70,255),0 14px 30px -12px rgba(17,18,20,.6)}
+.tw-play i{background:#e6e6e4;color:#111214}
+.tw-body:hover .tw-play,.tw-body:focus-visible .tw-play{box-shadow:-6px 0 0 rgb(255,0,0),6px 0 0 rgb(0,70,255),0 18px 40px -12px rgba(17,18,20,.7);text-shadow:-.06em 0 rgb(255,0,0),.06em 0 rgb(0,70,255)}
+.tool-list li button::before{left:-20px}
+/* ---- v20: menší, jednodušší tlačítko Hrát ---- */
+.tw-play{right:14px;bottom:14px;gap:8px;padding:9px 16px;font-size:15px;font-weight:400;letter-spacing:0}
+.tw-play i{width:auto;height:auto;background:none;color:inherit;font-size:15px;border-radius:0}
+.tw-body:hover .tw-play,.tw-body:focus-visible .tw-play{transform:none}
+.tw-body:hover .tw-play i{transform:translateX(3px)}
+/* ---- v22: plynulejší stín lišty (eased gradient, vyšší, maska bez hrany) ---- */
+.top::before{height:240%;
+  background:linear-gradient(180deg,rgba(18,19,21,.62) 0%,rgba(18,19,21,.59) 8%,rgba(18,19,21,.53) 17%,rgba(18,19,21,.45) 26%,rgba(18,19,21,.36) 35%,rgba(18,19,21,.27) 45%,rgba(18,19,21,.19) 55%,rgba(18,19,21,.12) 65%,rgba(18,19,21,.065) 75%,rgba(18,19,21,.028) 85%,rgba(18,19,21,.008) 93%,rgba(18,19,21,0) 100%);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.92) 20%,rgba(0,0,0,.72) 38%,rgba(0,0,0,.48) 55%,rgba(0,0,0,.26) 70%,rgba(0,0,0,.1) 84%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.92) 20%,rgba(0,0,0,.72) 38%,rgba(0,0,0,.48) 55%,rgba(0,0,0,.26) 70%,rgba(0,0,0,.1) 84%,transparent 100%)}
+/* ---- v23: RGB jen při najetí, všechny tři kanály ---- */
+:root{--rgb:-.05em 0 rgb(255,0,0),.05em 0 rgb(0,70,255),0 .04em rgb(0,210,0)}
+.tool-list li button.on{text-shadow:none}
+.tool-list li button::before{box-shadow:none}
+.tw-play{box-shadow:0 10px 24px -12px rgba(17,18,20,.6)}
+.top .links a:hover,.top .links button:hover,.contact a:hover,.contact .mail:hover,.about-links a:hover,.backlink:hover,.dv-home:hover,.tool-list button:hover,.tool-list li button.on:hover,.tool-open:hover,.tw-open:hover,.foot a:hover,.dens button:hover,a.dv-next:hover,.tw-body:hover .tw-play,.tw-body:focus-visible .tw-play{text-shadow:var(--rgb)}
+.tw-body:hover .tw-play,.tw-body:focus-visible .tw-play{box-shadow:-4px 0 0 rgb(255,0,0),4px 0 0 rgb(0,70,255),0 3px 0 rgb(0,210,0),0 14px 30px -12px rgba(17,18,20,.7)}
+/* ---- v24: RGB náběh plynule z nuly (stejný počet stínů, posun i barva se plynule rozjedou) ---- */
+:root{--rgb0:0 0 rgba(255,0,0,0),0 0 rgba(0,70,255,0),0 0 rgba(0,210,0,0)}
+.top .links a,.top .links button,.contact a,.contact .mail,.about-links a,.backlink,.dv-home,.tool-list button,.tool-open,.tw-open,.foot a,.dens button,a.dv-next,.tw-play{text-shadow:var(--rgb0);transition:text-shadow .6s cubic-bezier(.22,.8,.24,1),color .4s ease,box-shadow .6s cubic-bezier(.22,.8,.24,1),transform .6s cubic-bezier(.22,.8,.24,1),background .4s ease!important}
+.tw-play{box-shadow:0 0 0 rgba(255,0,0,0),0 0 0 rgba(0,70,255,0),0 0 0 rgba(0,210,0,0),0 10px 24px -12px rgba(17,18,20,.6)}
+/* ---- v25: RGB jako lom v kapce: měkký, rozostřený, žádné ostré barevné okraje ---- */
+:root{--rgb:-.045em 0 .07em rgba(255,0,0,.85),.045em 0 .07em rgba(0,70,255,.85),0 .03em .07em rgba(0,210,0,.75);--rgb0:0 0 .07em rgba(255,0,0,0),0 0 .07em rgba(0,70,255,0),0 0 .07em rgba(0,210,0,0)}
+.tw-play{box-shadow:0 0 14px rgba(255,0,0,0),0 0 14px rgba(0,70,255,0),0 0 14px rgba(0,210,0,0),0 10px 24px -12px rgba(17,18,20,.6)!important}
+.tw-body:hover .tw-play,.tw-body:focus-visible .tw-play{box-shadow:-5px 0 16px rgba(255,0,0,.32),5px 0 16px rgba(0,70,255,.32),0 4px 16px rgba(0,210,0,.26),0 14px 30px -12px rgba(17,18,20,.7)!important}
+/* ---- v26: hover jako hvězdy v LATE: tečky s barevnými konci (fx.js), bez barevných stínů ---- */
+.fx{position:fixed;left:0;top:0;pointer-events:none;z-index:40}
+:root{--rgb:var(--rgb0)}
+.tw-body:hover .tw-play,.tw-body:focus-visible .tw-play{box-shadow:0 14px 30px -12px rgba(17,18,20,.7)!important}
+/* fotky v mřížce: při najetí se obraz o kus zvětší, takže barevné okraje z rozkladu zůstanou schované za hranou karty */
+.card .m img,.card .m video{transition:transform 1s cubic-bezier(.22,.8,.24,1)!important}
+.card:hover .m img,.card:hover .m video{transform:scale(1.05)!important}
+/* ---- v28: RGB u fotek přes vrstvy (plynulé, na GPU) ---- */
+.ph.rgb{isolation:isolate}
+.ph.rgb .ch{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;background:var(--src) center/cover no-repeat,var(--c);background-blend-mode:multiply;
+  transform:scale(1);transition:transform 1s cubic-bezier(.22,.8,.24,1),opacity 0s .9s;will-change:transform}
+.ph.rgb .ch.g{--c:#00ff00}
+.ph.rgb .ch.r{--c:#ff0000;mix-blend-mode:screen;z-index:2}
+.ph.rgb .ch.b{--c:#0000ff;mix-blend-mode:screen;z-index:3}
+.card:hover .ph.rgb .ch{opacity:1;transition:transform 1s cubic-bezier(.22,.8,.24,1),opacity 0s 0s}
+.card:hover .ph.rgb .ch.g{transform:scale(1.05) translate(0,3px)}
+.card:hover .ph.rgb .ch.r{transform:scale(1.05) translate(-6px,0)}
+.card:hover .ph.rgb .ch.b{transform:scale(1.05) translate(6px,0)}
+.card .m img{filter:none!important}
+/* ---- v29: bez teček; text při najetí ostře rozložený na R, G, B jako fotky ---- */
+:root{--rgb:-.04em 0 0 rgba(255,0,0,.9),.04em 0 0 rgba(0,70,255,.9),0 .03em 0 rgba(0,200,0,.85);--rgb0:0 0 0 rgba(255,0,0,0),0 0 0 rgba(0,70,255,0),0 0 0 rgba(0,200,0,0)}
+/* ---- v30: silnější RGB u textu a jednotná podtrhávací linka, která se rozloží s ním ---- */
+:root{--rgb:-.075em 0 0 rgba(255,0,0,.95),.075em 0 0 rgba(0,70,255,.95),0 .05em 0 rgba(0,200,0,.9)}
+.top .links a,.top .links button>span:first-child,.contact a,.about-links a,.backlink,.dv-home,.tool-list button,.tw-open,.foot a{
+  text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:.07em;text-underline-offset:.2em;
+  transition:text-shadow .55s cubic-bezier(.22,.8,.24,1),text-decoration-color .35s ease,color .35s ease!important}
+.top .links a:hover,.top .links button:hover>span:first-child,.contact a:hover,.about-links a:hover,.backlink:hover,.dv-home:hover,.tool-list button:hover,.tw-open:hover,.foot a:hover{text-decoration-color:currentColor}
+.top .links button:hover>span:first-child{text-shadow:var(--rgb)}
+.mail,.liquid-on .mail{background:none!important}
+.about-links a:hover,.contact .links a:hover{text-decoration-line:underline}
+/* ---- v31: bez podtržení; rozklad podle pozadí: tmavý text na světlém = C, M, Y (jako u fotek), světlý na tmavém = R, G, B ---- */
+.top .links a,.top .links button>span:first-child,.contact a,.about-links a,.backlink,.dv-home,.tool-list button,.tw-open,.foot a{text-decoration:none!important}
+:root{--rgbL:-.075em 0 0 rgb(255,0,0),.075em 0 0 rgb(0,70,255),0 .05em 0 rgb(0,200,0);
+      --rgbD:-.075em 0 0 rgb(0,225,255),.075em 0 0 rgb(255,225,0),0 .05em 0 rgb(255,0,190);
+      --rgb:var(--rgbD)}
+.top,.contact,.detail,.tw-play{--rgb:var(--rgbL)}
+.top.open{--rgb:var(--rgbD)}
+/* ---- v32: žádné podtrhávání nikde ---- */
+a,a:hover,button,button:hover,a *,button *{text-decoration:none!important}
+.links a::after{display:none!important}
+.mail,.mail:hover{background:none!important}
+
+/* ==========================================================================
+   v33 PROFI: méně „šablony“, víc tiskového portfolia.
+   Ploché plochy místo šedých přechodů, vlasové linky a křížky z PDF,
+   ostré rohy, jedna hierarchie nadpisů, žádné sklo a měkké stíny.
+   ========================================================================== */
+:root{--paper:#efefef;--ink:#111214;--hl:rgba(17,18,20,.22);--hlL:rgba(239,239,239,.2);--mute:rgba(17,18,20,.56);--lmute:rgba(239,239,239,.56);
+  --cross:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M0 5.5h11M5.5 0v11' stroke='%23111214' stroke-opacity='.45'/%3E%3C/svg%3E");
+  --crossL:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M0 5.5h11M5.5 0v11' stroke='%23efefef' stroke-opacity='.4'/%3E%3C/svg%3E")}
+body{background:var(--ink)}
+
+/* plochy: tma úvodu se jednou plynule rozlije do papíru, dál už žádné šedé bahno */
+.intro{background:linear-gradient(180deg,#111214 0%,#111214 58%,#1d1e21 68%,#4b4c50 79%,#a9aaac 90%,#efefef 100%)}
+.works,.tools{background:var(--paper) var(--cross) no-repeat;color:var(--ink)}
+.works{background-position:14px 14px;padding-top:clamp(56px,8vh,96px)}
+.tools{background:var(--paper);border-top:1px solid var(--hl);margin:0 var(--pad);padding-left:0;padding-right:0;padding-top:clamp(72px,11vh,130px)}
+#nastroje{box-shadow:0 0 0 100vmax var(--paper);clip-path:inset(0 -100vmax)}
+.contact{background:linear-gradient(180deg,#efefef 0%,#a9aaac 9%,#4b4c50 20%,#1d1e21 31%,#111214 40%);padding-top:clamp(160px,26vh,280px)}
+.detail{background:#111214}
+
+/* jedna hierarchie nadpisů: Práce / Nástroje na hraní / Kontakt stejně tučně */
+.sec-h,.contact .big,.works-title{font-weight:700!important;letter-spacing:-.045em;line-height:.92}
+.works-title{font-size:clamp(44px,6vw,104px);color:var(--ink)}
+.works-head{align-items:flex-end;border-bottom:1px solid var(--ink);padding-bottom:18px;margin-bottom:24px}
+
+/* přepínač hustoty: hranatý, jako popisky v PDF */
+.dens{gap:0;border:1px solid var(--ink)!important;border-radius:0!important}
+.dens button{border-radius:0!important;background:none!important;width:40px;height:34px;font-size:17px}
+.dens button+button{border-left:1px solid var(--ink)!important}
+.dens button:hover:not(:disabled){background:var(--ink)!important;color:var(--paper)}
+
+/* karty: ostré rohy, popisek na vlasové lince */
+.mosaic{gap:28px 20px}
+.mosaic .card .ph,.mosaic .card:hover .m,.card .m,.card:hover .m{border-radius:0!important;background:#dcdcdc}
+.mosaic .card .cf{border-top:1px solid var(--hl);margin-top:10px;padding-top:8px}
+.mosaic .card .cn{font-weight:700;font-size:15px;letter-spacing:-.01em}
+.mosaic .card .ct{font-size:14px;color:var(--mute)}
+
+/* nástroje: okno bez skla a stínu, jen linka */
+.tool-win,.tool-win:hover{border-radius:0;background:var(--paper);box-shadow:none;transform:none;border:1px solid var(--ink)}
+.tw-bar{border-bottom:1px solid var(--ink);padding:10px 12px 10px 14px}
+.tw-body{margin:0;border-radius:0}
+.tw-body::after{display:none}
+.tw-play{border-radius:0;background:var(--ink);color:var(--paper);padding:10px 16px;box-shadow:none!important}
+.tw-play i{color:inherit}
+.tools-p{color:var(--mute)}
+.tool-list{border-top:1px solid var(--hl)}
+.tool-list li{border-bottom:1px solid var(--hl)}
+.tool-list li button{padding:14px 0}
+
+/* o mně: plný papír místo mléčného skla */
+.about-sl{background:var(--paper)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;border-bottom:1px solid var(--ink)}
+.about-in .about-photo img{border-radius:0}
+.about-info .rows>div{border-top:1px solid var(--hl);padding:9px 0}
+.about-info .rows{border-bottom:1px solid var(--hl)}
+.about-links{display:flex;gap:28px;flex-wrap:wrap}
+.about-links i,.c-rows i{font-style:normal}
+
+/* kontakt: e-mail je hlavní věc, odkazy jako řádky tabulky */
+.contact .mail{font-size:clamp(24px,3.4vw,52px);letter-spacing:-.025em;margin-top:26px}
+.contact-in{align-items:end;padding-bottom:clamp(80px,14vh,140px)}
+.contact-r p{color:var(--lmute)}
+.c-rows{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid rgba(239,239,239,.7)}
+.c-rows li{display:grid;grid-template-columns:8em 1fr;align-items:baseline;border-bottom:1px solid var(--hlL);padding:12px 0}
+.c-rows li>span{color:var(--lmute);font-size:14px}
+.c-rows a{font-size:clamp(18px,1.5vw,22px);justify-self:start}
+.foot{border-top:1px solid var(--hlL);padding-top:14px;margin-left:0;margin-right:0}
+.contact{background-image:linear-gradient(180deg,#efefef 0%,#a9aaac 9%,#4b4c50 20%,#1d1e21 31%,#111214 40%)}
+
+/* detail: ostré rohy, fakta na linkách jako v PDF, další projekt jako řádek */
+.dv-row figure,.dv-row.dip figure:first-child,.dv-row.dip figure:last-child,.dv-imgs figure,.gal-main{border-radius:0!important}
+.facts{gap:0;border-top:1px solid rgba(239,239,239,.75)}
+.facts div{border-bottom:1px solid var(--hlL);padding:8px 0}
+.dv-nav{border-top:1px solid var(--hlL);margin:8vh var(--pad) 0;padding:28px 0 12vh}
+a.dv-next{border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0;gap:22px}
+a.dv-next:hover{background:none}
+a.dv-next i{border-radius:0;background:var(--paper);color:var(--ink)}
+
+/* hlavička: nad světlými sekcemi tmavé písmo a papírový závoj místo tmavé šmouhy */
+.top.lt{color:var(--ink);--rgb:var(--rgbD)}
+.top.lt .lang button.on{color:var(--ink)}
+.top.lt::before{background:linear-gradient(180deg,rgba(239,239,239,.94) 0%,rgba(239,239,239,.86) 25%,rgba(239,239,239,.6) 50%,rgba(239,239,239,.25) 75%,rgba(239,239,239,0) 100%)}
+.top:not(.lt) .lang button.on{color:var(--paper)}
+
+@media (max-width:760px){
+  .tools{margin:0 var(--pad)}
+  .works-title{font-size:15vw}
+  .c-rows li{grid-template-columns:6.5em 1fr}
+}
+/* v33b: doladění */
+.tools{margin:0!important;padding-left:var(--pad)!important;padding-right:var(--pad)!important;border-top:0!important;clip-path:none!important;box-shadow:none!important;
+  background:linear-gradient(var(--hl),var(--hl)) var(--pad) 0/calc(100% - 2*var(--pad)) 1px no-repeat,var(--paper)!important;padding-top:clamp(120px,16vh,170px)!important}
+.works{padding-top:clamp(120px,16vh,170px)}
+.top.lt::before{height:150%}
+.top.lt .lang,.top.lt .lang button:not(.on){color:var(--mute)!important}
+.top:not(.lt) .lang,.top:not(.lt) .lang button:not(.on){color:var(--lmute)!important}
+
+/* ==========================================================================
+   v34: plynulý hover s listy projektu, jasná navigace dole, přechod na další projekt
+   ========================================================================== */
+:root{--ease:cubic-bezier(.22,.8,.24,1)}
+/* listy: při najetí vyjedou zpoza karty další dvě fotky projektu */
+.mosaic .card{position:relative;isolation:isolate}
+.mosaic .card .ph{z-index:3;transition:transform .9s var(--ease)}
+.deck{position:absolute;left:0;right:0;top:0;height:60px;z-index:1;pointer-events:none}
+.deck i{position:absolute;top:0;height:100%;background:#cfcfcf center/cover;transform:translateY(0);opacity:0;
+  transition:transform .9s var(--ease),opacity .5s ease}
+.deck .d1{left:3%;right:3%;z-index:2;filter:brightness(.92)}
+.deck .d2{left:6%;right:6%;z-index:1;filter:brightness(.82)}
+.mosaic .card:hover .deck i{opacity:1}
+.mosaic .card:hover .deck .d1{transform:translateY(-9px);transition-delay:0s}
+.mosaic .card:hover .deck .d2{transform:translateY(-17px);transition-delay:.05s}
+.mosaic .card:hover .ph{transform:translateY(2px)}
+/* zvětšení fotky i RGB vrstvy pomaleji a stejnou křivkou */
+.card .m img,.card .m video,.ph.rgb .ch{transition:transform 1.1s var(--ease),opacity .45s ease!important}
+.ph.rgb .ch{transition:transform 1.1s var(--ease),opacity .45s ease .5s!important}
+.card:hover .ph.rgb .ch{transition:transform 1.1s var(--ease),opacity .25s ease 0s!important}
+.mosaic .card .cn,.mosaic .card .ct{transition:color .4s ease}
+@media (max-width:760px){.deck{display:none}}
+
+/* navigace dole: zpět vlevo nahoře, pod ní velký náhled dalšího projektu */
+.dv-nav{display:block;margin:10vh var(--pad) 0;padding:0 0 10vh;border-top:0}
+a.dv-home{display:inline-flex;align-items:center;gap:12px;padding:12px 18px 12px 14px;border:1px solid rgba(239,239,239,.55);color:var(--paper);font-size:16px;margin-bottom:22px;transition:background .4s ease,color .4s ease}
+a.dv-home i{font-style:normal;transition:transform .6s var(--ease)}
+a.dv-home:hover{background:var(--paper);color:var(--ink)}
+a.dv-home:hover i{transform:translateX(-4px)}
+a.dv-next{position:relative;display:grid!important;grid-template-columns:1fr;width:100%;padding:0!important;gap:0!important;background:none!important;color:var(--paper);text-align:left;font-size:inherit;line-height:1}
+.nx-img{display:block;width:100%;height:clamp(240px,46vh,520px);overflow:hidden;background:#1d1e21}
+.nx-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.04);filter:brightness(.62);transition:transform 1.4s var(--ease),filter .9s ease}
+a.dv-next:hover .nx-img img{transform:scale(1);filter:brightness(.8)}
+.nx-t{position:absolute;left:clamp(18px,3vw,40px);bottom:clamp(18px,3vw,36px);display:flex;flex-direction:column;gap:10px;pointer-events:none}
+.nx-t small{font-size:15px;font-weight:300;color:rgba(239,239,239,.75)}
+.nx-t b{font-size:clamp(40px,6.5vw,112px);font-weight:700;letter-spacing:-.045em;line-height:.9}
+.nx-t em{font-style:normal;font-size:15px;color:rgba(239,239,239,.75)}
+a.dv-next i.nx-arr{position:absolute;right:clamp(18px,3vw,40px);bottom:clamp(18px,3vw,36px);width:64px;height:64px;display:grid;place-items:center;border-radius:0;background:var(--paper);color:var(--ink);font-size:26px;font-style:normal;transition:transform .7s var(--ease)}
+a.dv-next:hover i.nx-arr{transform:translateX(6px)}
+a.dv-next.going .nx-t,a.dv-next.going .nx-arr{opacity:0;transition:opacity .3s}
+/* list, který se roztáhne přes obrazovku a pak se rozplyne do dalšího projektu */
+.nx-fly{position:fixed;z-index:55;background:#111214 center/cover no-repeat;filter:brightness(.62);pointer-events:none;
+  transition:left .8s cubic-bezier(.7,0,.2,1),top .8s cubic-bezier(.7,0,.2,1),width .8s cubic-bezier(.7,0,.2,1),height .8s cubic-bezier(.7,0,.2,1),filter .8s ease,opacity .8s ease}
+.nx-fly.go{left:0!important;top:0!important;width:100vw!important;height:100vh!important;filter:brightness(.35)}
+.nx-fly.out{opacity:0}
+@media (max-width:760px){.nx-img{height:38vh}.nx-t b{font-size:12vw}a.dv-next i.nx-arr{width:48px;height:48px;font-size:20px}}
+
+/* ==========================================================================
+   v35: bez linek a křížků, zaoblené karty jako šedé „tácky“ (inspirace ffforum)
+   ========================================================================== */
+.works{background-image:none!important}
+.works-head{border-bottom:0!important;padding-bottom:0;margin-bottom:28px}
+/* karta: šedý zaoblený tácek, fotka uvnitř s menším zaoblením, popisek uvnitř dole */
+.mosaic{gap:16px!important}
+.mosaic .card,.mosaic .card:hover{background:#dcdcdc!important;border-radius:14px!important;padding:8px 8px 0!important;transition:background .6s ease,transform .9s var(--ease)!important}
+.mosaic .card:hover{background:#d3d3d3!important}
+.mosaic .card .ph,.mosaic .card:hover .m,.card .m,.card:hover .m{border-radius:9px!important;background:#c9c9c9}
+.mosaic .card:hover .ph{transform:none}
+.mosaic .card .cf{border-top:0!important;margin:0!important;padding:10px 4px 11px!important}
+.mosaic .card .cn{font-weight:400!important;font-size:13px!important;letter-spacing:0!important}
+.mosaic .card .ct{font-size:13px!important}
+/* listy za kartou: zaoblené, vyjíždí nad tácek */
+.deck{top:0;height:60px}
+.deck i{border-radius:10px 10px 0 0}
+.deck .d1{left:4%;right:4%}.deck .d2{left:8%;right:8%}
+.mosaic .card:hover .deck .d1{transform:translateY(-8px)}
+.mosaic .card:hover .deck .d2{transform:translateY(-15px)}
+.mosaic .card{overflow:visible}
+/* přepínač hustoty: šedé zaoblené tlačítko */
+.dens{border:0!important;background:#dcdcdc;border-radius:999px!important;padding:3px;gap:2px}
+.dens button{border:0!important;border-radius:999px!important;width:38px;height:32px}
+.dens button+button{border-left:0!important}
+.dens button:hover:not(:disabled){background:#c9c9c9!important;color:var(--ink)}
+/* nástroje: zaoblené okno, seznam bez linek */
+.tools{background:var(--paper)!important}
+.tool-list,.tool-list li{border:0!important}
+.tool-list li button{padding:10px 0}
+.tool-win,.tool-win:hover{border:0;border-radius:16px;background:#dcdcdc;overflow:hidden}
+.tw-bar{border-bottom:0}
+.tw-body{margin:0 8px 8px;border-radius:10px}
+.tw-play{border-radius:999px}
+/* o mně */
+.about-sl{border-bottom:0!important;border-radius:0 0 18px 18px}
+.about-in .about-photo img{border-radius:12px}
+.about-info .rows,.about-info .rows>div{border:0!important}
+.about-info .rows>div{padding:6px 0}
+/* kontakt */
+.c-rows{border-top:0!important}
+.c-rows li{border-bottom:0!important;padding:8px 0}
+.foot{border-top:0!important}
+/* detail */
+.dv-row figure,.dv-imgs figure,.gal-main{border-radius:12px!important}
+.dv-row.dip figure:first-child{border-radius:12px 0 0 12px!important}.dv-row.dip figure:last-child{border-radius:0 12px 12px 0!important}
+.facts{border-top:0!important}.facts div{border-bottom:0!important;padding:4px 0}
+a.dv-home{border:0;border-radius:999px;background:rgba(239,239,239,.1)}
+a.dv-home:hover{background:var(--paper)}
+.nx-img{border-radius:16px}
+a.dv-next i.nx-arr{border-radius:999px}
+.nx-fly{border-radius:16px;transition-property:left,top,width,height,filter,opacity,border-radius}
+.nx-fly.go{border-radius:0}
+/* v35b */
+.dv-nav{margin:10vh 0 0!important}
+.nx-img{position:relative}
+.nx-img::after{content:"";position:absolute;inset:0;background:linear-gradient(20deg,rgba(17,18,20,.85) 0%,rgba(17,18,20,.45) 40%,rgba(17,18,20,0) 75%);pointer-events:none}
+.nx-img img{filter:none!important}
+a.dv-next:hover .nx-img img{filter:none!important}
+a.dv-next,a.dv-next:hover,a.dv-next small,a.dv-next em{text-shadow:none!important}
+a.dv-next b{transition:text-shadow .6s var(--ease)}
+a.dv-next:hover b{text-shadow:var(--rgbL)}
+.nx-fly{filter:none!important}
+.nx-fly::after{content:"";position:absolute;inset:0;background:rgba(17,18,20,.45);border-radius:inherit;transition:background .8s ease}
+.nx-fly.go::after{background:rgba(17,18,20,.7)}
+a.dv-next:hover span.nx-img,a.dv-next:hover span.nx-t,.dv-next:hover span{transform:none!important}
+/* v36: nástroje hustší seznam */
+.tool-list li button{padding:4px 0!important;line-height:1.1}
+
+/* ==========================================================================
+   v36: barevné listy v barvách projektu vyjíždějí ven z karty; bez RGB; podtržení při najetí;
+   nadpis Práce dole u + −; pás s animací a barevností v detailu
+   ========================================================================== */
+:root{--out:cubic-bezier(.16,1,.3,1)}
+/* listy: ploché barvy projektu, nad rámeček karty */
+.deck{top:0;height:70px;z-index:1}
+.deck i{position:absolute;top:0;height:100%;border-radius:12px 12px 0 0;opacity:0;transform:translateY(6px);
+  transition:transform 1.25s var(--out),opacity .6s ease;filter:none!important}
+.deck .d1{left:5%;right:5%;z-index:2;background-image:none}
+.deck .d2{left:11%;right:11%;z-index:1;background-image:none}
+.mosaic .card:hover .deck i{opacity:1}
+.mosaic .card:hover .deck .d1{transform:translateY(-18px)}
+.mosaic .card:hover .deck .d2{transform:translateY(-34px);transition-delay:.06s}
+.mosaic .card,.mosaic .card:hover{transition:background .6s ease!important}
+.card .m img,.card .m video{transition:transform 1.4s var(--out)!important}
+.card:hover .m img,.card:hover .m video{transform:scale(1.035)!important}
+/* RGB efekt pryč všude */
+:root{--rgb:none!important;--rgbL:none!important;--rgbD:none!important}
+*,*:hover{text-shadow:none!important}
+.ph.rgb .ch{display:none!important}
+.ph video,.card video{filter:none!important}
+.tw-play,.tw-body:hover .tw-play,.tw-body:focus-visible .tw-play{box-shadow:none!important}
+/* podtržení při najetí */
+.top .links a:hover,.top .links button:hover>span:first-child,.contact a:hover,.about-links a:hover,.backlink:hover,a.dv-home:hover span,.tool-list button:hover,.tw-open:hover,.foot a:hover,.c-rows a:hover,.contact .mail:hover{
+  text-decoration:underline!important;text-decoration-thickness:1px;text-underline-offset:.2em}
+/* nadpis Práce sedí dole na lince s + − */
+.works-head{align-items:flex-end!important}
+.works-head .sec-h{margin-bottom:0!important;line-height:.82}
+.dens{align-self:flex-end;margin-bottom:.1em}
+/* nástroje: dva řádky textu */
+.tools-p{white-space:pre-line}
+/* detail: pás s animací a barevnost */
+.dv-band{display:grid!important;grid-template-columns:1fr;gap:10px;width:100%;max-width:none!important}
+.dv-anim{width:100%;aspect-ratio:16/6;border-radius:12px;overflow:hidden;background:#111}
+.dv-anim canvas{display:block;width:100%;height:100%}
+.dv-strip{display:flex;gap:10px}
+.dv-strip span{flex:1;height:64px;border-radius:10px;position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.dv-strip span small{position:absolute;left:12px;bottom:9px;font-size:12px;color:rgba(255,255,255,.75);mix-blend-mode:difference}
+@media (max-width:760px){.dv-anim{aspect-ratio:16/8}.dv-strip span{height:48px}}
+
+/* ==========================================================================
+   v37: hover karty jako na referenci: tři tenké listy s gradienty v barvách projektu
+   vyjedou nad kartu, fotka se zvětší přes celou kartu a popisek zmizí
+   ========================================================================== */
+.mosaic .card{position:relative;padding:8px 8px 44px!important;transition:padding 1s var(--out),background .6s ease!important}
+.mosaic .card:hover{padding:0!important}
+.mosaic .card .cf{position:absolute;left:12px;right:12px;bottom:0;height:44px;display:flex;align-items:center;padding:0!important;margin:0!important;transition:opacity .35s ease}
+.mosaic .card:hover .cf{opacity:0}
+.mosaic{--ph:380px}.mosaic[data-d="1"]{--ph:440px}.mosaic[data-d="3"]{--ph:200px}
+.mosaic .card .ph{height:var(--ph)!important;transition:height 1s var(--out),border-radius 1s var(--out)!important}
+.mosaic .card:hover .ph{height:calc(var(--ph) + 52px)!important;border-radius:14px!important}
+.card:hover .m img,.card:hover .m video{transform:scale(1.06)!important}
+.card .m img,.card .m video{transition:transform 1.6s var(--out)!important}
+/* tři listy */
+.deck{top:0;height:44px;z-index:1;left:0;right:0}
+.deck i{position:absolute;top:0;height:100%;border-radius:9px 9px 0 0;opacity:0;transform:translateY(8px);
+  transition:transform 1.1s var(--out),opacity .5s ease;background-image:none;filter:none!important}
+.deck .d1{left:0;right:0;z-index:3;background:linear-gradient(90deg,var(--c2) 0%,var(--c1) 30%,var(--c3) 62%,var(--c2) 100%)}
+.deck .d2{left:2.5%;right:2.5%;z-index:2;background:linear-gradient(90deg,var(--c3) 0%,var(--c2) 38%,var(--c1) 72%,var(--c3) 100%)}
+.deck .d3{left:5%;right:5%;z-index:1;background:linear-gradient(90deg,var(--c1) 0%,var(--c3) 45%,var(--c2) 100%)}
+.mosaic .card:hover .deck i{opacity:1}
+.mosaic .card:hover .deck .d1{transform:translateY(-11px)}
+.mosaic .card:hover .deck .d2{transform:translateY(-22px);transition-delay:.05s}
+.mosaic .card:hover .deck .d3{transform:translateY(-33px);transition-delay:.1s}
+@media (max-width:760px){
+  .mosaic[data-d="1"]{--ph:240px}.mosaic[data-d="2"]{--ph:200px}.mosaic[data-d="3"]{--ph:112px}
+  .mosaic[data-d="2"] .card.wide .ph{height:210px!important}
+  .mosaic[data-d="3"] .card{padding:0!important}.mosaic[data-d="3"] .card .cf{display:none}
+  .mosaic[data-d="3"] .card.tall .ph{height:234px!important}
+}
+@media (max-width:1180px) and (min-width:761px){.mosaic .card .ph{height:var(--ph)!important}}
+
+/* ==========================================================================
+   v38: rozkliknutí projektu jako na referenci: sloupec zaoblených bloků nad rozostřenou mřížkou,
+   nahoře barevný blok s názvem, pilulka s křížkem, blok s textem, dole zpět a další projekt;
+   hladké přechody pozadí; plynulé gradienty na listech
+   ========================================================================== */
+/* hladké přechody tma → papír (bez schodů) */
+.intro{background:linear-gradient(180deg,#111214 0%,#111214 54%,#1c1d1e 57.3%,#2f3031 60.6%,#444445 63.9%,#58595a 67.1%,#6e6e70 70.4%,#838484 73.7%,#989899 77%,#acacac 80.3%,#bebebe 83.6%,#cecece 86.9%,#dcdcdc 90.1%,#e6e6e6 93.4%,#ececec 96.7%,#efefef 100%)!important}
+.contact{background:linear-gradient(180deg,#efefef 0%,#ececec 2.9%,#e6e6e6 5.7%,#dcdcdc 8.6%,#cecece 11.4%,#bebebe 14.3%,#acacac 17.1%,#989899 20%,#838484 22.9%,#6e6e70 25.7%,#58595a 28.6%,#444445 31.4%,#2f3031 34.3%,#1c1d1e 37.1%,#111214 40%,#111214 100%)!important}
+/* listy: měkké vícebarevné přechody (oklab), lehký lesk nahoře */
+.deck i{box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+.deck .d1{background:linear-gradient(in oklab 96deg,var(--c2) 0%,color-mix(in oklab,var(--c2) 55%,var(--c1)) 22%,var(--c1) 46%,color-mix(in oklab,var(--c1) 45%,var(--c3)) 70%,var(--c3) 100%)!important}
+.deck .d2{background:linear-gradient(in oklab 84deg,var(--c3) 0%,color-mix(in oklab,var(--c3) 50%,var(--c1)) 30%,var(--c1) 58%,color-mix(in oklab,var(--c1) 50%,var(--c2)) 82%,var(--c2) 100%)!important}
+.deck .d3{background:linear-gradient(in oklab 102deg,var(--c1) 0%,color-mix(in oklab,var(--c1) 60%,var(--c3)) 28%,color-mix(in oklab,var(--c3) 70%,var(--c1)) 55%,color-mix(in oklab,var(--c2) 60%,var(--c3)) 80%,var(--c2) 100%)!important}
+/* za detailem: mřížka se rozostří, stránka se nehýbe */
+body.det-open{overflow:hidden}
+#home{transition:filter .9s var(--out),transform .9s var(--out)}
+body.det-open #home{filter:blur(26px) brightness(.96);transform:scale(1.015);pointer-events:none}
+/* detail: vrstva přes celou obrazovku, uvnitř se roluje sloupec bloků */
+.detail{position:fixed!important;inset:0;z-index:45;overflow-y:auto;overflow-x:hidden;padding:0!important;min-height:0!important;
+  background:rgba(239,239,239,.42)!important;color:var(--ink);transition:opacity .45s ease;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.detail.swap{opacity:0;pointer-events:none}
+.dv-col{width:min(100% - 24px,72vw,1180px);margin:0 auto;padding:6px 0 28px;display:flex;flex-direction:column;gap:12px}
+.dv-blk{border-radius:14px;overflow:hidden;background:#dcdcdc;opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform 1.1s var(--out)}
+.dv-blk.in{opacity:1;transform:none}
+/* barevný blok s názvem */
+.dv-cover{position:relative;aspect-ratio:16/10;display:grid;place-items:center;text-align:center;color:var(--ink);padding:clamp(24px,5vw,64px)}
+.dv-cover.dark{color:#fff}
+.dv-cover h1{font-weight:700;font-size:clamp(44px,9vw,150px);letter-spacing:-.05em;line-height:.86;margin:0;max-width:9em}
+.dv-cover .dv-type{position:absolute;left:clamp(16px,2.4vw,28px);bottom:clamp(14px,2vw,22px);margin:0;font-size:14px;opacity:.75;color:inherit}
+/* pilulka s názvem a křížkem */
+.dv-pill{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:6px;padding:4px 4px 4px 14px;border-radius:999px;
+  background:rgba(220,220,220,.72);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-size:14px;color:var(--ink);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 6px 20px rgba(0,0,0,.08)}
+.dv-pill button{width:26px;height:26px;border-radius:999px;background:rgba(255,255,255,.55);color:var(--ink);font-size:18px;line-height:1;display:grid;place-items:center;transition:background .3s,transform .5s var(--out)}
+.dv-pill button:hover{background:#fff;transform:rotate(90deg)}
+/* blok s textem */
+.dv-text{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,4vw,64px);padding:clamp(24px,3.2vw,44px)}
+.dv-text .d-p{font-size:clamp(18px,1.55vw,24px);line-height:1.32;letter-spacing:-.012em;color:var(--ink);max-width:36ch;margin:0}
+.dv-text .d-p p+p{margin-top:.8em}
+.dv-text .facts{margin:0;border:0!important;align-self:start}
+.dv-text .facts div{display:grid;grid-template-columns:7em 1fr;gap:12px;padding:5px 0;border:0!important;font-size:14px}
+.dv-text .facts dt{color:var(--mute);min-width:0}.dv-text .facts dd{margin:0;color:var(--ink)}
+/* bloky s fotkami a videi */
+.dv-imgs{display:flex!important;flex-direction:column;gap:12px!important;padding:0!important;width:100%}
+.dv-blk.dv-row{display:block;width:100%;padding:10px;opacity:0;transform:translateY(24px)}
+.dv-blk.dv-row.in{opacity:1;transform:none}
+.dv-rowin{display:flex;gap:10px;margin:0 auto;align-items:flex-start}
+.dv-row.dip .dv-rowin{gap:3px}
+.dv-row figure{border-radius:9px!important;background:#c9c9c9!important}
+.dv-row.dip figure:first-child{border-radius:9px 0 0 9px!important}.dv-row.dip figure:last-child{border-radius:0 9px 9px 0!important}
+.dv-row img,.dv-row video{display:block;width:100%;height:auto}
+.dv-band{padding:10px}
+.dv-band .dv-anim{border-radius:9px;aspect-ratio:16/7}
+.dv-band .dv-strip span{border-radius:9px;box-shadow:none}
+/* navigace dole: zpět jako pilulka, další projekt jako blok */
+.dv-nav{margin:16px 0 0!important;padding:0!important;display:flex;flex-direction:column;gap:12px}
+a.dv-home{align-self:flex-start;background:#dcdcdc;color:var(--ink);border-radius:999px;margin:0;padding:11px 18px 11px 14px}
+a.dv-home:hover{background:var(--ink);color:var(--paper)}
+a.dv-next{border-radius:14px!important;overflow:hidden;background:#dcdcdc!important;padding:10px!important;color:var(--paper)}
+.nx-img{border-radius:9px;height:clamp(220px,42vh,480px)}
+.nx-t{left:clamp(26px,3vw,44px);bottom:clamp(26px,3vw,40px)}
+a.dv-next i.nx-arr{right:clamp(26px,3vw,44px);bottom:clamp(26px,3vw,40px)}
+/* otevření z karty: list letí z karty do barevného bloku a cestou se zbarví */
+.open-fly{position:fixed;z-index:46;border-radius:9px;overflow:hidden;background:#dcdcdc center/cover no-repeat;pointer-events:none;
+  transition:left .85s cubic-bezier(.7,0,.2,1),top .85s cubic-bezier(.7,0,.2,1),width .85s cubic-bezier(.7,0,.2,1),height .85s cubic-bezier(.7,0,.2,1),border-radius .85s ease,opacity .45s ease}
+.open-fly i{position:absolute;inset:0;opacity:0;transition:opacity .7s ease .25s}
+.open-fly.go{border-radius:14px}
+.open-fly.go i{opacity:1}
+.open-fly.out{opacity:0}
+.open-fly::after{content:"";position:absolute;inset:0;background:rgba(239,239,239,0);transition:background .5s ease}
+.open-fly.go::after{background:rgba(239,239,239,.35)}
+@media (max-width:760px){
+  .dv-col{width:calc(100% - 16px);gap:8px}
+  .dv-cover{aspect-ratio:4/5}.dv-cover h1{font-size:15vw}
+  .dv-text{grid-template-columns:1fr;gap:24px;padding:22px 18px}
+  .dv-rowin{flex-direction:column}.dv-row.dip .dv-rowin{flex-direction:row}
+  .dv-blk.dv-row,.dv-band,a.dv-next{padding:8px!important}
+  .dv-imgs{gap:8px!important}.dv-nav{gap:8px}
+  body.det-open #home{filter:blur(18px)}
+}
+@media (prefers-reduced-motion:reduce){.dv-blk,.dv-blk.dv-row{opacity:1;transform:none;transition:none}}
+/* hlavička se při otevřeném projektu schová, zůstane jen pilulka */
+body.det-open .top{opacity:0;pointer-events:none;transition:opacity .35s ease}
+.top{transition:opacity .35s ease,color .4s ease}
+/* kapky vody přes fotku v detailu Helen Keller */
+.dv-water{position:relative;background:#0c0c0e;cursor:default;touch-action:none}
+.dv-water img{display:block;width:100%;height:100%;object-fit:cover}
+.dv-water .liquid{position:absolute;inset:0;width:100%;height:100%}
+/* LATE: příběh z appky na tmavé */
+.late-sky{position:relative;background:#0b0b0c;aspect-ratio:16/7;cursor:crosshair}
+.late-sky canvas,.late-sq canvas{display:block;width:100%;height:100%}
+.late-ui{position:absolute;left:14px;right:14px;top:12px;display:flex;justify-content:space-between;gap:12px;font:11px/1 "PP Fraktion Mono",ui-monospace,monospace;color:rgba(234,234,234,.75);letter-spacing:.02em;pointer-events:none}
+.late-hint{position:absolute;left:14px;bottom:12px;font:11px/1 "PP Fraktion Mono",ui-monospace,monospace;color:rgba(234,234,234,.5);pointer-events:none}
+.late-vg .late-sq{position:relative;flex:1 1 0;aspect-ratio:1;background:#0b0b0c;border-radius:9px;overflow:hidden;margin:0;min-width:0}
+.late-cd{position:absolute;left:16px;right:16px;bottom:14px;color:#eaeaea;font-family:"PP Fraktion Mono",ui-monospace,monospace;pointer-events:none}
+.late-cd small{display:block;font-size:10px;letter-spacing:.04em;opacity:.65;margin-bottom:6px}
+.late-cd b{display:block;font-weight:700;font-size:clamp(28px,4.2vw,64px);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.late-cd em{display:block;font-style:normal;font-size:10.5px;opacity:.65;margin-top:8px;font-variant-numeric:tabular-nums}
+.late-dots{position:absolute;right:clamp(16px,2.4vw,28px);bottom:clamp(16px,2.2vw,24px);display:flex;gap:5px}
+.late-dots b{width:9px;height:9px;border-radius:50%}
+@media (max-width:760px){.late-sky{aspect-ratio:4/3}.late-vg .dv-rowin{flex-direction:column}.late-vg .late-sq{width:100%}.late-cd b{font-size:9vw}}
+
+/* ==========================================================================
+   v39: hover karty přesně jako na referenci: karta se o kus zvýší, fotka sjede dolů
+   a nad ní vyjede šest tenkých vrstev s přechody v barvách projektu; popisek se vymění za
+   popis projektu; mřížka pod kartou se posune
+   ========================================================================== */
+.mosaic{align-items:start}
+.mosaic .card,.mosaic .card:hover{padding:0!important;overflow:hidden!important;border-radius:14px!important;display:flex;flex-direction:column}
+.mosaic .card .ph,.mosaic .card:hover .ph{height:var(--ph)!important;border-radius:14px!important;transition:none!important;flex:none}
+.card .m img,.card .m video,.card:hover .m img,.card:hover .m video{transform:none!important;transition:none!important}
+/* vrstvy: v klidu 0 px, při najetí 60 px, fotka a popisek sjedou dolů */
+.deck{position:relative!important;display:block;height:0;left:0;right:0;top:auto;z-index:1;overflow:visible;transition:height 1s var(--out)!important;pointer-events:none}
+.deck i{position:absolute;left:0;right:0;height:300px;border-radius:14px 14px 0 0;opacity:1!important;transform:translateY(70px);
+  transition:transform 1s var(--out)!important;box-shadow:none;filter:none!important}
+.deck .d1{top:0;z-index:1;background:linear-gradient(in oklab 90deg,var(--c2) 0%,color-mix(in oklab,var(--c2) 45%,var(--c3)) 100%)!important}
+.deck .d2{top:10px;z-index:2;background:linear-gradient(in oklab 90deg,var(--c3) 0%,color-mix(in oklab,var(--c3) 40%,var(--c2)) 100%)!important}
+.deck .d3{top:20px;z-index:3;background:linear-gradient(in oklab 90deg,var(--c1) 0%,color-mix(in oklab,var(--c1) 60%,var(--c3)) 100%)!important}
+.deck .d4{top:30px;z-index:4;background:linear-gradient(in oklab 90deg,color-mix(in oklab,var(--c2) 70%,var(--c1)) 0%,var(--c2) 100%)!important}
+.deck .d5{top:40px;z-index:5;background:linear-gradient(in oklab 90deg,var(--c2) 0%,var(--c3) 100%)!important}
+.deck .d6{top:50px;z-index:6;background:linear-gradient(in oklab 90deg,var(--c3) 0%,color-mix(in oklab,var(--c3) 55%,var(--c2)) 100%)!important}
+.mosaic .card:hover .deck{height:60px}
+.mosaic .card:hover .deck i{transform:translateY(0)}
+.mosaic .card:hover .deck .d1{transition-delay:0s}.mosaic .card:hover .deck .d2{transition-delay:.03s}.mosaic .card:hover .deck .d3{transition-delay:.06s}
+.mosaic .card:hover .deck .d4{transition-delay:.09s}.mosaic .card:hover .deck .d5{transition-delay:.12s}.mosaic .card:hover .deck .d6{transition-delay:.15s}
+.mosaic .card .ph{position:relative;z-index:3}
+/* popisek: dole v tácku, při najetí se místo názvu ukáže popis projektu */
+.mosaic .card .cf,.mosaic .card:hover .cf{position:relative!important;left:auto;right:auto;bottom:auto;height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px!important;margin:0!important;opacity:1!important;flex:none}
+.mosaic .card .cf .cn,.mosaic .card .cf .ct{transition:opacity .35s ease}
+.mosaic .card .cf .cd{position:absolute;left:12px;right:12px;top:0;height:44px;display:flex;align-items:center;font-size:13px;color:var(--ink);opacity:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .35s ease .1s;pointer-events:none}
+.mosaic .card:hover .cf .cn,.mosaic .card:hover .cf .ct{opacity:0}
+.mosaic .card:hover .cf .cd{opacity:1}
+@media (max-width:760px){.deck{display:none!important}.mosaic[data-d="3"] .card .cf{display:none}}
+@media (prefers-reduced-motion:reduce){.deck,.deck i{transition:none!important}}
+
+/* ==========================================================================
+   v40: vrstvy tenké a ostré jako na referenci, plynulost, další projekt jen textem,
+   nálepky Křehkosti, obdélníky Beyond Borders, bez rámečku po kliknutí v nástrojích
+   ========================================================================== */
+.deck i{height:120px!important;border-radius:12px 12px 0 0!important;transform:translateY(64px);box-shadow:inset 0 1px 0 rgba(0,0,0,.16)!important;will-change:transform}
+.deck .d1{top:0!important;background:linear-gradient(90deg,var(--c2) 0%,color-mix(in srgb,var(--c2) 70%,var(--c3)) 100%)!important}
+.deck .d2{top:8px!important;background:linear-gradient(90deg,var(--c3) 0%,color-mix(in srgb,var(--c3) 72%,var(--c2)) 100%)!important}
+.deck .d3{top:16px!important;background:linear-gradient(90deg,var(--c1) 0%,color-mix(in srgb,var(--c1) 70%,#000) 100%)!important}
+.deck .d4{top:24px!important;background:linear-gradient(90deg,color-mix(in srgb,var(--c2) 78%,var(--c1)) 0%,var(--c2) 100%)!important}
+.deck .d5{top:32px!important;background:linear-gradient(90deg,color-mix(in srgb,var(--c1) 55%,var(--c3)) 0%,var(--c1) 100%)!important}
+.deck .d6{top:40px!important;background:linear-gradient(90deg,var(--c3) 0%,color-mix(in srgb,var(--c3) 80%,#fff) 100%)!important}
+.mosaic .card:hover .deck{height:48px}
+.mosaic .card .ph{will-change:transform}
+.mosaic .card .cf,.mosaic .card:hover .cf{z-index:4;background:inherit}
+/* další projekt: jen text */
+a.dv-next,a.dv-next:hover{display:flex!important;align-items:center;gap:18px;padding:22px 24px!important;background:#dcdcdc!important;color:var(--ink);border-radius:14px!important;transition:background .4s ease,color .4s ease}
+a.dv-next:hover{background:var(--ink)!important;color:var(--paper)}
+a.dv-next small{font-size:14px;color:inherit;opacity:.6}
+a.dv-next b{font-size:clamp(28px,4vw,60px);font-weight:700;letter-spacing:-.04em;line-height:.95}
+a.dv-next em{font-style:normal;font-size:14px;opacity:.6;color:inherit}
+a.dv-next i.nx-arr{position:static;margin-left:auto;width:56px;height:56px;border-radius:999px;background:var(--ink);color:var(--paper);transition:transform .6s var(--out),background .4s,color .4s}
+a.dv-next:hover i.nx-arr{background:var(--paper);color:var(--ink);transform:translateX(6px)}
+.nx-fly{background-image:none!important;filter:none!important}
+.nx-fly::after{display:none}
+@media (max-width:760px){a.dv-next{flex-wrap:wrap;gap:8px 14px;padding:16px!important}a.dv-next b{font-size:8vw;width:100%}a.dv-next i.nx-arr{width:44px;height:44px;font-size:20px}}
+/* Křehkost: nálepky */
+.kr-wall{position:relative;background:#36a2f6;aspect-ratio:16/7;overflow:hidden;cursor:pointer;touch-action:manipulation;user-select:none}
+.kr-hint{position:absolute;left:14px;bottom:12px;font:11px/1 "PP Fraktion Mono",ui-monospace,monospace;color:rgba(17,18,20,.6);pointer-events:none;z-index:2}
+.kr-st{position:absolute;height:auto;pointer-events:none;transform:rotate(var(--r));filter:drop-shadow(0 8px 12px rgba(0,0,0,.22));animation:slap .5s var(--out) both}
+@keyframes slap{0%{transform:rotate(var(--r)) scale(1.7);opacity:0}55%{opacity:1}100%{transform:rotate(var(--r)) scale(1)}}
+.kr-st.off{transition:opacity .6s ease,transform .6s var(--out);opacity:0;transform:rotate(var(--r)) translateY(-26px) scale(.92)}
+/* Beyond Borders: obdélníky */
+.bb-grid{background:#111214;aspect-ratio:16/7}
+.bb-grid canvas{display:block;width:100%;height:100%}
+/* nástroje: po kliknutí žádný rámeček */
+.tool-list button:focus,.tool-list button:focus-visible{outline:0!important}
+@media (max-width:760px){.kr-wall,.bb-grid{aspect-ratio:4/3}}
+/* v40b: navigace dole v jedné řadě: vlevo zpět, vpravo jen název dalšího projektu a šipka */
+.dv-nav{flex-direction:row!important;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+a.dv-home{margin:0}
+a.dv-next,a.dv-next:hover{display:inline-flex!important;width:auto;gap:12px;padding:11px 14px 11px 18px!important;border-radius:999px!important;font-size:16px}
+a.dv-next small,a.dv-next em{display:none}
+a.dv-next b{font-size:16px;font-weight:400;letter-spacing:0;line-height:1}
+a.dv-next i.nx-arr{width:26px;height:26px;font-size:15px;margin:0}
+@media (max-width:760px){a.dv-next,a.dv-next:hover{padding:10px 12px 10px 16px!important}a.dv-next b{font-size:15px;width:auto}}
+
+/* ==========================================================================
+   v41: vrstvy při najetí jako na referenci (šest tenkých listů v barvách fotky, po 10 px, plynule),
+   úvodní blok na míru projektu, čitelné popisky vzorníku, pozvolnější přechod úvodu, plakáty na střed
+   ========================================================================== */
+.intro{background:linear-gradient(180deg,#111214 0%,#111214 22%,#131313 26.3%,#191919 30.7%,#212121 35.0%,#2d2d2d 39.3%,#3b3b3b 43.7%,#4b4b4b 48.0%,#5c5c5c 52.3%,#6e6e6e 56.7%,#808080 61.0%,#929292 65.3%,#a4a4a4 69.7%,#b5b5b5 74.0%,#c5c5c5 78.3%,#d3d3d3 82.7%,#dfdfdf 87.0%,#e7e7e7 91.3%,#ededed 95.7%,#efefef 100.0%)!important}
+.contact{background:linear-gradient(180deg,#efefef 0%,#ededed 2.2%,#e7e7e7 4.4%,#dfdfdf 6.7%,#d3d3d3 8.9%,#c5c5c5 11.1%,#b5b5b5 13.3%,#a4a4a4 15.6%,#929292 17.8%,#808080 20.0%,#6e6e6e 22.2%,#5c5c5c 24.4%,#4b4b4b 26.7%,#3b3b3b 28.9%,#2d2d2d 31.1%,#212121 33.3%,#191919 35.6%,#131313 37.8%,#111111 40.0%,#111214 100%)!important}
+
+.mosaic .card{contain:paint}
+.deck{transition:height 1.25s cubic-bezier(.19,1,.22,1)!important;will-change:height}
+.deck i{height:140px!important;border-radius:12px 12px 0 0!important;transform:translateY(72px);transition:transform 1.25s cubic-bezier(.19,1,.22,1)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)!important;will-change:transform;backface-visibility:hidden}
+.deck .d1{top:0!important}.deck .d2{top:10px!important}.deck .d3{top:20px!important}.deck .d4{top:30px!important}.deck .d5{top:40px!important}.deck .d6{top:50px!important}
+.mosaic .card:hover .deck{height:60px}
+.mosaic .card:hover .deck i{transform:translateY(0)}
+.mosaic .card:hover .deck .d1{transition-delay:0s}.mosaic .card:hover .deck .d2{transition-delay:.025s}.mosaic .card:hover .deck .d3{transition-delay:.05s}
+.mosaic .card:hover .deck .d4{transition-delay:.075s}.mosaic .card:hover .deck .d5{transition-delay:.1s}.mosaic .card:hover .deck .d6{transition-delay:.125s}
+.mosaic .card .ph,.mosaic .card:hover .ph{border-radius:12px!important;transform:translateZ(0)}
+.mosaic .card .cf .cn,.mosaic .card .cf .ct,.mosaic .card .cf .cd{transition-duration:.5s}
+/* úvodní blok: ilustrace dole, název nahoře vlevo */
+.dv-cover.has-ill{place-items:start;text-align:left}
+.dv-cover .cov-ill{position:absolute;left:0;bottom:0;width:100%;height:72%;object-fit:cover;object-position:center top;pointer-events:none;z-index:0}
+.dv-cover h1{position:relative;z-index:1}
+/* popisek vzorníku v kontrastní barvě místo rozdílového míchání */
+.dv-strip span small{color:inherit!important;mix-blend-mode:normal!important;opacity:1}
+@media (max-width:760px){.dv-cover .cov-ill{height:50%}}
+
+/* ==========================================================================
+   v42: listy vyjíždějí zpod fotky jako jeden pohyb (bez zpoždění), každý list jen svůj pruh;
+   další projekt jako obyčejná pilulka s šipkou; přechod mezi projekty jen prolnutím
+   ========================================================================== */
+.deck,.mosaic .card:hover .deck{position:relative!important;display:block;height:0;overflow:hidden!important;transition:height 1.1s cubic-bezier(.22,.9,.3,1)!important;will-change:height}
+.mosaic .card:hover .deck{height:60px}
+.deck i,.mosaic .card:hover .deck i{position:absolute;left:0;right:0;top:auto!important;height:13px!important;transform:none!important;transition:none!important;border-radius:10px 10px 0 0!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)!important;opacity:1!important}
+.deck .d1{bottom:50px;z-index:1}.deck .d2{bottom:40px;z-index:2}.deck .d3{bottom:30px;z-index:3}.deck .d4{bottom:20px;z-index:4}.deck .d5{bottom:10px;z-index:5}.deck .d6{bottom:0;z-index:6}
+.mosaic .card .ph{border-radius:10px!important}
+/* další projekt: stejná pilulka jako „Všechny projekty“ */
+a.dv-next,a.dv-next:hover{padding:11px 18px!important;gap:10px}
+a.dv-next b{font-size:16px;font-weight:400}
+a.dv-next i.nx-arr,a.dv-next:hover i.nx-arr{width:auto;height:auto;background:none!important;color:inherit!important;font-style:normal;font-size:16px;transform:none}
+a.dv-next:hover{background:var(--ink);color:var(--paper)}
+.nx-fly{display:none!important}
+a.dv-next i.nx-arr,a.dv-next:hover i.nx-arr{margin-left:10px!important}
+
+/* ==========================================================================
+   v43: LATE ze skutečné appky (obrazovky na tmavém, Twelve frames ve smyčce), listy s menším zaoblením,
+   text a fakta vedle sebe až do užších oken, sazba
+   ========================================================================== */
+.late-phones{background:#0b0b0c!important}
+.late-phin{display:flex;gap:clamp(14px,2.6vw,40px);justify-content:center;align-items:flex-start;padding:clamp(22px,4.5vw,64px) clamp(16px,4vw,56px)}
+.late-ph{width:min(27%,300px);margin:0;border-radius:clamp(22px,2.8vw,38px);padding:6px;background:#1c1c1e;box-shadow:inset 0 0 0 1px #2c2c2e,0 24px 60px rgba(0,0,0,.55);flex:none}
+.late-ph img{display:block;width:100%;height:auto;border-radius:clamp(17px,2.3vw,32px)}
+.late-tf{background:#000}
+.tf-stack{position:absolute;inset:0}
+.tf-stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+.tf-stack img.on{opacity:1}
+@media (max-width:760px){.late-phin{gap:10px;padding:18px 12px}.late-ph{width:31%;padding:4px;border-radius:18px}.late-ph img{border-radius:14px}}
+/* listy: menší zaoblení, aby za rohy nekoukaly zoubky */
+.deck i,.mosaic .card:hover .deck i{border-radius:7px 7px 0 0!important}
+/* text a fakta vedle sebe i v užším okně */
+@media (min-width:640px){.dv-text{grid-template-columns:minmax(0,7fr) minmax(0,4fr)!important;gap:clamp(24px,4vw,64px)!important;padding:clamp(24px,3.2vw,44px)!important}}
+.dv-text .d-p p{text-wrap:pretty}
+.dv-text .d-p,.dv-text .facts{grid-column:auto!important}
+.dv-row .late-ph,.late-ph{background:#1c1c1e!important}
+
+/* ==========================================================================
+   v44: listy bez vlastního zaoblení (ořezává je karta, takže po stranách nejsou zoubky)
+   ========================================================================== */
+.deck,.mosaic .card:hover .deck{border-radius:14px 14px 0 0!important;overflow:hidden!important}
+.deck i,.mosaic .card:hover .deck i{border-radius:0!important;box-shadow:none!important}
+.deck i+i{box-shadow:0 -1px 0 rgba(0,0,0,.06)!important}
+/* Pokoje: ilustrace davu jako pruh dole, v původním poměru a bez textu z plakátu */
+.dv-cover{overflow:hidden}
+.dv-cover .cov-ill{width:100%;height:auto!important;max-height:80%;object-fit:cover;object-position:center bottom}
+@media (max-width:760px){.dv-cover .cov-ill{height:auto!important;max-height:52%}}
+
+/* ==========================================================================
+   v45: telefon a tablet — čitelné popisky, větší dotykové cíle, žádné stavy na najetí
+   ========================================================================== */
+@media (hover:none){
+  /* na dotyku se nic nepřepíná při „najetí“: popisek zůstane celý */
+  .mosaic .card .cf .cn,.mosaic .card .cf .ct{opacity:1!important}
+  .mosaic .card .cf .cd{opacity:0!important}
+  .mosaic .card:hover .ph,.mosaic .card:hover .m img,.mosaic .card:hover .m video{transform:none!important}
+  .deck{display:none!important}
+}
+@media (max-width:760px){
+  /* popisek karty na dvě řádky, nic se neořezává */
+  .mosaic .card .cf,.mosaic .card:hover .cf{height:auto!important;min-height:0;flex-wrap:wrap;align-items:flex-start;
+    padding:9px 11px 11px!important;row-gap:1px}
+  .mosaic .card .cn{flex:1 0 100%;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
+    font-size:14px!important;line-height:1.25}
+  .mosaic .card .ct{flex:1 0 100%;font-size:12px!important;white-space:normal!important;color:rgba(17,18,20,.5)!important}
+  .mosaic .card .cf .cd{display:none!important}
+  .mosaic[data-d="2"] .card .ph{height:190px!important}
+  .mosaic[data-d="1"] .card .ph{height:min(58vh,330px)!important}
+  /* plovoucí štítek detailu: jen malé kolečko se zavřením, ať nepřekrývá text */
+  .dv-pill{top:10px;right:10px;left:auto;transform:none;padding:3px;gap:0}
+  .dv-pill span{display:none}
+  .dv-pill button{width:36px;height:36px;font-size:20px}
+  /* vzorník barev pod sebou, ať jsou kódy čitelné */
+  .dv-strip{flex-wrap:wrap}
+  .dv-strip span{min-width:calc(50% - 5px);height:62px}
+  /* odkazy a tlačítka: pohodlný dotyk */
+  a.dv-next,a.dv-next:hover,a.dv-all{padding:13px 18px!important}
+  .dens button{width:44px;height:36px}
+  .late-ui{font-size:10px}
+  .late-hint{display:none}
+}
+/* bez WebGL: úvodní plakáty jako obyčejná řada, i na telefonu */
+.no-gl .paper{right:auto!important;left:0;width:100%;grid-template-columns:repeat(4,1fr);gap:clamp(10px,2vw,22px);
+  padding:0 var(--pad);align-content:center;place-items:center}
+.no-gl .paper a{display:block;width:100%}
+.no-gl .paper img{display:block;width:100%;height:auto;border-radius:3px}
+@media (max-width:760px){
+  .no-gl .paper{grid-template-columns:repeat(2,1fr);gap:14px;padding:0 var(--pad) 22vh}
+}

@@ -1,0 +1,25 @@
+/* V2 kabát pro nástroje: bez starých linek a mono popisků */
+:root{--mono:"PP Fraktion Sans",system-ui,sans-serif!important;--hair:rgba(17,18,20,.14)!important}
+.meta,.dotted{display:none!important}
+.label,.chip,.val,.out,.upload,.hint,.slot{text-transform:none!important;letter-spacing:0!important}
+.label{font-size:14px!important;color:rgba(17,18,20,.62)!important}
+.chip{border-radius:999px!important;border-color:rgba(17,18,20,.3)!important;font-size:14px!important;padding:8px 14px!important}
+.btn,.upload{border-radius:10px!important}
+.btn{border-color:rgba(17,18,20,.3)!important}
+.sw{border-radius:50%!important}.sw.on{outline-offset:2px!important}
+input[type=range]::-webkit-slider-thumb{border-radius:50%!important;width:16px!important;height:16px!important;margin-top:-7px!important}
+input[type=range]::-moz-range-thumb{border-radius:50%!important;width:16px!important;height:16px!important}
+input[type=range]::-webkit-slider-runnable-track{height:2px!important}
+.toggle .box{border-radius:999px!important}.toggle .box::after{border-radius:50%!important}
+.stage{border-radius:8px!important}.slot{border-radius:6px!important}
+.tool{padding:24px!important}
+/* náhled na stránce: jen plocha nástroje, nic se v něm neroluje */
+html.pv,html.pv body{overflow:hidden!important;height:100%!important;min-height:0!important}
+html.pv .panel,html.pv .hint{display:none!important}
+html.pv .tool{display:block!important;padding:0!important;height:100%!important}
+html.pv .stage{height:100%!important;min-height:0!important;border-radius:0!important}
+html.pv .stage canvas{max-height:100%!important}
+/* v38: žádné tmavě šedé okraje kolem plátna, plocha v barvě okna */
+.stage{background:#d6d6d6!important}
+html.pv .stage{background:#dcdcdc!important}
+.stage canvas{border-radius:8px!important}
