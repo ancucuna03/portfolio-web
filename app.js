@@ -137,20 +137,48 @@ function deck(p) {
 function sampleDeck(card) {
   const im = card.querySelector('.ph img, .ph video'), dk = card.querySelector('.deck'); if (!dk || dk.dataset.ok) return;
   const rgb = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+  const hex = c => '#' + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+  const L = c => (.2126 * c[0] + .7152 * c[1] + .0722 * c[2]) / 255;
   const d2 = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
   const go = () => {
-    let pool = (dk.dataset.pal || '').split(',').filter(Boolean);
-    if (!pool.some(h => lum(h) > .85)) pool.push('#f4f4f4'); if (!pool.some(h => lum(h) < .15)) pool.push('#111214');
-    let top = null; // průměrná barva horního okraje fotky, aby list u ní nesplýval
-    try { if (im && (im.tagName === 'VIDEO' ? im.readyState >= 2 : im.complete && im.naturalWidth)) { const c = document.createElement('canvas'); c.width = 8; c.height = 1; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, im.naturalWidth || im.videoWidth, Math.max(1, (im.naturalHeight || im.videoHeight) * .08), 0, 0, 8, 1); const d = g.getImageData(0, 0, 8, 1).data; top = [0, 0, 0]; for (let k = 0; k < 8; k++) { top[0] += d[k * 4] / 8; top[1] += d[k * 4 + 1] / 8; top[2] += d[k * 4 + 2] / 8; } } } catch (e) {}
-    // pořadí barev: první nejdál od fotky, další vždy nejdál od předchozí
-    let cols = pool.map(h => ({ h, c: rgb(h) })), ord = [], ref = top || cols[0].c;
-    while (cols.length) { let bi = 0, bd = -1; cols.forEach((q, k) => { const v = d2(q.c, ref); if (v > bd) { bd = v; bi = k; } }); const q = cols.splice(bi, 1)[0]; ord.push(q.h); ref = q.c; }
+    // tóny přímo z vizuálu projektu: malý náhled fotky, z něj světlostní škála od nejtmavší po nejsvětlejší
+    let shot = [];
+    try {
+      const w = im && (im.naturalWidth || im.videoWidth);
+      if (w) {
+        const c = document.createElement('canvas'); c.width = 12; c.height = 8;
+        const g = c.getContext('2d', { willReadFrequently: true });
+        g.drawImage(im, 0, 0, 12, 8);
+        const d = g.getImageData(0, 0, 12, 8).data;
+        for (let i = 0; i < 96; i++) shot.push([d[i * 4], d[i * 4 + 1], d[i * 4 + 2]]);
+      }
+    } catch (e) {}
+    shot.sort((a, b) => L(a) - L(b));
+    const steps = [.04, .2, .37, .54, .71, .88, .98];
+    let tones = shot.length ? steps.map(q => shot[Math.min(shot.length - 1, Math.round(q * (shot.length - 1)))]) : [];
+    // barvy projektu, aby zůstala jeho identita, a vždy krajní bílá a černá jako v předloze
+    const brand = (dk.dataset.pal || '').split(',').filter(Boolean).map(rgb);
+    tones = tones.concat(brand);
+    if (!tones.some(c => L(c) > .9)) tones.push([246, 246, 246]);
+    if (!tones.some(c => L(c) < .08)) tones.push([14, 14, 16]);
+    // vyhodit tóny, které se od sebe skoro neliší
+    const keep = [];
+    tones.forEach(c => { if (!keep.some(k => d2(k, c) < 260)) keep.push(c); });
+    // pořadí: začít nejdál od horního okraje fotky, pak vždy co největší skok, ať sousedé nesplývají
+    let pool = keep.slice(), ord = [], ref = shot.length ? shot[Math.round(shot.length * .5)] : [128, 128, 128];
+    while (pool.length) { let bi = 0, bd = -1; pool.forEach((q, k) => { const v = d2(q, ref); if (v > bd) { bd = v; bi = k; } }); ord.push(pool.splice(bi, 1)[0]); ref = ord[ord.length - 1]; }
     const n = ord.length, at = k => ord[((k % n) + n) % n];
-    // šest listů od fotky směrem ven (d6 je u fotky): plná, přechod, plná, přechod, plná, přechod
-    const look = []; for (let k = 0; k < 10; k++) look.push(k % 2 ? `linear-gradient(in oklab 90deg,${at(k)} 0%,${at(k + 2)} 100%)` : at(k));
+    // každý list je jemný vodorovný přechod mezi dvěma tóny, jako v předloze; směr se střídá
+    const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+    const look = [];
+    for (let k = 0; k < 10; k++) {
+      const a = at(k), b = at(k + 3), m = mix(a, b, .5);
+      look.push(k % 3 === 2
+        ? `linear-gradient(${k % 2 ? 272 : 88}deg,${hex(a)} 0%,${hex(m)} 46%,${hex(b)} 100%)`
+        : `linear-gradient(${k % 2 ? 272 : 88}deg,${hex(a)} 0%,${hex(mix(a, b, .72))} 100%)`);
+    }
     const sheets = [...dk.querySelectorAll('i')];
-    sheets.forEach((el, i) => el.style.setProperty('background', look[sheets.length - 1 - i] || at(i), 'important'));
+    sheets.forEach((el, i) => el.style.setProperty('background', look[sheets.length - 1 - i] || look[0], 'important'));
     dk.dataset.ok = 1;
   };
   if (!im) go();
