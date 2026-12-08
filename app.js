@@ -52,7 +52,7 @@ const P = [
    meta:[['Typ','Interaktivní web a haptický objekt'],['Kontext','FUD UJEP, ateliér Grafický design 1'],['Role','Koncept, design a kód']],
    tx:['Interaktivní web o Helen Keller, spisovatelce, aktivistce a první hluchoslepé absolventce vysoké školy. Návštěvník si v něm může aspoň na chvíli vyzkoušet, jak vnímala svět: dotekem, vibracemi a rytmem.','Obraz se skládá teprve pod pohybem ruky, zvuk z mikrofonu se mění ve chvění bodů a text zůstává sám v prázdném prostoru. Tmavá zážitková část pak přechází do světlé, kde je časová osa a kapitoly jejího života.','Součástí projektu je i haptický objekt s vibračním reproduktorem, na který si člověk položí dlaň a cítí chvění.'],
    rows:[['hk-1.jpg'],['hk-2.jpg','hk-3.jpg'],['hk-4.jpg','hk-5.jpg'],['hk-dotek.png']]},
-  {id:'pokoje', t:"Pokoje '25", type:'Pmu', pal:['#9461fe', '#ff5a42', '#f2f0ea'], strip:['#9461fe','#ff5a42','#e6c04c','#000000'], cov:{bg:'#9461fe',fg:'#111111',ill:'po-ilustrace.webp'}, thumb:'pokoje-plakat-ctverec.jpg', wet:true,
+  {id:'pokoje', t:"Pokoje '25", type:'Pmu', pal:['#9461fe', '#ff5a42', '#f2f0ea'], strip:['#9461fe','#ff5a42','#e6c04c','#000000'], cov:{bg:'#9461fe',fg:'#111111'}, thumb:'pokoje-plakat-ctverec.jpg', wet:true,
    meta:[['Typ','Vizuální identita a komunikace'],['Kontext','Přehlídka mladého umění Pokoje, 14.–23. 11. 2025'],['Spolupráce','Ludmila Půrová']],
    tx:['Vizuální identita Přehlídky mladého umění Pokoje 2025, kterou jsem připravila s Ludmilou Půrovou. Tématem ročníku byla Moc / Power.','Základem vizuálu jsou silné ilustrace, které pracují se symboly různých podob moci: od přírodní síly vybuchující sopky přes surovou moc hmoty a sílu davu, který se postaví na protest, až po sílu individuální vůle.'],
    rows:[['pokoje-plakat.jpg','po-fasada.jpg'],['po-program.jpg'],['po-foto-6.jpg','po-mapa.jpg','po-mapa-2.jpg'],['po-3.jpg'],['po-deti.jpg','m-po-ig.jpg'],['po-diplom.jpg']]},
@@ -71,7 +71,7 @@ const P = [
   {id:'krehkost', t:'Křehkost', type:'Identity', pal:['#36a2f6', '#2a2a2a', '#f2f2f2'], strip:['#36a2f6','#ff6b3b','#111111','#f4f4f4'], size:'big', thumb:'krystal-hd-poster.jpg',
    meta:[['Typ','Návrh vizuální identity festivalu'],['Kontext','Umění ve městě 2026, FUD UJEP'],['Výsledek','Návrh se dostal do výběru']],
    tx:['Návrh vizuální identity pro sochařský festival Umění ve městě 2026 na téma Křehkost. Vznikl ve spolupráci se spolužačkou a dostal se do výběru, realizován ale nebyl.','Hlavním motivem je krystal jako symbol pevnosti i zranitelnosti. Pro festival jsme napsaly vlastní kreativní kód, který krystal generuje a odráží v jeho plochách fotografie.','Další inspirací byl obalový design křehkého zboží, jeho piktogramy, samolepky a výrazná typografie.'],
-   rows:[['kr-billboard.jpg'],['krystal-hd.mp4','kr-3.jpg'],['kr-2.jpg'],['m-kr-tool.jpg'],['kr-5.jpg','kr-6.jpg']]},
+   rows:[['kr-billboard.jpg'],['kr-3.jpg','kr-2.jpg'],['m-kr-tool.jpg'],['kr-5.jpg','kr-6.jpg']]},
   {id:'direct-alpine', t:'Direct Alpine', type:'Tool', pal:['#111111', '#ffffff', '#efefef'], strip:['#111111','#ffffff'], size:'big', tall:true, thumb:'direct-alpine-ilustrace.jpg',
    meta:[['Typ','Nástroj na tvorbu ilustrací'],['Klient','Direct Alpine'],['Grafika','Adam Uchytil'],['Role','Návrh a vývoj nástroje']],
    tx:['Spolupráce s Adamem Uchytilem na merchi pro outdoorovou značku Direct Alpine. Grafiku navrhl Adam, já jsem vytvořila nástroj na tvorbu ilustrací.','Nástroj převádí fotografie hor na liniové ilustrace. Horské hřebeny se v něm rozloží do stovek tenkých vrstevnic, se kterými se dá dál pracovat a exportovat je pro tisk na trička.'],
@@ -130,7 +130,7 @@ const cover = p => p.thumb || p.poster;
 // listy jako na referenci: šest tenkých vrstev s přechody v barvách projektu, při najetí vyjedou zpoza fotky nahoru
 function deck(p) {
   const [a, b, c] = p.pal || ['#999', '#666', '#ddd'];
-  return `<span class="deck" aria-hidden="true" data-pal="${(p.strip || p.pal || []).join(',')}" style="--c1:${a};--c2:${b};--c3:${c}">${[1, 2, 3, 4, 5, 6].map(i => `<i class="d${i}"></i>`).join('')}</span>`;
+  return `<span class="deck" aria-hidden="true" data-pal="${(p.strip || p.pal || []).join(',')}" style="--c1:${a};--c2:${b};--c3:${c}">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(i => `<i class="d${i}"></i>`).join('')}</span>`;
 }
 // barvy vrstev: z palety projektu (vzorník), ne z jedné fotky. Listy se střídají: jednobarevný, přechod, jednobarevný…
 // doplní se bílá a černá, pořadí je takové, aby sousední listy nesplývaly a list u fotky se lišil od jejího horního okraje
@@ -148,7 +148,7 @@ function sampleDeck(card) {
     while (cols.length) { let bi = 0, bd = -1; cols.forEach((q, k) => { const v = d2(q.c, ref); if (v > bd) { bd = v; bi = k; } }); const q = cols.splice(bi, 1)[0]; ord.push(q.h); ref = q.c; }
     const n = ord.length, at = k => ord[((k % n) + n) % n];
     // šest listů od fotky směrem ven (d6 je u fotky): plná, přechod, plná, přechod, plná, přechod
-    const look = [at(0), `linear-gradient(in oklab 90deg,${at(1)} 0%,${at(2)} 100%)`, at(2), `linear-gradient(in oklab 90deg,${at(3)} 0%,${at(1)} 100%)`, at(1), `linear-gradient(in oklab 90deg,${at(0)} 0%,${at(3)} 60%,${at(2)} 100%)`];
+    const look = []; for (let k = 0; k < 10; k++) look.push(k % 2 ? `linear-gradient(in oklab 90deg,${at(k)} 0%,${at(k + 2)} 100%)` : at(k));
     const sheets = [...dk.querySelectorAll('i')];
     sheets.forEach((el, i) => el.style.setProperty('background', look[sheets.length - 1 - i] || at(i), 'important'));
     dk.dataset.ok = 1;
@@ -161,6 +161,20 @@ function sampleDeck(card) {
 function renderGrid() {
   $('#grid').innerHTML = P.map(p => `<a class="card ${p.size === 'big' ? 'wide' : ''} ${p.tall ? 'tall' : ''}" href="#p-${p.id}" draggable="false">${deck(p)}<div class="ph m">${media(p)}</div><div class="cf"><span class="cn">${esc(p.t)}</span><span class="ct">${esc(t(p.type))}</span><span class="cd">${esc(nbAll(p.meta && p.meta[0] ? p.meta[0][1] : t(p.type)))}</span></div></a>`).join('');
   document.querySelectorAll('#grid .card').forEach(sampleDeck);
+  revealCards();
+}
+// karty se při scrollu plynule objeví, místo aby naskočily
+let cardIO = null;
+function revealCards() {
+  cardIO && cardIO.disconnect();
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { document.querySelectorAll('#grid .card').forEach(c => c.classList.add('in')); return; }
+  cardIO = new IntersectionObserver(en => en.forEach(e => {
+    if (!e.isIntersecting) return;
+    const row = [...document.querySelectorAll('#grid .card')].indexOf(e.target);
+    e.target.style.transitionDelay = (Math.min(3, row % 4) * 60) + 'ms';
+    e.target.classList.add('in'); cardIO.unobserve(e.target);
+  }), { rootMargin: '0px 0px -5% 0px' });
+  document.querySelectorAll('#grid .card').forEach(c => cardIO.observe(c));
 }
 let dens = 2;
 function setDens(v) {
@@ -249,8 +263,8 @@ function renderDetail(p) {
   const first = $('#dImgs').querySelector('.dv-row');
   const strip = document.createElement('div'); strip.className = 'dv-blk dv-row dv-band';
   // animace jen tam, kde k vizuálu sedí; jinde jen barevnost projektu
-  const anim = ['x10', 'late', 'helen-keller', 'krehkost'].includes(p.id);
-  const water = false, late = p.id === 'late', kr = false, bb = p.id === 'beyond-borders';
+  const anim = ['x10', 'late', 'helen-keller'].includes(p.id);
+  const water = false, late = p.id === 'late', kr = p.id === 'krehkost', bb = p.id === 'beyond-borders';
   const sw = `<div class="dv-strip">${(p.strip || p.pal || []).map(c => `<span style="background:${c};color:${lum(c) < .5 ? 'rgba(255,255,255,.82)' : 'rgba(0,0,0,.68)'}"><small>${c}</small></span>`).join('')}</div>`;
   if (late) {
     // LATE: příběh z appky. 1) tři skutečné obrazovky appky na tmavém, 2) široký blok: nebe nad Českem teď,
@@ -265,14 +279,13 @@ function renderDetail(p) {
     vg.innerHTML = `<div class="dv-rowin"><figure class="late-sq"><canvas></canvas><div class="late-ui"><span>TWELVE FRAMES</span><span>VOYAGER 1</span><span id="lateDate"></span></div><div class="late-cd"><small>VOYAGER 1 · SVĚTLO LETÍ K ZEMI</small><b id="lateCd">—</b><em id="lateKm"></em></div></figure><figure class="late-sq late-tf"><div class="tf-stack">${TF.map((n, k) => `<img src="${img(`late-tf-${String(k).padStart(2, '0')}.jpg`)}" alt="${esc(n)}" ${k ? 'loading="lazy"' : ''} decoding="async">`).join('')}</div></figure></div>`;
     strip.after(vg);
   } else {
-    strip.innerHTML = `${water ? '<div class="dv-anim dv-water" title="Kapky se dají chytit a odhodit"><img src="img/hk-2.jpg" alt="" decoding="async"></div>' : kr ? `<div class="dv-anim kr-wall"><span class="kr-hint">${esc(nb('Klikni a nalep další'))}</span></div>` : bb ? '<div class="dv-anim bb-grid"><canvas></canvas></div>' : anim ? '<div class="dv-anim"><canvas></canvas></div>' : ''}${sw}`;
+    strip.innerHTML = `${water ? '<div class="dv-anim dv-water" title="Kapky se dají chytit a odhodit"><img src="img/hk-2.jpg" alt="" decoding="async"></div>' : kr ? `<div class="dv-anim kr-vid"><video src="${img('krystal-hd.mp4')}" poster="${img('krystal-hd-poster.jpg')}" muted loop autoplay playsinline preload="auto"></video></div>` : bb ? '<div class="dv-anim bb-grid"><canvas></canvas></div>' : anim ? '<div class="dv-anim"><canvas></canvas></div>' : ''}${sw}`;
     first ? first.after(strip) : $('#dImgs').append(strip);
   }
   if (animStop) { animStop(); animStop = null; }
   if (water) { // kapky vody přes fotku jako na úvodu: dají se chytit myší, odhodit a slijí se zpátky
     const box = strip.querySelector('.dv-water'); try { initLiquid(box, { img: box.querySelector('img'), events: box, bg: [12, 12, 14] }); } catch (e) { console.warn(e); }
   } else if (late) { const a = lateSky(strip.querySelector('canvas')), b = lateVoyager($('#dImgs').querySelector('.late-sq canvas')), c = lateTF($('#dImgs').querySelector('.tf-stack')); animStop = () => { a(); b(); c(); }; }
-  else if (kr) animStop = krStickers(strip.querySelector('.kr-wall'));
   else if (bb) animStop = bbBlocks(strip.querySelector('canvas'));
   else if (anim) startAnim(strip.querySelector('canvas'), p);
   const nx = P[(P.indexOf(p) + 1) % P.length];
@@ -440,7 +453,7 @@ function startAnim(cv, p) {
     // fotky se po chvíli plynule prolínají jedna do druhé
     x10() { g.fillStyle = c2; g.fillRect(0, 0, W, H); g.strokeStyle = c1; g.lineCap = 'square';
       const cols = 72, cw = W / cols, rows = Math.ceil(H / cw), L = xl.data; if (!L.length) return;
-      const per = 6, k = (t / per) % L.length, i0 = Math.floor(k), i1 = (i0 + 1) % L.length, f = Math.min(1, Math.max(0, ((k - i0) - .7) / .3));
+      const per = 2.4, k = (t / per) % L.length, i0 = Math.floor(k), i1 = (i0 + 1) % L.length, f = Math.min(1, Math.max(0, ((k - i0) - .45) / .55));
       const first = L.find(x => x); const A = L[i0] || first, B = L[i1] || first; if (!A || !B) return;
       for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) { const j = r * cols + c; const v = A[j] + (B[j] - A[j]) * f;
         const w = .06 + .04 * Math.sin(t * 1.2 + c * .3 + r * .2); const sz = cw * .5 * Math.pow(v, 1.3) * (1 + w); if (sz < cw * .04) continue;
