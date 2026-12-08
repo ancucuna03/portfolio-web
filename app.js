@@ -19,7 +19,7 @@ const T = {
     aboutLead:'Jsem grafická designérka a studuji poslední ročník bakaláře v ateliéru Grafický design 1 na FUD UJEP. Věnuji se vizuální komunikaci pro tisk i digitál.',
     aboutBody:'K projektům si ráda píšu vlastní nástroje v kódu a jejich prostřednictvím se snažím posouvat své limity o kus dál. Předtím jsem rok a půl pracovala jako seniorní grafička v marketingové agentuře Image Nation a dva roky v tiskárně, kde jsem připravovala data a tiskla.',
     study:'Studium',studyV:'FUD UJEP, ateliér Grafický design 1. Dříve SUPŠ Žižkov, grafický design',focusV:'Vizuální identita, tisk a předtisková příprava, kniha a sazba, web, kreativní kód',toolsRow:'Software',pdf:'Portfolio ke stažení',pdfRow:'Stáhnout PDF',worksH:'Práce',foot:'Anna Miřátská, grafická designérka',dlFail:'Stažení se nepodařilo, PDF se otevře v nové záložce.',allBack:'← Všechny projekty',allBack2:'Všechny projekty',
-    contactP:'Baví mě vizuální identity, plakáty, knihy i weby, a nejvíc projekty, ke kterým se dá napsat vlastní nástroj. Pokud máte nápad na spolupráci, zakázku nebo stáž, napište mi.',
+    contactP:'Věnuji se vizuální identitě, plakátům, knihám a webu, často ve spojení s vlastním nástrojem napsaným v kódu. Pro spolupráci, zakázku nebo stáž mě můžete kontaktovat.',
     t1:'Křehkost vzpomínky',t2:'Krystal',t3:'Body',t4:'X10',t5:'Datová koroze'},
   en: {photos2:'photos',photos5:'photos',photo:'Photo',type:'Type',morePhotos:'More project photos',location:'Location',focus:'Focus',all:'All projects',fewer:'Fewer columns',more:'More columns',works:'Work',tools:'Tools',about:'About',contact:'Contact',
     lead:'Graphic designer. I make visual identities, posters, books and websites, and write my own tools to make them with.',
@@ -32,7 +32,7 @@ const T = {
     aboutLead:'I am a graphic designer in the final year of my bachelor studies in the Graphic Design 1 studio at FUD UJEP. I work on visual communication for print and digital.',
     aboutBody:'I like to write my own tools in code for my projects and use them to push my limits a little further. Before that I spent a year and a half as a senior designer at the marketing agency Image Nation and two years in a print shop, preparing files and printing.',
     study:'Studies',studyV:'FUD UJEP, Graphic Design 1 studio. Previously SUPŠ Žižkov, graphic design',focusV:'Visual identity, print and prepress, books and typesetting, web, creative code',toolsRow:'Software',pdf:'Download portfolio',pdfRow:'Download PDF',worksH:'Work',foot:'Anna Miřátská, graphic designer',dlFail:'Download failed, the PDF opens in a new tab.',allBack:'← All projects',allBack2:'All projects',
-    contactP:'I enjoy visual identities, posters, books and websites, most of all projects where I can write a tool of my own. If you have an idea for a collaboration, a commission or an internship, write to me.',
+    contactP:'I work on visual identity, posters, books and the web, often combined with a custom tool written in code. For collaboration, commissions or an internship, please get in touch.',
     t1:'Fragility of Memory',t2:'Crystal',t3:'Points',t4:'X10',t5:'Data corrosion'}
 };
 let L = 'cs';
