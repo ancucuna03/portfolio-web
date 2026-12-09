@@ -1,6 +1,7 @@
 import { initPaper } from './paper.js?v=3';
 import { initLiquid } from './liquid.js';
 import { initVoda } from './voda.js?v=2';
+import { initAlpine } from './alpine.js';
 import { initRoam } from './roam.js';
 import { initFx } from './fx.js';
 
@@ -10,7 +11,7 @@ const nbAll = x => x.replace(/(^|[\s(„])([^\W\d_]{1,2}) /gu, '$1$2\u00a0').rep
 const T = {
   cs: {photos2:'fotky',photos5:'fotek',photo:'Foto',type:'Typ',morePhotos:'Další fotky projektu',location:'Lokace',focus:'Zaměření',all:'Všechny projekty',fewer:'Méně sloupců',more:'Více sloupců',works:'Projekty',tools:'Nástroje',about:'O mně',contact:'Kontakt',
     lead:'Grafická designérka. Dělám vizuální identity, plakáty, knihy a weby a k tomu si píšu vlastní nástroje.',
-    hint:'Listy se dají chytit a rozhrnout. Když list podržíš, zmačkáš ho.',vodaHint:'Táhni myší po hladině',vodaHintT:'Táhni prstem po hladině',
+    hint:'Listy se dají chytit a rozhrnout. Když list podržíš, zmačkáš ho.',vodaHint:'Táhni myší po hladině',vodaHintT:'Táhni prstem po hladině',poCam:'živě z kamery',poVid:'zpět na video',poFail:'Kameru se nepodařilo zapnout.',daD:'Hustota',daT:'Tloušťka',daS:'Hladkost',daHint:'Zkus si to: jedna hora, pár táhel',
     toolsH:'Nástroje\nna hraní',toolsP:'Nástroje, které jsem navrhla pro své projekty.\nVyzkoušej si\u00a0je.',play:'Vyzkoušet',openTool:'Otevřít',
     open:'Otevřít na celou obrazovku',locationV:'Česká republika',
     write:'Napište mi',up:'Nahoru ↑',back:'Zpět',client:'Klient',role:'Role',roleV:'Art direction, grafika',close:'Zavřít',
@@ -23,7 +24,7 @@ const T = {
     t1:'Křehkost vzpomínky',t2:'Krystal',t3:'Body',t4:'X10',t5:'Datová koroze'},
   en: {photos2:'photos',photos5:'photos',photo:'Photo',type:'Type',morePhotos:'More project photos',location:'Location',focus:'Focus',all:'All projects',fewer:'Fewer columns',more:'More columns',works:'Projects',tools:'Tools',about:'About',contact:'Contact',
     lead:'Graphic designer. I make visual identities, posters, books and websites, and write my own tools to make them with.',
-    hint:'Grab the sheets and spread them out. Hold one to crumple it.',vodaHint:'Drag the mouse across the water',vodaHintT:'Drag your finger across the water',
+    hint:'Grab the sheets and spread them out. Hold one to crumple it.',vodaHint:'Drag the mouse across the water',vodaHintT:'Drag your finger across the water',poCam:'live from camera',poVid:'back to the video',poFail:'The camera could not be turned on.',daD:'Density',daT:'Weight',daS:'Smoothness',daHint:'Try it: one mountain, a few sliders',
     toolsH:'Tools\nto play with',toolsP:'Tools I wrote for my own projects. Try them\u00a0out.',play:'Try it',openTool:'Open',
     open:'Open full screen',locationV:'Czech Republic',
     write:'Write to me',up:'Back to top ↑',back:'Back',client:'Client',role:'Role',roleV:'Art direction, graphic design',close:'Close',
@@ -336,6 +337,30 @@ function renderDetail(p) {
     const post = f => { const j = f.replace(/\.mp4$/, '.jpg'); return SZ[j] ? ` poster="${img(j)}"` : ''; };
     return `<div class="dv-blk dv-row${dip ? ' dip' : ''}"><div class="dv-rowin">${fs.map(f => `<figure style="${fl(f)}">${/\.mp4$/.test(f) ? `<video data-src="${img(f)}"${post(f)} muted loop playsinline preload="none" style="aspect-ratio:${SZ[f][0]}/${SZ[f][1]}"></video>` : `<img src="${img(f)}"${sset(f, '(max-width:760px) 100vw, 64vw')} alt="" decoding="async" fetchpriority="${n++ > 1 ? 'low' : 'high'}" style="aspect-ratio:${SZ[f] ? SZ[f][0] + '/' + SZ[f][1] : 'auto'}">`}</figure>`).join('')}</div></div>`;
   }).join('');
+  // Pokoje: živý obraz převedený do vizuality přehlídky, před posledním blokem
+  let poBlk = null;
+  if (p.id === 'pokoje') {
+    poBlk = document.createElement('div'); poBlk.className = 'dv-blk dv-row po-live';
+    poBlk.innerHTML = `<div class="po-stage"><canvas></canvas>`
+      + `<video class="po-src" src="${img('po-zdroj.mp4')}" muted loop playsinline preload="none"></video>`
+      + `<button class="po-cam" type="button"><i aria-hidden="true"></i><span>${t('poCam')}</span></button>`
+      + `<p class="po-note" hidden></p></div>`;
+    const kids = $('#dImgs').children;
+    kids.length ? kids[kids.length - 1].before(poBlk) : $('#dImgs').append(poBlk);
+  }
+  // Direct Alpine: kousek nástroje přímo v projektu — jedna hora a jen to podstatné
+  let daBlk = null;
+  if (p.id === 'direct-alpine') {
+    const pal = [['#0e0e12', '#f2efe6'], ['#f2efe6', '#111111'], ['#0e0e12', '#ff3d17'], ['#f2efe6', '#ff3d17']];
+    daBlk = document.createElement('div'); daBlk.className = 'dv-blk dv-row da-live';
+    daBlk.innerHTML = `<div class="da-stage"><canvas></canvas><span class="da-hint">${t('daHint')}</span></div>`
+      + `<div class="da-bar">`
+      + [['daD', 'density', 55], ['daT', 'thick', 30], ['daS', 'smooth', 30]]
+        .map(([k, id, v]) => `<label class="da-sl"><span>${t(k)}</span><input type="range" min="0" max="100" value="${v}" data-k="${id}" aria-label="${t(k)}"></label>`).join('')
+      + `<div class="da-pal">${pal.map(([bg, ln], i) => `<button type="button" class="${i ? '' : 'on'}" data-bg="${bg}" data-line="${ln}" aria-label="${bg} / ${ln}"><i style="background:${bg}"></i><i style="background:${ln}"></i></button>`).join('')}</div>`
+      + `</div>`;
+    $('#dImgs').append(daBlk);
+  }
   // blok s animací k tématu a barevnost projektu, hned za první fotkou
   const first = $('#dImgs').querySelector('.dv-row');
   const strip = document.createElement('div'); strip.className = 'dv-blk dv-row dv-band';
@@ -380,6 +405,8 @@ function renderDetail(p) {
   }
   else if (bb) animStop = bbBlocks(strip.querySelector('canvas'));
   else if (anim) startAnim(strip.querySelector('canvas'), p);
+  else if (poBlk) { try { animStop = poLive(poBlk); } catch (e) { console.warn(e); } }
+  else if (daBlk) { try { animStop = initAlpine(daBlk, { src: img('da-hora.jpg') }); } catch (e) { console.warn(e); } }
   const nx = P[(P.indexOf(p) + 1) % P.length];
   $('#nextP').href = '#p-' + nx.id; $('#nextName').textContent = nx.t; $('#nextType').textContent = t(nx.type); $('#nextP').dataset.c = (nx.pal || ['#111214'])[0];
   const det = $('#detail');
@@ -392,6 +419,103 @@ function renderDetail(p) {
     else v.pause();
   }), { root: det, rootMargin: '600px 0px' });
   det.querySelectorAll('#dImgs video[data-src]').forEach(v => vio.observe(v));
+}
+/* ---------- Pokoje: kód z přehlídky, který převádí obraz do vizuality ----------
+   Stejný práh i barvy jako v původním p5 skeči, jen se nekreslí tisíce čtverečků,
+   ale rovnou se skládá obrázek v paměti a ten se zvětší — proto to neseká.      */
+function poLive(box) {
+  const cv = box.querySelector('canvas'), vid = box.querySelector('.po-src');
+  const btn = box.querySelector('.po-cam'), note = box.querySelector('.po-note'), lbl = btn.querySelector('span');
+  const ctx = cv.getContext('2d', { alpha: false });
+  const off = document.createElement('canvas'), octx = off.getContext('2d', { willReadFrequently: true });
+  const out = document.createElement('canvas'), uctx = out.getContext('2d');
+  const BG = [0x93, 0x61, 0xff], FG = [0xff, 0x56, 0x42], ED = [0xff, 0xff, 0x00], TH = 175;
+  let W = 0, H = 0, buf = null, mask = null, raf = 0, live = false, last = 0;
+  let cam = null, stream = null, src = vid, mirror = false, noteT = 0;
+  const phone = () => matchMedia('(max-width:760px)').matches;
+
+  function size() {
+    const r = cv.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    const dpr = Math.min(2, devicePixelRatio || 1);
+    cv.width = Math.max(1, Math.round(r.width * dpr));
+    cv.height = Math.max(1, Math.round(r.height * dpr));
+    const ww = Math.min(phone() ? 320 : 560, Math.round(r.width));
+    const wh = Math.max(1, Math.round(ww * r.height / r.width));
+    if (ww !== W || wh !== H) {
+      W = ww; H = wh;
+      off.width = W; off.height = H; out.width = W; out.height = H;
+      buf = uctx.createImageData(W, H); mask = new Uint8Array(W * H);
+    }
+    ctx.imageSmoothingEnabled = false;
+    ctx.fillStyle = 'rgb(147,97,255)'; ctx.fillRect(0, 0, cv.width, cv.height);
+  }
+
+  function paint() {
+    const s = src;
+    if (!s || s.readyState < 2 || !W) return;
+    const sw = s.videoWidth, sh = s.videoHeight;
+    if (!sw || !sh) return;
+    const k = Math.max(W / sw, H / sh), dw = sw * k, dh = sh * k;
+    octx.save();
+    if (mirror) { octx.translate(W, 0); octx.scale(-1, 1); }
+    octx.drawImage(s, (W - dw) / 2, (H - dh) / 2, dw, dh);
+    octx.restore();
+    const d = octx.getImageData(0, 0, W, H).data, n = W * H, m = mask, o = buf.data;
+    for (let i = 0, j = 0; i < n; i++, j += 4) m[i] = (d[j] * 0.4 + d[j + 1] * 0.4 + d[j + 2] * 0.2) > TH ? 1 : 0;
+    for (let y = 0, i = 0, j = 0; y < H; y++) for (let x = 0; x < W; x++, i++, j += 4) {
+      let c = BG;
+      if (m[i]) c = (x === 0 || y === 0 || x === W - 1 || y === H - 1 || !m[i - 1] || !m[i + 1] || !m[i - W] || !m[i + W]) ? ED : FG;
+      o[j] = c[0]; o[j + 1] = c[1]; o[j + 2] = c[2]; o[j + 3] = 255;
+    }
+    uctx.putImageData(buf, 0, 0);
+    ctx.drawImage(out, 0, 0, cv.width, cv.height);
+  }
+
+  function frame(t) {
+    if (!live) return;
+    if (t - last >= 32) { last = t; paint(); }
+    raf = requestAnimationFrame(frame);
+  }
+
+  async function toCam() {
+    clearTimeout(noteT); note.hidden = true;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 } }, audio: false });
+    } catch (e) {
+      note.textContent = t('poFail'); note.hidden = false;
+      noteT = setTimeout(() => { note.hidden = true; }, 4000);
+      return;
+    }
+    if (!cam) { cam = document.createElement('video'); cam.muted = true; cam.playsInline = true; cam.setAttribute('playsinline', ''); }
+    cam.srcObject = stream;
+    try { await cam.play(); } catch (e) {}
+    vid.pause();
+    src = cam; mirror = true; btn.classList.add('on'); lbl.textContent = t('poVid');
+  }
+  function toVid() {
+    if (stream) { stream.getTracks().forEach(tr => tr.stop()); stream = null; }
+    if (cam) cam.srcObject = null;
+    src = vid; mirror = false; btn.classList.remove('on'); lbl.textContent = t('poCam');
+    if (live) vid.play().catch(() => {});
+  }
+  btn.addEventListener('click', () => (src === vid ? toCam() : toVid()));
+
+  const ro = new ResizeObserver(() => size()); ro.observe(cv);
+  const io = new IntersectionObserver(en => {
+    const vis = en[0].isIntersecting;
+    if (vis && !live) { live = true; size(); if (src === vid) vid.play().catch(() => {}); raf = requestAnimationFrame(frame); }
+    else if (!vis && live) { live = false; cancelAnimationFrame(raf); vid.pause(); }
+  }, { rootMargin: '300px' });
+  io.observe(cv);
+  size();
+
+  return () => {
+    live = false; cancelAnimationFrame(raf); clearTimeout(noteT);
+    ro.disconnect(); io.disconnect();
+    if (stream) { stream.getTracks().forEach(tr => tr.stop()); stream = null; }
+    vid.pause();
+  };
 }
 /* ---------- Křehkost: nálepky ze sociálních sítí se lepí na plochu (samy i po kliknutí) ---------- */
 function krStickers(box) {
