@@ -1212,7 +1212,7 @@ a.dv-next i.nx-arr,a.dv-next:hover i.nx-arr{margin-left:10px!important}
 
 /* ---------- v50: každý blok je stejně široký; okraje zůstávají, přebytek místa jde do mezer ---------- */
 .dv-blk.dv-row{width:100%!important;max-width:none!important}
-.dv-rowin{width:100%;justify-content:space-between;align-items:flex-start}
+.dv-rowin{width:100%;justify-content:flex-start;align-items:flex-start}
 .late-vg .dv-rowin{justify-content:center}
 /* diptych: dva samostatné plakáty se stejným rámečkem i zaoblením jako ostatní fotky */
 .dv-row.dip .dv-rowin{gap:10px}

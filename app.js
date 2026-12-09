@@ -330,8 +330,9 @@ function renderDetail(p) {
   $('#dImgs').innerHTML = p.rows.map(r => {
     const fs = Array.isArray(r) ? r : r.f, dip = !Array.isArray(r) && r.d;
     const ar = f => SZ[f] ? SZ[f][0] / SZ[f][1] : 1.5;
-    // každý blok je stejně široký; fotky v řadě drží společnou výšku a přebytek místa se rozdělí do mezer mezi nimi
-    const fl = f => fs.length === 1 ? 'flex:1 1 100%' : `flex:0 1 calc(86vh * ${ar(f).toFixed(4)})`;
+    // každý blok je stejně široký; fotky v řadě drží společnou výšku a dělí se o šířku podle svého poměru stran
+    const sum = fs.reduce((s, f) => s + ar(f), 0);
+    const fl = f => fs.length === 1 ? 'flex:1 1 100%' : `flex:${(ar(f) / sum).toFixed(4)} 1 0`;
     const post = f => { const j = f.replace(/\.mp4$/, '.jpg'); return SZ[j] ? ` poster="${img(j)}"` : ''; };
     return `<div class="dv-blk dv-row${dip ? ' dip' : ''}"><div class="dv-rowin">${fs.map(f => `<figure style="${fl(f)}">${/\.mp4$/.test(f) ? `<video src="${img(f)}"${post(f)} muted loop autoplay playsinline preload="metadata" style="aspect-ratio:${SZ[f][0]}/${SZ[f][1]}"></video>` : `<img src="${img(f)}"${sset(f, '(max-width:760px) 100vw, 64vw')} alt="" decoding="async" fetchpriority="${n++ > 1 ? 'low' : 'high'}" style="aspect-ratio:${SZ[f] ? SZ[f][0] + '/' + SZ[f][1] : 'auto'}">`}</figure>`).join('')}</div></div>`;
   }).join('');
