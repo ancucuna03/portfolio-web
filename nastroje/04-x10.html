@@ -99,7 +99,7 @@ if(c){var s=document.createElement('style');s.textContent=c;document.head.append
     <div><div class="label" style="margin-bottom:8px">Řez písma</div>
       <div class="chips" id="weight"><button class="chip" data-v="300">Light</button><button class="chip on" data-v="400">Regular</button><button class="chip" data-v="800">Bold</button></div></div>
     <div><div class="label" style="margin-bottom:8px">Barva křížků</div>
-      <div class="chips" id="col"><button class="chip" data-v="photo">Z fotky</button><button class="chip on" data-v="#f98bee">Růžová</button><button class="chip" data-v="#ffffff">Bílá</button></div></div>
+      <div class="chips" id="col"><button class="chip" data-v="photo">Z fotky</button><button class="chip on" data-v="#e40613">Červená</button><button class="chip" data-v="#f98bee">Růžová</button><button class="chip" data-v="#ffffff">Bílá</button></div></div>
     <div><div class="label" style="margin-bottom:8px">Pozadí</div>
       <div class="chips" id="bgc"><button class="chip on" data-v="#000000">Černé</button><button class="chip" data-v="#111214">Grafit</button><button class="chip" data-v="#dededc">Světlé</button></div></div>
     <hr class="dotted">
@@ -136,7 +136,7 @@ function containTo(im,W,H,bg){const c=document.createElement('canvas');c.width=W
 </script>
 <script>
 const cv=$('cv'),ctx=cv.getContext('2d');const N=1080,NH=1350;cv.width=N;cv.height=NH;
-const S={density:44,scale:1.4,zoom:1,weight:400,col:'#f98bee',bg:'#000000',ox:.5,oy:.5};
+const S={density:44,scale:1.4,zoom:1,weight:400,col:'#e40613',bg:'#000000',ox:.5,oy:.5};
 let img=null,px=null,IW=0,IH=0;
 function setImg(im){const k=Math.min(1,1400/Math.max(im.width,im.height));IW=Math.round(im.width*k);IH=Math.round(im.height*k);
   const o=document.createElement('canvas');o.width=IW;o.height=IH;const c=o.getContext('2d');c.drawImage(im,0,0,IW,IH);px=c.getImageData(0,0,IW,IH).data;img=im;S.ox=.5;S.oy=.5;render();}

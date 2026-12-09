@@ -73,13 +73,13 @@ const P = [
   {id:'krehkost', t:'Křehkost', type:'Identity', pal:['#36a2f6', '#2a2a2a', '#f2f2f2'], strip:['#36a2f6','#ff6b3b','#111111','#f4f4f4'], size:'big', thumb:'krystal-hd-poster.jpg',
    meta:[['Typ','Návrh vizuální identity festivalu'],['Kontext','Umění ve městě 2026, FUD UJEP'],['Výsledek','Návrh se dostal do výběru']],
    tx:['Návrh vizuální identity pro sochařský festival Umění ve městě 2026 na téma Křehkost. Vznikl ve spolupráci se spolužačkou a dostal se do výběru, realizován ale nebyl.','Hlavním motivem je krystal jako symbol pevnosti i zranitelnosti. Pro festival jsme napsaly vlastní kreativní kód, který krystal generuje a odráží v jeho plochách fotografie.','Další inspirací byl obalový design křehkého zboží, jeho piktogramy, samolepky a výrazná typografie.'],
-   rows:[['kr-billboard.jpg'],['kr-3.jpg','kr-2.jpg'],['kr-tool.mp4'],['kr-web.mp4'],['kr-ig.mp4'],['kr-5.jpg','kr-6.jpg']]},
+   rows:[['kr-billboard.jpg'],['kr-3.jpg','kr-2.jpg'],['kr-tool.mp4'],['kr-web.mp4'],['kr-ig.mp4'],['kr-5.jpg','kr-6b.jpg']]},
   {id:'direct-alpine', t:'Direct Alpine', type:'Tool', pal:['#111111', '#ffffff', '#efefef'], strip:['#111111','#ffffff'], size:'big', tall:true, thumb:'direct-alpine-ilustrace.jpg',
    meta:[['Typ','Nástroj na tvorbu ilustrací'],['Klient','Direct Alpine'],['Grafika','Adam Uchytil'],['Role','Návrh a vývoj nástroje']],
    tx:['Spolupráce s Adamem Uchytilem na merchi pro outdoorovou značku Direct Alpine. Grafiku navrhl Adam, já jsem vytvořila nástroj na tvorbu ilustrací.','Nástroj převádí fotografie hor na liniové ilustrace. Horské hřebeny se v něm rozloží do stovek tenkých vrstevnic, se kterými se dá dál pracovat a exportovat je pro tisk na trička.'],
    rows:[['direct-alpine-ilustrace-siroka.jpg'],['m-da-tool.jpg']]},
 ];
-const SZ = {"late-voyager-kruh.jpg":[1160,1160],"m-gd1-landing.mp4":[1440,810],"m-gd1-archiv.mp4":[1440,810],"hk-dotek.png":[1920,1080],"krystal-hd.mp4":[924,924],"krystal-zaznam.mp4":[720,720],"bb-1.jpg":[990,1400],"beyond-borders_ig-feed_iphone-angled.jpg":[1600,1200],"direct-alpine-ilustrace-siroka.jpg":[1942,1086],"direct-alpine-ilustrace.jpg":[1600,1600],"gd1-web_landing_macbook-celni.jpg":[1600,1200],"hk-1.jpg":[1400,788],"hk-2.jpg":[1400,788],"hk-3.jpg":[1400,788],"hk-4.jpg":[1400,788],"hk-5.jpg":[1400,788],"hk-7.jpg":[1393,1080],"kr-2.jpg":[1318,879],"kr-3.jpg":[915,1371],"kr-5.jpg":[1151,832],"kr-6.jpg":[1253,835],"kr-billboard.jpg":[1600,848],"krystal-hd-poster.jpg":[1400,1400],"late_obloha_iphone.jpg":[1600,1200],"m-bb-feed.jpg":[577,1027],"m-bb-post.jpg":[901,1614],"m-bb-profil.jpg":[577,1027],"m-da-tool.jpg":[1600,1067],"m-gd1-archiv.jpg":[1517,1087],"m-gd1-detail.jpg":[1213,869],"m-gd1-landing.jpg":[1600,1067],"m-gd1-mobil-archiv.jpg":[717,1282],"m-gd1-mobil-o.jpg":[717,1282],"m-gd1-mobil.jpg":[577,1027],"m-kr-tool.jpg":[1600,1067],"kr-tool.mp4":[1600,1066],"kr-tool.jpg":[1600,1066],"kr-web.mp4":[1440,960],"kr-web.jpg":[1440,960],"kr-ig.mp4":[1440,900],"kr-ig.jpg":[1440,900],"m-late-o-aplikaci.jpg":[621,1019],"m-late-obloha.jpg":[621,1019],"m-late-voyager.jpg":[621,1019],"m-po-ig.jpg":[569,1062],"x10-generator.mp4":[1728,1080],"x10-generator.jpg":[1728,1080],"x10-web.mp4":[1390,870],"x10-web.jpg":[1390,870],"x10-ig.mp4":[1440,810],"x10-ig.jpg":[1440,810],"x10-fb.mp4":[1440,810],"x10-fb.jpg":[1440,810],"x10-tricka.mp4":[1440,960],"x10-tricka.jpg":[1440,960],"x10-kseltovka.mp4":[1440,960],"x10-kseltovka.jpg":[1440,960],"po-3.jpg":[1400,836],"po-deti.jpg":[1800,1577],"po-diplom.jpg":[1800,1200],"po-fasada.jpg":[1440,1800],"po-foto-6.jpg":[1440,1800],"po-mapa-2.jpg":[1200,1800],"po-mapa.jpg":[1200,1800],"po-program.jpg":[1800,1200],"pokoje-plakat-ctverec.jpg":[1600,1600],"pokoje-plakat.jpg":[1280,1600],"strach-1.jpg":[1800,1800],"strach-2.jpg":[1800,1800],"strach-3.jpg":[1800,1800],"strach-4.jpg":[1800,1800],"strach-5.jpg":[1800,1800],"strach-6.jpg":[1800,1800],"strach-7.jpg":[1800,1800],"x10-foto-1.jpg":[1346,733],"x10-foto-2.jpg":[1346,733],"x10-oblicej-cervena.jpg":[1400,1544],"x10-plakat-1.jpg":[513,733],"x10-plakat-2.jpg":[512,733],"x10-plakat-3.jpg":[1127,1600],"x10-plakat-4.jpg":[1127,1600],"x10-program.jpg":[519,733],"x10-vstupenka.jpg":[1400,788],"x10-vyloha.jpg":[518,733],"late-nebe.jpg":[2200,1238],"late-nebe-rgb.jpg":[2200,1238],"bb-2.jpg":[1050,1400],"x10-letacky-hod.mp4":[1440,810],"x10-letacek-otevreni.mp4":[1440,810],"x10-letacky-hod.jpg":[1440,810],"x10-letacek-otevreni.jpg":[1440,810]};
+const SZ = {"late-voyager-kruh.jpg":[1160,1160],"m-gd1-landing.mp4":[1440,810],"m-gd1-archiv.mp4":[1440,810],"hk-dotek.png":[1920,1080],"krystal-hd.mp4":[924,924],"krystal-zaznam.mp4":[720,720],"bb-1.jpg":[990,1400],"beyond-borders_ig-feed_iphone-angled.jpg":[1600,1200],"direct-alpine-ilustrace-siroka.jpg":[1942,1086],"direct-alpine-ilustrace.jpg":[1600,1600],"gd1-web_landing_macbook-celni.jpg":[1600,1200],"hk-1.jpg":[1400,788],"hk-2.jpg":[1400,788],"hk-3.jpg":[1400,788],"hk-4.jpg":[1400,788],"hk-5.jpg":[1400,788],"hk-7.jpg":[1393,1080],"kr-2.jpg":[1318,879],"kr-3.jpg":[915,1371],"kr-5.jpg":[1151,832],"kr-6.jpg":[1253,835],"kr-6b.jpg":[1253,835],"kr-billboard.jpg":[1600,848],"krystal-hd-poster.jpg":[1400,1400],"late_obloha_iphone.jpg":[1600,1200],"m-bb-feed.jpg":[577,1027],"m-bb-post.jpg":[901,1614],"m-bb-profil.jpg":[577,1027],"m-da-tool.jpg":[1600,1067],"m-gd1-archiv.jpg":[1517,1087],"m-gd1-detail.jpg":[1213,869],"m-gd1-landing.jpg":[1600,1067],"m-gd1-mobil-archiv.jpg":[717,1282],"m-gd1-mobil-o.jpg":[717,1282],"m-gd1-mobil.jpg":[577,1027],"m-kr-tool.jpg":[1600,1067],"kr-tool.mp4":[1600,1066],"kr-tool.jpg":[1600,1066],"kr-web.mp4":[1440,960],"kr-web.jpg":[1440,960],"kr-ig.mp4":[1440,900],"kr-ig.jpg":[1440,900],"m-late-o-aplikaci.jpg":[621,1019],"m-late-obloha.jpg":[621,1019],"m-late-voyager.jpg":[621,1019],"m-po-ig.jpg":[569,1062],"x10-generator.mp4":[1728,1080],"x10-generator.jpg":[1728,1080],"x10-web.mp4":[1390,870],"x10-web.jpg":[1390,870],"x10-ig.mp4":[1440,810],"x10-ig.jpg":[1440,810],"x10-fb.mp4":[1440,810],"x10-fb.jpg":[1440,810],"x10-tricka.mp4":[1440,960],"x10-tricka.jpg":[1440,960],"x10-kseltovka.mp4":[1440,960],"x10-kseltovka.jpg":[1440,960],"po-3.jpg":[1400,836],"po-deti.jpg":[1800,1577],"po-diplom.jpg":[1800,1200],"po-fasada.jpg":[1440,1800],"po-foto-6.jpg":[1440,1800],"po-mapa-2.jpg":[1200,1800],"po-mapa.jpg":[1200,1800],"po-program.jpg":[1800,1200],"pokoje-plakat-ctverec.jpg":[1600,1600],"pokoje-plakat.jpg":[1280,1600],"strach-1.jpg":[1800,1800],"strach-2.jpg":[1800,1800],"strach-3.jpg":[1800,1800],"strach-4.jpg":[1800,1800],"strach-5.jpg":[1800,1800],"strach-6.jpg":[1800,1800],"strach-7.jpg":[1800,1800],"x10-foto-1.jpg":[1346,733],"x10-foto-2.jpg":[1346,733],"x10-oblicej-cervena.jpg":[1400,1544],"x10-plakat-1.jpg":[513,733],"x10-plakat-2.jpg":[512,733],"x10-plakat-3.jpg":[1127,1600],"x10-plakat-4.jpg":[1127,1600],"x10-program.jpg":[519,733],"x10-vstupenka.jpg":[1400,788],"x10-vyloha.jpg":[518,733],"late-nebe.jpg":[2200,1238],"late-nebe-rgb.jpg":[2200,1238],"bb-2.jpg":[1050,1400],"x10-letacky-hod.mp4":[1440,810],"x10-letacek-otevreni.mp4":[1440,810],"x10-letacky-hod.jpg":[1440,810],"x10-letacek-otevreni.jpg":[1440,810]};
 const TOOLS = [
   {f:'01-fleky.html', n:'t1', k:'WebGL'},
   {f:'02-krystal.html', n:'t2', k:'Three.js'},
@@ -245,7 +245,7 @@ function skin(fr, pv, done) {
   try {
     const d = fr.contentDocument; if (!d || !d.head || d.getElementById('v2skin')) return end();
     if (pv) d.documentElement.classList.add('pv');
-    const l = d.createElement('link'); l.id = 'v2skin'; l.rel = 'stylesheet'; l.href = 'skin.css?v=2';
+    const l = d.createElement('link'); l.id = 'v2skin'; l.rel = 'stylesheet'; l.href = 'skin.css?v=3';
     l.onload = () => requestAnimationFrame(end); l.onerror = end; d.head.appendChild(l);
   } catch (e) { end(); }
 }
@@ -421,16 +421,19 @@ function renderDetail(p) {
   det.querySelectorAll('#dImgs video[data-src]').forEach(v => vio.observe(v));
 }
 /* ---------- Pokoje: kód z přehlídky, který převádí obraz do vizuality ----------
-   Stejný práh i barvy jako v původním p5 skeči, jen se nekreslí tisíce čtverečků,
+   Stejný práh i barvy jako v původním skeči, jen se nekreslí tisíce čtverečků,
    ale rovnou se skládá obrázek v paměti a ten se zvětší — proto to neseká.      */
 function poLive(box) {
   const cv = box.querySelector('canvas'), vid = box.querySelector('.po-src');
   const btn = box.querySelector('.po-cam'), note = box.querySelector('.po-note'), lbl = btn.querySelector('span');
   const ctx = cv.getContext('2d', { alpha: false });
+  const mid = document.createElement('canvas'), mctx = mid.getContext('2d');
   const off = document.createElement('canvas'), octx = off.getContext('2d', { willReadFrequently: true });
-  const out = document.createElement('canvas'), uctx = out.getContext('2d');
-  const BG = [0x93, 0x61, 0xff], FG = [0xff, 0x56, 0x42], ED = [0xff, 0xff, 0x00], TH = 175;
-  let W = 0, H = 0, buf = null, mask = null, raf = 0, live = false, last = 0;
+  const BG = '#9361ff', FG = '#ff5642', ED = '#ffff00', TH = 175;
+  // mřížka, ze které se počítá obrys; pole má kolem dokola jeden pás navíc, aby byly křivky uzavřené
+  let GW = 0, GH = 0, fw = 0, fh = 0, fld = null, tmp = null;
+  let ex = null, ey = null, n0 = null, n1 = null, vis = null, lw = 2.6;
+  let raf = 0, live = false, last = 0;
   let cam = null, stream = null, src = vid, mirror = false, noteT = 0;
   const phone = () => matchMedia('(max-width:760px)').matches;
 
@@ -440,36 +443,124 @@ function poLive(box) {
     const dpr = Math.min(2, devicePixelRatio || 1);
     cv.width = Math.max(1, Math.round(r.width * dpr));
     cv.height = Math.max(1, Math.round(r.height * dpr));
-    const ww = Math.min(phone() ? 320 : 560, Math.round(r.width));
-    const wh = Math.max(1, Math.round(ww * r.height / r.width));
-    if (ww !== W || wh !== H) {
-      W = ww; H = wh;
-      off.width = W; off.height = H; out.width = W; out.height = H;
-      buf = uctx.createImageData(W, H); mask = new Uint8Array(W * H);
+    lw = Math.max(1.4, 2.6 * dpr);
+    const gw = phone() ? 130 : 220;
+    const gh = Math.max(8, Math.round(gw * r.height / r.width));
+    if (gw !== GW || gh !== GH) {
+      GW = gw; GH = gh; fw = GW + 2; fh = GH + 2;
+      off.width = GW; off.height = GH;
+      mid.width = GW * 3; mid.height = GH * 3;
+      fld = new Float32Array(fw * fh); tmp = new Float32Array(fw * fh);
+      const E = fw * fh * 2;
+      ex = new Float32Array(E); ey = new Float32Array(E);
+      n0 = new Int32Array(E); n1 = new Int32Array(E); vis = new Uint8Array(E);
     }
-    ctx.imageSmoothingEnabled = false;
-    ctx.fillStyle = 'rgb(147,97,255)'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.fillStyle = BG; ctx.fillRect(0, 0, cv.width, cv.height);
+  }
+
+  // jas zdroje do mřížky; okolní pás se zrcadlí, takže obrys u kraje plochy drží
+  function field(s) {
+    const sw = s.videoWidth, sh = s.videoHeight;
+    const k = Math.max(mid.width / sw, mid.height / sh), dw = sw * k, dh = sh * k;
+    mctx.save();
+    if (mirror) { mctx.translate(mid.width, 0); mctx.scale(-1, 1); }
+    mctx.drawImage(s, (mid.width - dw) / 2, (mid.height - dh) / 2, dw, dh);
+    mctx.restore();
+    octx.drawImage(mid, 0, 0, GW, GH);
+    const d = octx.getImageData(0, 0, GW, GH).data, f = fld;
+    for (let y = 0; y < GH; y++) {
+      const o = (y + 1) * fw + 1, j0 = y * GW * 4;
+      for (let x = 0; x < GW; x++) { const j = j0 + x * 4; f[o + x] = d[j] * 0.4 + d[j + 1] * 0.4 + d[j + 2] * 0.2; }
+      f[o - 1] = f[o]; f[o + GW] = f[o + GW - 1];
+    }
+    for (let x = 0; x < fw; x++) { f[x] = f[fw + x]; f[(fh - 1) * fw + x] = f[(fh - 2) * fw + x]; }
+    blur(); blur();
+    // pás kolem dokola těsně pod prahem: každá křivka se uzavře kousek za okrajem plochy
+    const E0 = TH - 0.01, b0 = (fh - 1) * fw;
+    for (let x = 0; x < fw; x++) { f[x] = E0; f[b0 + x] = E0; }
+    for (let y = 0; y < fh; y++) { f[y * fw] = E0; f[y * fw + fw - 1] = E0; }
+  }
+
+  function blur() { // box 3×3, dvakrát — z toho vzniknou plynulé křivky místo schodů
+    const f = fld, g = tmp;
+    for (let y = 0; y < fh; y++) { const o = y * fw;
+      for (let x = 0; x < fw; x++) { const a = f[o + (x ? x - 1 : 0)], b = f[o + x], c = f[o + (x < fw - 1 ? x + 1 : fw - 1)]; g[o + x] = (a + b + c) / 3; } }
+    for (let y = 0; y < fh; y++) { const o = y * fw, u = (y ? y - 1 : 0) * fw, dn = (y < fh - 1 ? y + 1 : fh - 1) * fw;
+      for (let x = 0; x < fw; x++) f[o + x] = (g[u + x] + g[o + x] + g[dn + x]) / 3; }
+  }
+
+  // marching squares s interpolací: z mřížky vzniknou uzavřené cesty, ne čtverečky
+  function build(P) {
+    const f = fld, W = cv.width, H = cv.height;
+    const sx = W / GW, sy = H / GH, ox = -sx / 2, oy = -sy / 2;
+    const E = fw * fh * 2;
+    n0.fill(-1); n1.fill(-1); vis.fill(0);
+    const link = (a, b) => { if (n0[a] < 0) n0[a] = b; else if (n1[a] < 0) n1[a] = b;
+      if (n0[b] < 0) n0[b] = a; else if (n1[b] < 0) n1[b] = a; };
+    const itp = (a, b) => { const d = b - a; return Math.abs(d) < 1e-6 ? 0.5 : Math.min(1, Math.max(0, (TH - a) / d)); };
+    let any = false;
+    for (let y = 0; y < fh - 1; y++) {
+      const r0 = y * fw, r1 = r0 + fw;
+      for (let x = 0; x < fw - 1; x++) {
+        const tl = f[r0 + x], tr = f[r0 + x + 1], br = f[r1 + x + 1], bl = f[r1 + x];
+        let id = 0; if (tl > TH) id |= 8; if (tr > TH) id |= 4; if (br > TH) id |= 2; if (bl > TH) id |= 1;
+        if (id === 0 || id === 15) continue;
+        any = true;
+        const T = (r0 + x) * 2, R = (r0 + x + 1) * 2 + 1, B = (r1 + x) * 2, L = (r0 + x) * 2 + 1;
+        ex[T] = ox + (x + itp(tl, tr)) * sx; ey[T] = oy + y * sy;
+        ex[R] = ox + (x + 1) * sx; ey[R] = oy + (y + itp(tr, br)) * sy;
+        ex[B] = ox + (x + itp(bl, br)) * sx; ey[B] = oy + (y + 1) * sy;
+        ex[L] = ox + x * sx; ey[L] = oy + (y + itp(tl, bl)) * sy;
+        switch (id) {
+          case 1: case 14: link(L, B); break;
+          case 2: case 13: link(B, R); break;
+          case 3: case 12: link(L, R); break;
+          case 4: case 11: link(T, R); break;
+          case 6: case 9: link(T, B); break;
+          case 7: case 8: link(L, T); break;
+          case 5: link(L, T); link(B, R); break;
+          case 10: link(L, B); link(T, R); break;
+        }
+      }
+    }
+    if (!any) return false;
+    const px = [], py = [];
+    for (let e = 0; e < E; e++) {
+      if (n0[e] < 0 || vis[e]) continue;
+      px.length = 0; py.length = 0;
+      let cur = e, prev = -1;
+      while (cur >= 0 && !vis[cur]) {
+        vis[cur] = 1; px.push(ex[cur]); py.push(ey[cur]);
+        const a = n0[cur], b = n1[cur];
+        let nx = -1;
+        if (a >= 0 && a !== prev && !vis[a]) nx = a; else if (b >= 0 && b !== prev && !vis[b]) nx = b;
+        prev = cur; cur = nx;
+      }
+      const n = px.length;
+      if (n < 3) continue;
+      // body se protáhnou kvadratickou křivkou přes středy úseků — hrana je pak plynulá
+      P.moveTo((px[n - 1] + px[0]) / 2, (py[n - 1] + py[0]) / 2);
+      for (let i = 0; i < n; i++) { const j = i + 1 === n ? 0 : i + 1;
+        P.quadraticCurveTo(px[i], py[i], (px[i] + px[j]) / 2, (py[i] + py[j]) / 2); }
+      P.closePath();
+    }
+    return true;
   }
 
   function paint() {
     const s = src;
-    if (!s || s.readyState < 2 || !W) return;
-    const sw = s.videoWidth, sh = s.videoHeight;
-    if (!sw || !sh) return;
-    const k = Math.max(W / sw, H / sh), dw = sw * k, dh = sh * k;
-    octx.save();
-    if (mirror) { octx.translate(W, 0); octx.scale(-1, 1); }
-    octx.drawImage(s, (W - dw) / 2, (H - dh) / 2, dw, dh);
-    octx.restore();
-    const d = octx.getImageData(0, 0, W, H).data, n = W * H, m = mask, o = buf.data;
-    for (let i = 0, j = 0; i < n; i++, j += 4) m[i] = (d[j] * 0.4 + d[j + 1] * 0.4 + d[j + 2] * 0.2) > TH ? 1 : 0;
-    for (let y = 0, i = 0, j = 0; y < H; y++) for (let x = 0; x < W; x++, i++, j += 4) {
-      let c = BG;
-      if (m[i]) c = (x === 0 || y === 0 || x === W - 1 || y === H - 1 || !m[i - 1] || !m[i + 1] || !m[i - W] || !m[i + W]) ? ED : FG;
-      o[j] = c[0]; o[j + 1] = c[1]; o[j + 2] = c[2]; o[j + 3] = 255;
+    if (!s || s.readyState < 2 || !GW) return;
+    if (!s.videoWidth || !s.videoHeight) return;
+    field(s);
+    ctx.fillStyle = BG; ctx.fillRect(0, 0, cv.width, cv.height);
+    const P = new Path2D();
+    if (!build(P)) { // celý obraz je nad prahem nebo pod ním — jedna plná barva
+      if (fld[((fh >> 1) * fw) + (fw >> 1)] > TH) { ctx.fillStyle = FG; ctx.fillRect(0, 0, cv.width, cv.height); }
+      return;
     }
-    uctx.putImageData(buf, 0, 0);
-    ctx.drawImage(out, 0, 0, cv.width, cv.height);
+    ctx.fillStyle = FG; ctx.fill(P, 'evenodd');
+    ctx.strokeStyle = ED; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    ctx.stroke(P);
   }
 
   function frame(t) {
@@ -503,9 +594,9 @@ function poLive(box) {
 
   const ro = new ResizeObserver(() => size()); ro.observe(cv);
   const io = new IntersectionObserver(en => {
-    const vis = en[0].isIntersecting;
-    if (vis && !live) { live = true; size(); if (src === vid) vid.play().catch(() => {}); raf = requestAnimationFrame(frame); }
-    else if (!vis && live) { live = false; cancelAnimationFrame(raf); vid.pause(); }
+    const vz = en[0].isIntersecting;
+    if (vz && !live) { live = true; size(); if (src === vid) vid.play().catch(() => {}); raf = requestAnimationFrame(frame); }
+    else if (!vz && live) { live = false; cancelAnimationFrame(raf); vid.pause(); }
   }, { rootMargin: '300px' });
   io.observe(cv);
   size();

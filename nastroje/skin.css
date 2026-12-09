@@ -26,3 +26,6 @@ html.pv .stage{background:#dcdcdc!important}
 /* v47: v náhledu je plocha nástroje vždy na střed, ať je okno jakkoli široké */
 html.pv .stage{display:grid!important;place-items:center!important;padding:0!important}
 html.pv .stage canvas{max-width:100%!important;max-height:100%!important;width:auto!important;height:auto!important;border-radius:0!important}
+/* v54: náhled vyplní celé okno — plocha nástroje se roztáhne přes formát, žádné šedé okraje */
+html.pv .stage{display:block!important;padding:0!important;background:#111214!important;overflow:hidden!important}
+html.pv .stage canvas{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;border-radius:0!important}
