@@ -1209,3 +1209,19 @@ a.dv-next i.nx-arr,a.dv-next:hover i.nx-arr{margin-left:10px!important}
   .top.open .about .about-in>:nth-child(3){transition-delay:.3s}
   .about-in{padding-bottom:64px}
 }
+
+/* ---------- v50: každý blok je stejně široký; okraje zůstávají, přebytek místa jde do mezer ---------- */
+.dv-blk.dv-row{width:100%!important;max-width:none!important}
+.dv-rowin{width:100%;justify-content:space-between;align-items:flex-start}
+.late-vg .dv-rowin{justify-content:center}
+/* diptych: dva samostatné plakáty se stejným rámečkem i zaoblením jako ostatní fotky */
+.dv-row.dip .dv-rowin{gap:10px}
+.dv-row.dip figure,.dv-row.dip figure:first-child,.dv-row.dip figure:last-child{border-radius:12px!important}
+@media (max-width:760px){
+  .dv-rowin{justify-content:flex-start}
+  .dv-row.dip .dv-rowin{gap:8px}
+  .dv-blk.dv-row .dv-rowin figure{flex:none!important;width:100%!important}
+  .dv-row.dip .dv-rowin figure{flex:1 1 0!important;width:auto!important}
+  .late-vg .late-sq2 figure.vg-kruh{flex:0 0 55%!important;width:100%!important}
+  .late-phones .late-phin figure.late-ph{flex:none!important;width:31%!important}
+}
