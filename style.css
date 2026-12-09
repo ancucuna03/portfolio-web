@@ -1160,7 +1160,7 @@ a.dv-next i.nx-arr,a.dv-next:hover i.nx-arr{margin-left:10px!important}
   color:#8a8a8a;margin-top:1.4cqw}
 .late-vgtext b{display:block;font-weight:400;font-size:8.2cqw;line-height:1;letter-spacing:-.01em;
   font-variant-numeric:tabular-nums;color:#30d158;margin-top:3.2cqw}
-.late-vgtext em{display:block;font-style:normal;font-size:1.5cqw;letter-spacing:.06em;color:#8a8a8a;
+.late-vgtext em{display:block;font-style:normal;font-size:1.5cqw;letter-spacing:.06em;color:#30d158;
   text-transform:uppercase;font-variant-numeric:tabular-nums;margin-top:2.4cqw}
 .late-vgtext p{margin:auto 0 0;padding-top:3cqw;font-size:1.85cqw;line-height:1.65;color:#eaeaea;max-width:52cqw}
 @media (max-width:760px){
