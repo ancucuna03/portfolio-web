@@ -1225,3 +1225,11 @@ a.dv-next i.nx-arr,a.dv-next:hover i.nx-arr{margin-left:10px!important}
   .late-vg .late-sq2 figure.vg-kruh{flex:0 0 55%!important;width:100%!important}
   .late-phones .late-phin figure.late-ph{flex:none!important;width:31%!important}
 }
+
+/* v51 — hladina Helen Keller: tah prstem na telefonu a popisek v rohu, který pomalu pulzuje */
+.hk-voda canvas{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hk-hint{position:absolute;top:12px;left:14px;z-index:2;font:11px/1 "PP Fraktion Mono",ui-monospace,monospace;
+  letter-spacing:.04em;color:rgba(255,255,255,.72);pointer-events:none;animation:hkPulse 3.8s ease-in-out infinite}
+@keyframes hkPulse{0%,100%{opacity:.3}50%{opacity:.95}}
+@media (max-width:760px){.hk-hint{top:10px;left:11px;font-size:10px}}
+@media (prefers-reduced-motion:reduce){.hk-hint{animation:none;opacity:.6}}

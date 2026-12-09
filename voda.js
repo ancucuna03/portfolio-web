@@ -81,24 +81,37 @@ export function initVoda(canvas, opts = {}) {
     if (spray.length > MAX_SPRAY) spray.splice(0, spray.length - MAX_SPRAY);
   }
 
-  // mouse: hovering is enough; finger / pen: while touching
+  // Myš: stačí přejet. Prst: vlastní touch události, protože Safari na telefonu
+  // umí gesto nad plátnem poslat scrollu a pointer události pak zruší.
   canvas.addEventListener("pointerdown", (e) => {
-    if (e.pointerType !== "mouse") { try { canvas.setPointerCapture(e.pointerId); } catch (_) {} }
+    if (e.pointerType !== "mouse") return;
     const r = canvas.getBoundingClientRect(); down(e.clientX - r.left, e.clientY - r.top);
   });
   canvas.addEventListener("pointermove", (e) => {
-    if (e.pointerType === "mouse" || ptr.down) {
-      const list = e.getCoalescedEvents ? e.getCoalescedEvents() : null;
-      const last = list && list.length ? list[list.length - 1] : e;
-      const r = canvas.getBoundingClientRect();
-      move(last.clientX - r.left, last.clientY - r.top);
-    }
+    if (e.pointerType !== "mouse") return;
+    const list = e.getCoalescedEvents ? e.getCoalescedEvents() : null;
+    const last = list && list.length ? list[list.length - 1] : e;
+    const r = canvas.getBoundingClientRect();
+    move(last.clientX - r.left, last.clientY - r.top);
   });
-  const end = (e) => { if (e.pointerType === "mouse") { ptr.down = false; } else up(); };
-  canvas.addEventListener("pointerup", end);
-  canvas.addEventListener("pointercancel", up);
+  canvas.addEventListener("pointerup", (e) => { if (e.pointerType === "mouse") ptr.down = false; });
   canvas.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") up(); });
   canvas.addEventListener("contextmenu", (e) => e.preventDefault());
+
+  const tpos = (e) => {
+    const t = e.changedTouches[0], r = canvas.getBoundingClientRect();
+    return [t.clientX - r.left, t.clientY - r.top];
+  };
+  canvas.addEventListener("touchstart", (e) => { e.preventDefault(); const [x, y] = tpos(e); down(x, y); }, { passive: false });
+  canvas.addEventListener("touchmove", (e) => {
+    e.preventDefault();
+    const t = e.touches[0]; if (!t) return;
+    const r = canvas.getBoundingClientRect();
+    move(t.clientX - r.left, t.clientY - r.top);
+  }, { passive: false });
+  const tend = (e) => { e.preventDefault(); up(); };
+  canvas.addEventListener("touchend", tend, { passive: false });
+  canvas.addEventListener("touchcancel", tend, { passive: false });
 
   // ---------- drawing -----------------------------------------------------
   const SIN_N = 8192, SIN = new Float64Array(SIN_N + 1);
