@@ -1,4 +1,4 @@
-import { initPaper } from './paper.js?v=4';
+import { initPaper } from './paper.js?v=5';
 import { initLiquid } from './liquid.js';
 import { initVoda } from './voda.js?v=2';
 import { initAlpine } from './alpine.js?v=2';

@@ -7,8 +7,8 @@ export function initPaper(host, sheets, opts = {}) {
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let renderer;
   try {
-    // na retině se vyhlazování nepozná a stojí hodně výkonu, proto jen na běžných displejích
-    renderer = new THREE.WebGLRenderer({ antialias: (devicePixelRatio || 1) < 1.75, alpha: true, preserveDrawingBuffer: false });
+    // vyhlazení hran musí být vždycky: bez něj mají plakáty zubaté okraje
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: false });
   } catch (e) { return null; }
   // na telefonu se kreslí ve vyšším rozlišení, aby plakáty nebyly rozmazané
   renderer.setPixelRatio(Math.min(innerWidth < 760 ? 2.5 : 2, devicePixelRatio || 1));
@@ -423,9 +423,9 @@ export function initPaper(host, sheets, opts = {}) {
     raf = requestAnimationFrame(frame);
     const dt = now - last; last = now;
     if (!eased && dt > 0 && dt < 500) {
-      if (dt > 22) slow++; else fast++;
-      if (slow > 30 && slow > fast * 0.5) { eased = true; renderer.setPixelRatio(Math.max(1, Math.min(1.5, PR))); resize(); }
-      else if (fast > 240) { slow = 0; fast = 0; }
+      if (dt > 34) slow++; else fast++;
+      if (slow > 90 && slow > fast * 0.6) { eased = true; renderer.setPixelRatio(Math.max(1.25, Math.min(1.6, PR))); resize(); }
+      else if (fast > 600) { slow = 0; fast = 0; }
     }
     step((now - t0) / 1000, now);
     upload(); render();
