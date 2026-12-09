@@ -7,7 +7,8 @@ export function initPaper(host, sheets, opts = {}) {
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let renderer;
   try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+    // na retině se vyhlazování nepozná a stojí hodně výkonu, proto jen na běžných displejích
+    renderer = new THREE.WebGLRenderer({ antialias: (devicePixelRatio || 1) < 1.75, alpha: true, preserveDrawingBuffer: false });
   } catch (e) { return null; }
   // na telefonu se kreslí ve vyšším rozlišení, aby plakáty nebyly rozmazané
   renderer.setPixelRatio(Math.min(innerWidth < 760 ? 2.5 : 2, devicePixelRatio || 1));
@@ -392,9 +393,11 @@ export function initPaper(host, sheets, opts = {}) {
   // vrstvy: nejdřív hladina se stíny všech listů, pak každý list zvlášť s vlastní hloubkou,
   // takže list leží vždy celý nad tím pod ním a nikdy jím neprojde
   const order = S.map(s => s.k);
+  let sfc = 0;
   function render() {
     renderer.clear();
-    renderer.shadowMap.needsUpdate = true;
+    // stín je měkký a rozmazaný, stačí ho přepočítat obden
+    renderer.shadowMap.needsUpdate = (sfc++ & 1) === 0;
     for (const s of S) { s.front.material.colorWrite = s.back.material.colorWrite = false; s.front.material.depthWrite = s.back.material.depthWrite = false; }
     renderer.render(scene, camera);
     for (const s of S) { s.front.material.colorWrite = s.back.material.colorWrite = true; s.front.material.depthWrite = s.back.material.depthWrite = true; }
@@ -408,17 +411,26 @@ export function initPaper(host, sheets, opts = {}) {
     floor.visible = true;
   }
   function upload() {
-    for (const s of S) { smooth(s); refine(s); s.pos.array.set(s.fine); s.pos.needsUpdate = true; s.geo.computeVertexNormals(); s.geo.computeBoundingSphere(); }
+    for (const s of S) { smooth(s); refine(s); s.pos.array.set(s.fine); s.pos.needsUpdate = true; s.geo.computeVertexNormals(); }
   }
 
   // ---------- smyčka ----------
-  let raf = 0, vis = true, t0 = performance.now(), last = t0;
+  let raf = 0, vis = true, held = false, t0 = performance.now(), last = t0;
+  // když stroj nestíhá, ubereme jednou na rozlišení plátna; na rychlém počítači se nic nemění
+  let slow = 0, fast = 0, eased = false;
+  const PR = Math.min(innerWidth < 760 ? 2.5 : 2, devicePixelRatio || 1);
   function frame(now) {
     raf = requestAnimationFrame(frame);
     const dt = now - last; last = now;
+    if (!eased && dt > 0 && dt < 500) {
+      if (dt > 22) slow++; else fast++;
+      if (slow > 30 && slow > fast * 0.5) { eased = true; renderer.setPixelRatio(Math.max(1, Math.min(1.5, PR))); resize(); }
+      else if (fast > 240) { slow = 0; fast = 0; }
+    }
     step((now - t0) / 1000, now);
     upload(); render();
   }
+  const run = () => { cancelAnimationFrame(raf); if (!vis || held) return; last = performance.now(); raf = requestAnimationFrame(frame); };
   function resize() {
     const b = host.getBoundingClientRect();
     vw = b.width; vh = b.height;
@@ -432,12 +444,12 @@ export function initPaper(host, sheets, opts = {}) {
   }
   new ResizeObserver(resize).observe(host);
   resize();
-  new IntersectionObserver(en => {
-    vis = en[0].isIntersecting; cancelAnimationFrame(raf);
-    if (vis) { last = performance.now(); raf = requestAnimationFrame(frame); }
-  }).observe(host);
+  new IntersectionObserver(en => { vis = en[0].isIntersecting; run(); }).observe(host);
 
   return {
+    // při otevřeném projektu se úvod zastaví: jinak by se pod rozostřeným pozadím překresloval pořád dokola
+    pause() { held = true; cancelAnimationFrame(raf); },
+    resume() { held = false; run(); },
     // rozhodit listy (např. tlačítkem)
     scatter() {
       const now = performance.now();

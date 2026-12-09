@@ -803,7 +803,7 @@ a.dv-next:hover span.nx-img,a.dv-next:hover span.nx-t,.dv-next:hover span{transf
 .deck .d3{background:linear-gradient(in oklab 102deg,var(--c1) 0%,color-mix(in oklab,var(--c1) 60%,var(--c3)) 28%,color-mix(in oklab,var(--c3) 70%,var(--c1)) 55%,color-mix(in oklab,var(--c2) 60%,var(--c3)) 80%,var(--c2) 100%)!important}
 /* za detailem: mřížka se rozostří, stránka se nehýbe */
 body.det-open{overflow:hidden}
-#home{transition:filter .9s var(--out),transform .9s var(--out)}
+#home{transition:transform .9s var(--out)}
 body.det-open #home{filter:blur(26px) brightness(.96);transform:scale(1.015);pointer-events:none}
 /* detail: vrstva přes celou obrazovku, uvnitř se roluje sloupec bloků */
 .detail{position:fixed!important;inset:0;z-index:45;overflow-y:auto;overflow-x:hidden;padding:0!important;min-height:0!important;
@@ -1271,3 +1271,8 @@ a.dv-next i.nx-arr,a.dv-next:hover i.nx-arr{margin-left:10px!important}
   .da-sl{flex:1 1 100%}
   .da-pal{width:100%;justify-content:flex-start}
 }
+
+/* ==========================================================================
+   v70: plynulost — nadpis Projekty má pod sebou stejnou mezeru jako od kraje
+   ========================================================================== */
+.works-head{margin-bottom:calc(var(--pad) + clamp(44px,6vw,104px) * .2)!important}

@@ -1,7 +1,7 @@
-import { initPaper } from './paper.js?v=3';
+import { initPaper } from './paper.js?v=4';
 import { initLiquid } from './liquid.js';
 import { initVoda } from './voda.js?v=2';
-import { initAlpine } from './alpine.js';
+import { initAlpine } from './alpine.js?v=2';
 import { initRoam } from './roam.js';
 import { initFx } from './fx.js';
 
@@ -11,7 +11,7 @@ const nbAll = x => x.replace(/(^|[\s(„])([^\W\d_]{1,2}) /gu, '$1$2\u00a0').rep
 const T = {
   cs: {photos2:'fotky',photos5:'fotek',photo:'Foto',type:'Typ',morePhotos:'Další fotky projektu',location:'Lokace',focus:'Zaměření',all:'Všechny projekty',fewer:'Méně sloupců',more:'Více sloupců',works:'Projekty',tools:'Nástroje',about:'O mně',contact:'Kontakt',
     lead:'Grafická designérka. Dělám vizuální identity, plakáty, knihy a weby a k tomu si píšu vlastní nástroje.',
-    hint:'Listy se dají chytit a rozhrnout. Když list podržíš, zmačkáš ho.',vodaHint:'Táhni myší po hladině',vodaHintT:'Táhni prstem po hladině',poCam:'živě z kamery',poVid:'zpět na video',poFail:'Kameru se nepodařilo zapnout.',daD:'Hustota',daT:'Tloušťka',daS:'Hladkost',daHint:'Zkus si to: jedna hora, pár táhel',
+    hint:'Listy se dají chytit a rozhrnout. Když list podržíš, zmačkáš ho.',vodaHint:'Táhni myší po hladině',vodaHintT:'Táhni prstem po hladině',poCam:'živě z kamery',poVid:'zpět na video',poFail:'Kameru se nepodařilo zapnout.',daD:'Hustota',daT:'Tloušťka',daS:'Zdvih terénu',daHint:'Zkus si to: jedna hora, pár táhel',
     toolsH:'Nástroje\nna hraní',toolsP:'Nástroje, které jsem navrhla pro své projekty.\nVyzkoušej si\u00a0je.',play:'Vyzkoušet',openTool:'Otevřít',
     open:'Otevřít na celou obrazovku',locationV:'Česká republika',
     write:'Napište mi',up:'Nahoru ↑',back:'Zpět',client:'Klient',role:'Role',roleV:'Art direction, grafika',close:'Zavřít',
@@ -24,7 +24,7 @@ const T = {
     t1:'Křehkost vzpomínky',t2:'Krystal',t3:'Body',t4:'X10',t5:'Datová koroze'},
   en: {photos2:'photos',photos5:'photos',photo:'Photo',type:'Type',morePhotos:'More project photos',location:'Location',focus:'Focus',all:'All projects',fewer:'Fewer columns',more:'More columns',works:'Projects',tools:'Tools',about:'About',contact:'Contact',
     lead:'Graphic designer. I make visual identities, posters, books and websites, and write my own tools to make them with.',
-    hint:'Grab the sheets and spread them out. Hold one to crumple it.',vodaHint:'Drag the mouse across the water',vodaHintT:'Drag your finger across the water',poCam:'live from camera',poVid:'back to the video',poFail:'The camera could not be turned on.',daD:'Density',daT:'Weight',daS:'Smoothness',daHint:'Try it: one mountain, a few sliders',
+    hint:'Grab the sheets and spread them out. Hold one to crumple it.',vodaHint:'Drag the mouse across the water',vodaHintT:'Drag your finger across the water',poCam:'live from camera',poVid:'back to the video',poFail:'The camera could not be turned on.',daD:'Density',daT:'Weight',daS:'Relief',daHint:'Try it: one mountain, a few sliders',
     toolsH:'Tools\nto play with',toolsP:'Tools I wrote for my own projects. Try them\u00a0out.',play:'Try it',openTool:'Open',
     open:'Open full screen',locationV:'Czech Republic',
     write:'Write to me',up:'Back to top ↑',back:'Back',client:'Client',role:'Role',roleV:'Art direction, graphic design',close:'Close',
@@ -61,7 +61,7 @@ const P = [
   {id:'x10', t:'Divadlo X10', type:'Identity', pal:['#e8000f', '#111111', '#f2f2f2'], cov:{bg:'#e8000f',fg:'#111111'}, size:'big', thumb:'x10-oblicej-cervena.jpg',
    meta:[['Typ','Soutěžní návrh vizuální identity'],['Kontext','Divadlo X10, 3. místo'],['Role','Jedna z hlavních designérek týmu']],
    tx:['Soutěžní návrh vizuální identity pro Divadlo X10, na kterém jsme pracovali v týmu. Získal 3. místo a vyšel o něm článek.','Identita stojí na výrazné červené a na znaku X. Na plakátech se objevuje jako světelný kříž přes tváře, v generativní části se z drobných písmen X skládají celé portréty. Plakáty jsou navržené jako diptychy.','Návrh zahrnuje plakáty, program, vstupenky, výlohu, web i Facebook.'],
-   rows:[{d:1,f:['x10-plakat-1.jpg','x10-plakat-2.jpg']},{d:1,f:['x10-plakat-3.jpg','x10-plakat-4.jpg']},['x10-foto-1.jpg'],['x10-program.jpg','x10-vyloha.jpg'],['x10-letacky-hod.mp4','x10-letacek-otevreni.mp4'],['x10-vstupenka.jpg'],['x10-generator.mp4'],['x10-web.mp4'],['x10-ig.mp4'],['x10-fb.mp4'],['x10-tricka.mp4','x10-kseltovka.mp4']]},
+   rows:[{d:1,f:['x10-plakat-1.jpg','x10-plakat-2.jpg']},{d:1,f:['x10-plakat-3.jpg','x10-plakat-4.jpg']},['x10-foto-1.jpg'],['x10-program.jpg','x10-vyloha.jpg'],['x10-letacky-hod.mp4','x10-letacek-otevreni.mp4'],['x10-vstupenka.jpg'],['x10-web.mp4'],['x10-ig.mp4'],['x10-fb.mp4'],['x10-tricka.mp4','x10-kseltovka.mp4']]},
   {id:'beyond-borders', t:'Beyond Borders', type:'Identity', pal:['#f0b7e6', '#a9d7f5', '#c9c9c9'], strip:['#f0b7e6','#a9d7f5','#f3f1ea','#c9c9c9','#111214'], thumb:'beyond-borders_ig-feed_iphone-angled.jpg',
    meta:[['Typ','Identita konference a sociální sítě'],['Kontext','Dům kultury Ostrov, 5.–6. 11. 2026'],['Role','Vizuál, plakát a sociální sítě']],
    tx:['Vizuální identita pro Beyond Borders, česko-saské setkání kulturních a kreativních center v Domě kultury Ostrov.','Konference je dvojjazyčná, a tak s tím pracuje i systém: čeština a němčina stojí vedle sebe v jasně oddělených blocích a barvách. Kromě plakátu vznikla sada příspěvků na sociální sítě s jednoduchým pravidlem: jeden blok, jedna barva, velký text nahoře a malý dole.','Každý příspěvek má svou funkci. Odpočítává dny, připomíná datum a místo, zve na program a po akci děkuje.'],
@@ -269,6 +269,22 @@ $('#toolList').addEventListener('click', e => {
 $('#twBody').addEventListener('click', () => openOver(tool));
 $('#twBody').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openOver(tool); } });
 new IntersectionObserver((en, o) => { if (en[0].isIntersecting) { tool = -1; setTool(0); o.disconnect(); } }, { rootMargin: '300px' }).observe(frame);
+// náhled nástroje je živé plátno; když je daleko od obrazovky, uspí se, ať nekreslí do prázdna
+let sleepT = 0, asleep = false;
+function toolSleep() {
+  clearTimeout(sleepT);
+  if (asleep || !frame.getAttribute('src') || frame.getAttribute('src') === 'about:blank') return;
+  asleep = true; frame.classList.add('ld'); frame.src = 'about:blank';
+}
+function toolWake() {
+  clearTimeout(sleepT);
+  if (!asleep || cur) return;
+  asleep = false; const i = tool; tool = -1; setTool(i < 0 ? 0 : i);
+}
+new IntersectionObserver(en => {
+  if (en[0].isIntersecting) toolWake();
+  else { clearTimeout(sleepT); sleepT = setTimeout(toolSleep, 2000); }
+}, { rootMargin: '900px' }).observe(frame);
 $('#toolOverFrame').addEventListener('load', () => { const f = $('#toolOverFrame'); skin(f, false, () => f.classList.remove('ld')); });
 const over = $('#toolOver');
 function openOver(i) {
@@ -281,7 +297,7 @@ $('#toolOverClose').addEventListener('click', closeOver);
 addEventListener('keydown', e => { if (e.key === 'Escape' && !over.hidden) closeOver(); });
 
 /* ---------- detail projektu ---------- */
-let cur = null, homeY = 0, fly = null;
+let cur = null, homeY = 0, fly = null, detLate = 0, detIo = null, detVio = null;
 // další projekt: náhled dole se roztáhne přes celou obrazovku a plynule se z něj stane další projekt
 $('#nextP').addEventListener('click', e => {
   // další projekt: jen prolnutí (bez zvětšujícího se obdélníku)
@@ -313,8 +329,8 @@ const voyText = () => { const s = Math.floor(voyLt(Date.now()).lt);
   return Math.floor(s / 86400) + 'd ' + Math.floor(s % 86400 / 3600) + 'h ' + Math.floor(s % 3600 / 60) + 'm ' + (s % 60) + 's'; };
 const voyKm = () => Math.round(voyLt(Date.now()).km).toLocaleString('cs-CZ').replace(/\u00a0/g, ' ') + ' KM · VZDALUJE SE 16,6 KM/S';
 
-function renderDetail(p) {
-  warm(p, 99);
+function renderDetail(p, delay = 60) {
+  warm(p, 3);
   const c0 = (p.pal || ['#111214'])[0];
   $('#dPill').textContent = p.t;
   $('#dTitle').textContent = p.t;
@@ -335,7 +351,7 @@ function renderDetail(p) {
     const sum = fs.reduce((s, f) => s + ar(f), 0);
     const fl = f => fs.length === 1 ? 'flex:1 1 100%' : `flex:${(ar(f) / sum).toFixed(4)} 1 0`;
     const post = f => { const j = f.replace(/\.mp4$/, '.jpg'); return SZ[j] ? ` poster="${img(j)}"` : ''; };
-    return `<div class="dv-blk dv-row${dip ? ' dip' : ''}"><div class="dv-rowin">${fs.map(f => `<figure style="${fl(f)}">${/\.mp4$/.test(f) ? `<video data-src="${img(f)}"${post(f)} muted loop playsinline preload="none" style="aspect-ratio:${SZ[f][0]}/${SZ[f][1]}"></video>` : `<img src="${img(f)}"${sset(f, '(max-width:760px) 100vw, 64vw')} alt="" decoding="async" fetchpriority="${n++ > 1 ? 'low' : 'high'}" style="aspect-ratio:${SZ[f] ? SZ[f][0] + '/' + SZ[f][1] : 'auto'}">`}</figure>`).join('')}</div></div>`;
+    return `<div class="dv-blk dv-row${dip ? ' dip' : ''}"><div class="dv-rowin">${fs.map(f => `<figure style="${fl(f)}">${/\.mp4$/.test(f) ? `<video data-src="${img(f)}"${post(f)} muted loop playsinline preload="none" style="aspect-ratio:${SZ[f][0]}/${SZ[f][1]}"></video>` : `<img src="${img(f)}"${sset(f, '(max-width:760px) 100vw, 64vw')} alt="" decoding="async" ${n++ > 1 ? 'loading="lazy" fetchpriority="low"' : 'fetchpriority="high"'} style="aspect-ratio:${SZ[f] ? SZ[f][0] + '/' + SZ[f][1] : 'auto'}">`}</figure>`).join('')}</div></div>`;
   }).join('');
   // Pokoje: živý obraz převedený do vizuality přehlídky, před posledním blokem
   let poBlk = null;
@@ -355,7 +371,7 @@ function renderDetail(p) {
     daBlk = document.createElement('div'); daBlk.className = 'dv-blk dv-row da-live';
     daBlk.innerHTML = `<div class="da-stage"><canvas></canvas><span class="da-hint">${t('daHint')}</span></div>`
       + `<div class="da-bar">`
-      + [['daD', 'density', 55], ['daT', 'thick', 30], ['daS', 'smooth', 30]]
+      + [['daD', 'density', 66], ['daT', 'thick', 32], ['daS', 'relief', 38]]
         .map(([k, id, v]) => `<label class="da-sl"><span>${t(k)}</span><input type="range" min="0" max="100" value="${v}" data-k="${id}" aria-label="${t(k)}"></label>`).join('')
       + `<div class="da-pal">${pal.map(([bg, ln], i) => `<button type="button" class="${i ? '' : 'on'}" data-bg="${bg}" data-line="${ln}" aria-label="${bg} / ${ln}"><i style="background:${bg}"></i><i style="background:${ln}"></i></button>`).join('')}</div>`
       + `</div>`;
@@ -393,32 +409,40 @@ function renderDetail(p) {
       + `</div></div></div>`;
     ph2.after(vg);
   } else {
-    strip.innerHTML = `${water ? `<div class="dv-anim hk-voda"><canvas></canvas><span class="hk-hint">${t(matchMedia('(pointer:coarse)').matches ? 'vodaHintT' : 'vodaHint')}</span></div>` : kr ? `<div class="dv-anim kr-vid"><video src="${img('krystal-hd.mp4')}" poster="${img('krystal-hd-poster.jpg')}" muted loop autoplay playsinline preload="auto"></video></div>` : bb ? '<div class="dv-anim bb-grid"><canvas></canvas></div>' : anim ? '<div class="dv-anim"><canvas></canvas></div>' : ''}${sw}`;
+    strip.innerHTML = `${water ? `<div class="dv-anim hk-voda"><canvas></canvas><span class="hk-hint">${t(matchMedia('(pointer:coarse)').matches ? 'vodaHintT' : 'vodaHint')}</span></div>` : kr ? `<div class="dv-anim kr-vid"><video data-src="${img('krystal-hd.mp4')}" poster="${img('krystal-hd-poster.jpg')}" muted loop playsinline preload="none"></video></div>` : bb ? '<div class="dv-anim bb-grid"><canvas></canvas></div>' : anim ? '<div class="dv-anim"><canvas></canvas></div>' : ''}${sw}`;
     first ? first.after(strip) : $('#dImgs').append(strip);
   }
   if (animStop) { animStop(); animStop = null; }
-  if (late) { const tick = () => { const e = $('#vgNum'), k = $('#vgKm'); if (e) e.textContent = voyText(); if (k) k.textContent = voyKm(); };
-    tick(); const iv = setInterval(tick, 1000); animStop = () => clearInterval(iv); }
-  if (water) { // hladina z bodů: přesně ten kód, co běží na webu Helen Keller
-    const cv = strip.querySelector('.hk-voda canvas');
-    try { animStop = initVoda(cv); } catch (e) { console.warn(e); }
-  }
-  else if (bb) animStop = bbBlocks(strip.querySelector('canvas'));
-  else if (anim) startAnim(strip.querySelector('canvas'), p);
-  else if (poBlk) { try { animStop = poLive(poBlk); } catch (e) { console.warn(e); } }
-  else if (daBlk) { try { animStop = initAlpine(daBlk, { src: img('da-hora.jpg') }); } catch (e) { console.warn(e); } }
   const nx = P[(P.indexOf(p) + 1) % P.length];
   $('#nextP').href = '#p-' + nx.id; $('#nextName').textContent = nx.t; $('#nextType').textContent = t(nx.type); $('#nextP').dataset.c = (nx.pal || ['#111214'])[0];
   const det = $('#detail');
-  const io = new IntersectionObserver(en => en.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root: det, rootMargin: '0px 0px 22% 0px' });
-  det.querySelectorAll('.dv-blk').forEach(f => io.observe(f));
-  // videa v řadách se stahují a přehrávají, až když jsou na dosah; jinak by si mobil rovnou tahal všechna
-  const vio = new IntersectionObserver(en => en.forEach(e => {
-    const v = e.target;
-    if (e.isIntersecting) { if (v.dataset.src) { v.src = v.dataset.src; delete v.dataset.src; } v.play().catch(() => {}); }
-    else v.pause();
-  }), { root: det, rootMargin: '600px 0px' });
-  det.querySelectorAll('#dImgs video[data-src]').forEach(v => vio.observe(v));
+  if (detIo) detIo.disconnect();
+  detIo = new IntersectionObserver(en => en.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); detIo.unobserve(e.target); } }), { root: det, rootMargin: '0px 0px 22% 0px' });
+  det.querySelectorAll('.dv-blk').forEach(f => detIo.observe(f));
+  // všechno těžké (nástroj, voda, videa) nastartuje až po přechodu, jinak se otevření projektu seká
+  clearTimeout(detLate);
+  detLate = setTimeout(() => {
+    if (cur !== p) return;
+    if (late) { const tick = () => { const e = $('#vgNum'), k = $('#vgKm'); if (e) e.textContent = voyText(); if (k) k.textContent = voyKm(); };
+      tick(); const iv = setInterval(tick, 1000); animStop = () => clearInterval(iv); }
+    if (water) { // hladina z bodů: přesně ten kód, co běží na webu Helen Keller
+      const cv = strip.querySelector('.hk-voda canvas');
+      try { animStop = initVoda(cv); } catch (e) { console.warn(e); }
+    }
+    else if (bb) animStop = bbBlocks(strip.querySelector('canvas'));
+    else if (anim) startAnim(strip.querySelector('canvas'), p);
+    else if (poBlk) { try { animStop = poLive(poBlk); } catch (e) { console.warn(e); } }
+    else if (daBlk) { try { animStop = initAlpine(daBlk, { src: img('da-hora.jpg') }); } catch (e) { console.warn(e); } }
+    // videa se stahují a přehrávají, až když jsou na dosah; jinak by si prohlížeč rovnou tahal všechna
+    if (detVio) detVio.disconnect();
+    detVio = new IntersectionObserver(en => en.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting) { if (v.dataset.src) { v.src = v.dataset.src; delete v.dataset.src; } v.play().catch(() => {}); }
+      else v.pause();
+    }), { root: det, rootMargin: '400px 0px' });
+    det.querySelectorAll('#dImgs video[data-src]').forEach(v => detVio.observe(v));
+    warm(p, 99);
+  }, delay);
 }
 /* ---------- Pokoje: kód z přehlídky, který převádí obraz do vizuality ----------
    Stejný práh i barvy jako v původním skeči, jen se nekreslí tisíce čtverečků,
@@ -430,6 +454,8 @@ function poLive(box) {
   const mid = document.createElement('canvas'), mctx = mid.getContext('2d');
   const off = document.createElement('canvas'), octx = off.getContext('2d', { willReadFrequently: true });
   const BG = '#9361ff', FG = '#ff5642', ED = '#ffff00', TH = 175;
+  // z videa drží původní práh přehlídky; z kamery se práh dopočítá podle jasu obrazu, jinak by webkamera byla skoro prázdná
+  let thr = TH;
   // mřížka, ze které se počítá obrys; pole má kolem dokola jeden pás navíc, aby byly křivky uzavřené
   let GW = 0, GH = 0, fw = 0, fh = 0, fld = null, tmp = null;
   let ex = null, ey = null, n0 = null, n1 = null, vis = null, lw = 2.6;
@@ -468,15 +494,18 @@ function poLive(box) {
     mctx.restore();
     octx.drawImage(mid, 0, 0, GW, GH);
     const d = octx.getImageData(0, 0, GW, GH).data, f = fld;
+    let sum = 0;
     for (let y = 0; y < GH; y++) {
       const o = (y + 1) * fw + 1, j0 = y * GW * 4;
-      for (let x = 0; x < GW; x++) { const j = j0 + x * 4; f[o + x] = d[j] * 0.4 + d[j + 1] * 0.4 + d[j + 2] * 0.2; }
+      for (let x = 0; x < GW; x++) { const j = j0 + x * 4; const v = d[j] * 0.4 + d[j + 1] * 0.4 + d[j + 2] * 0.2; f[o + x] = v; sum += v; }
       f[o - 1] = f[o]; f[o + GW] = f[o + GW - 1];
     }
+    const want = src === vid ? TH : Math.min(230, Math.max(40, sum / (GW * GH) + 6));
+    thr += (want - thr) * (thr === TH && src !== vid ? 1 : 0.12);
     for (let x = 0; x < fw; x++) { f[x] = f[fw + x]; f[(fh - 1) * fw + x] = f[(fh - 2) * fw + x]; }
     blur(); blur();
     // pás kolem dokola těsně pod prahem: každá křivka se uzavře kousek za okrajem plochy
-    const E0 = TH - 0.01, b0 = (fh - 1) * fw;
+    const E0 = thr - 0.01, b0 = (fh - 1) * fw;
     for (let x = 0; x < fw; x++) { f[x] = E0; f[b0 + x] = E0; }
     for (let y = 0; y < fh; y++) { f[y * fw] = E0; f[y * fw + fw - 1] = E0; }
   }
@@ -497,13 +526,13 @@ function poLive(box) {
     n0.fill(-1); n1.fill(-1); vis.fill(0);
     const link = (a, b) => { if (n0[a] < 0) n0[a] = b; else if (n1[a] < 0) n1[a] = b;
       if (n0[b] < 0) n0[b] = a; else if (n1[b] < 0) n1[b] = a; };
-    const itp = (a, b) => { const d = b - a; return Math.abs(d) < 1e-6 ? 0.5 : Math.min(1, Math.max(0, (TH - a) / d)); };
+    const itp = (a, b) => { const d = b - a; return Math.abs(d) < 1e-6 ? 0.5 : Math.min(1, Math.max(0, (thr - a) / d)); };
     let any = false;
     for (let y = 0; y < fh - 1; y++) {
       const r0 = y * fw, r1 = r0 + fw;
       for (let x = 0; x < fw - 1; x++) {
         const tl = f[r0 + x], tr = f[r0 + x + 1], br = f[r1 + x + 1], bl = f[r1 + x];
-        let id = 0; if (tl > TH) id |= 8; if (tr > TH) id |= 4; if (br > TH) id |= 2; if (bl > TH) id |= 1;
+        let id = 0; if (tl > thr) id |= 8; if (tr > thr) id |= 4; if (br > thr) id |= 2; if (bl > thr) id |= 1;
         if (id === 0 || id === 15) continue;
         any = true;
         const T = (r0 + x) * 2, R = (r0 + x + 1) * 2 + 1, B = (r1 + x) * 2, L = (r0 + x) * 2 + 1;
@@ -555,7 +584,7 @@ function poLive(box) {
     ctx.fillStyle = BG; ctx.fillRect(0, 0, cv.width, cv.height);
     const P = new Path2D();
     if (!build(P)) { // celý obraz je nad prahem nebo pod ním — jedna plná barva
-      if (fld[((fh >> 1) * fw) + (fw >> 1)] > TH) { ctx.fillStyle = FG; ctx.fillRect(0, 0, cv.width, cv.height); }
+      if (fld[((fh >> 1) * fw) + (fw >> 1)] > thr) { ctx.fillStyle = FG; ctx.fillRect(0, 0, cv.width, cv.height); }
       return;
     }
     ctx.fillStyle = FG; ctx.fill(P, 'evenodd');
@@ -582,12 +611,12 @@ function poLive(box) {
     cam.srcObject = stream;
     try { await cam.play(); } catch (e) {}
     vid.pause();
-    src = cam; mirror = true; btn.classList.add('on'); lbl.textContent = t('poVid');
+    src = cam; mirror = true; thr = TH; btn.classList.add('on'); lbl.textContent = t('poVid');
   }
   function toVid() {
     if (stream) { stream.getTracks().forEach(tr => tr.stop()); stream = null; }
     if (cam) cam.srcObject = null;
-    src = vid; mirror = false; btn.classList.remove('on'); lbl.textContent = t('poCam');
+    src = vid; mirror = false; thr = TH; btn.classList.remove('on'); lbl.textContent = t('poCam');
     if (live) vid.play().catch(() => {});
   }
   btn.addEventListener('click', () => (src === vid ? toCam() : toVid()));
@@ -820,9 +849,10 @@ function route() {
   if (p) {
     clearTimeout(hideT);
     const show = () => {
-      cur = p; renderDetail(p);
+      cur = p; renderDetail(p, 300);
       det.hidden = false; det.scrollTop = 0;
       document.body.classList.add('det-open');
+      stillHome();
       requestAnimationFrame(() => det.classList.remove('swap'));
       if (fly) { const f = fly; fly = null; setTimeout(() => { f.classList.add('out'); setTimeout(() => f.remove(), 900); }, 120); }
     };
@@ -832,8 +862,9 @@ function route() {
       const of = openFrom; openFrom = null;
       if (of && !rm) {
         // FLIP: list z karty letí na místo barevného bloku, během letu se zbarví do barvy projektu
-        cur = p; renderDetail(p); det.hidden = false; det.scrollTop = 0;
+        cur = p; renderDetail(p, 820); det.hidden = false; det.scrollTop = 0;
         document.body.classList.add('det-open');
+        stillHome();
         const to = $('#dCover').getBoundingClientRect(), c0 = (p.cov && p.cov.bg) || (p.pal || ['#111214'])[0];
         const f = document.createElement('div'); f.className = 'open-fly';
         f.style.cssText = `left:${of.r.left}px;top:${of.r.top}px;width:${of.r.width}px;height:${of.r.height}px;background-image:url("${of.src}")`;
@@ -848,12 +879,23 @@ function route() {
     else if (fly) show();
     else { det.classList.add('swap'); setTimeout(show, 380); }
   } else if (cur) {
-    cur = null; if (animStop) { animStop(); animStop = null; }
+    // nejdřív všechno zastavit, teprve pak animovat — jinak se zavírání trhá
+    cur = null; clearTimeout(detLate);
+    if (animStop) { animStop(); animStop = null; }
+    if (detVio) { detVio.disconnect(); detVio = null; }
+    if (detIo) { detIo.disconnect(); detIo = null; }
+    det.querySelectorAll('video').forEach(v => v.pause());
     det.classList.add('swap'); document.body.classList.remove('det-open');
-    hideT = setTimeout(() => { det.hidden = true; det.querySelectorAll('video').forEach(v => v.pause()); }, 450);
+    hideT = setTimeout(() => { det.hidden = true; liveHome(); }, 450);
     const sec = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
     if (sec && sec.id !== 'prace') sec.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top: homeY, behavior: 'instant' });
   }
+}
+// úvod s listy je WebGL přes celou šířku; za rozostřeným pozadím by se překresloval pořád dokola
+function stillHome() { try { paper && paper.pause(); } catch (e) {} try { toolSleep(); } catch (e) {} }
+function liveHome() {
+  try { if (!cur && paper) paper.resume(); } catch (e) {}
+  try { const r = frame.getBoundingClientRect(); if (r.bottom > -900 && r.top < innerHeight + 900) toolWake(); } catch (e) {}
 }
 const closeDet = () => { if (cur) location.hash = 'domu'; };
 $('#dClose').addEventListener('click', closeDet);
